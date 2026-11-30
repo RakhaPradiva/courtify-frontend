@@ -1,12 +1,14 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter } from "react-router-dom";
+import { AppProviders } from "./contexts";
+import { AppRouter } from "./routes";
 
 const App = () => {
 	return (
-		<BrowserRouter>
-			<Routes>
-				<Route path="/" element={<p className="text-primary text-4xl">Root</p>}></Route>
-			</Routes>
-		</BrowserRouter>
+		<AppProviders>
+			<BrowserRouter>
+				<AppRouter />
+			</BrowserRouter>
+		</AppProviders>
 	);
 };
 

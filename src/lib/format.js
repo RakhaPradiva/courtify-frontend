@@ -1,0 +1,95 @@
+const rupiahFormatter = new Intl.NumberFormat("id-ID", {
+	style: "currency",
+	currency: "IDR",
+	minimumFractionDigits: 0,
+	maximumFractionDigits: 0,
+});
+
+/**
+ * Format bilangan bulat rupiah menjadi "Rp 150.000"
+ */
+export const formatRupiah = (amount) => {
+	if (amount === null || amount === undefined || Number.isNaN(Number(amount))) {
+		return "Rp 0";
+	}
+	return rupiahFormatter.format(Math.round(Number(amount)));
+}
+
+/**
+ * Mengubah string waktu "HH:mm:ss" menjadi "HH:mm"
+ */
+export const formatTimeShort = (timeString) => {
+	if (!timeString || typeof timeString !== "string") return "--:--";
+	return timeString.slice(0, 5);
+}
+
+/**
+ * Menggabungkan jam mulai & selesai menjadi "08:00 – 09:00 WIB"
+ */
+export const formatSlotRange = (startTime, endTime, withZone = true) => {
+	const start = formatTimeShort(startTime);
+	const end = formatTimeShort(endTime);
+	return withZone ? `${start} – ${end} WIB` : `${start} – ${end}`;
+}
+
+/**
+ * Format tanggal "YYYY-MM-DD" atau ISO string ke bahasa Indonesia yang mudah dibaca
+ */
+export const formatDateIndo = (dateInput, options = { day: "numeric", month: "short", year: "numeric" }) => {
+	if (!dateInput) return "-";
+	const normalized = dateInput.length === 10 ? `${dateInput}T00:00:00` : dateInput;
+	const date = new Date(normalized);
+	if (Number.isNaN(date.getTime())) return dateInput;
+	return new Intl.DateTimeFormat("id-ID", options).format(date);
+}
+
+/**
+ * Menghasilkan array N hari ke depan mulai hari ini dalam format YYYY-MM-DD (waktu lokal)
+ */
+export const getUpcomingDates = (days = 14) => {
+	const result = [];
+	const base = new Date();
+
+	for (let i = 0; i < days; i += 1) {
+		const current = new Date(base);
+		current.setDate(base.getDate() + i);
+
+		const year = current.getFullYear();
+		const month = String(current.getMonth() + 1).padStart(2, "0");
+		const day = String(current.getDate()).padStart(2, "0");
+		const isoDate = `${year}-${month}-${day}`;
+
+		result.push({
+			date: isoDate,
+			dayName: i === 0 ? "Hari Ini" : new Intl.DateTimeFormat("id-ID", { weekday: "short" }).format(current),
+			dayNumber: day,
+			monthShort: new Intl.DateTimeFormat("id-ID", { month: "short" }).format(current),
+		});
+	}
+
+	return result;
+}
+
+/**
+ * Menghitung sisa waktu menuju expires_at (ISO-8601) untuk timer lock 15 menit
+ */
+export const getRemainingCountdown = (expiresAt) => {
+	if (!expiresAt) {
+		return { isExpired: true, totalSeconds: 0, formatted: "00:00" };
+	}
+
+	const diffMs = new Date(expiresAt).getTime() - Date.now();
+	if (Number.isNaN(diffMs) || diffMs <= 0) {
+		return { isExpired: true, totalSeconds: 0, formatted: "00:00" };
+	}
+
+	const totalSeconds = Math.floor(diffMs / 1000);
+	const minutes = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
+	const seconds = String(totalSeconds % 60).padStart(2, "0");
+
+	return {
+		isExpired: false,
+		totalSeconds,
+		formatted: `${minutes}:${seconds}`,
+	};
+}
