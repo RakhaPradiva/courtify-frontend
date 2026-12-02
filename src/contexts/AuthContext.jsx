@@ -9,7 +9,7 @@ import { ROLES } from "../lib/constants";
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
-	// Baca localStorage secara sinkron untuk menghindari kedip UI saat boot
+	// Baca localStorage secara sinkron untuk menghindari reload UI saat boot
 	const [authState, setAuthState] = useState(() => getStoredAuth());
 	const [isSyncing, setIsSyncing] = useState(() => Boolean(getStoredAuth().token));
 	const [sessionExpired, setSessionExpired] = useState(false);
@@ -88,6 +88,18 @@ export const AuthProvider = ({ children }) => {
 		[persistSession],
 	);
 
+	const updateProfile = useCallback(
+		async (payload) => {
+			const response = await authApi.updateProfile(payload);
+			const updatedUser = response?.data ?? null;
+			if (updatedUser) {
+				persistSession(getStoredAuth().token, updatedUser);
+			}
+			return updatedUser;
+		},
+		[persistSession],
+	);
+
 	const logout = useCallback(async () => {
 		try {
 			if (getStoredAuth().token) {
@@ -118,9 +130,10 @@ export const AuthProvider = ({ children }) => {
 			register,
 			logout,
 			refreshUser,
+			updateProfile,
 			clearSession,
 		};
-	}, [authState, isSyncing, sessionExpired, login, register, logout, refreshUser, clearSession]);
+	}, [authState, isSyncing, sessionExpired, login, register, logout, refreshUser, updateProfile, clearSession]);
 
 	return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };

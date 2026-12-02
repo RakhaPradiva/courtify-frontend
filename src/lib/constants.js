@@ -1,3 +1,7 @@
+import { HiOutlineLightningBolt } from "react-icons/hi";
+import { IoShieldCheckmarkOutline } from "react-icons/io5";
+import { MdOutlineAccessTime, MdOutlineSupportAgent } from "react-icons/md";
+
 export const ROLES = {
 	CUSTOMER: "customer",
 	OWNER: "owner",
@@ -74,3 +78,83 @@ export const APPLICATION_STATUS_META = {
 		badgeClass: "badge-soft badge-error",
 	},
 };
+
+export const PUBLIC_NAV_LINKS = [
+	{ label: "Beranda", href: "/" },
+	{ label: "Cari Venue", href: "/venues" },
+	{ label: "Tentang Kami", href: "/about" },
+];
+
+export const FOOTER_LINKS = {
+	jelajahi: [
+		{ label: "Beranda", href: "/" },
+		{ label: "Cari Venue", href: "/venues" },
+		{ label: "Tentang Kami", href: "/about" },
+	],
+	bantuan: [
+		{ label: "FAQ", href: "/faq" },
+	],
+	informasi: [
+		{ label: "Syarat & Ketentuan", href: "/terms" },
+		{ label: "Kebijakan Privasi", href: "/privacy" },
+	],
+};
+
+export const OWNER_NAV_LINKS = [
+	{
+		label: "Dashboard",
+		href: "/ ",
+	},
+	{
+		label: "Kelola Venue",
+		href: "/venues",
+	},
+];
+
+export const ADMIN_NAV_LINKS = [{}];
+
+export const KEY_FEATURES = [
+	{
+		title: "Booking instan",
+		description: "Pilih, pesan, langsung main.",
+		icon: HiOutlineLightningBolt,
+	},
+	{
+		title: "Pembayaran aman",
+		description: "Transaksi tanpa khawatir.",
+		icon: IoShieldCheckmarkOutline,
+	},
+	{
+		title: "Jadwal real-timen",
+		description: "Tentukan tanggal dan waktu bermain.",
+		icon: MdOutlineAccessTime,
+	},
+	{
+		title: "Dukungan 24/7",
+		description: "Siap bantu kapan saja.",
+		icon: MdOutlineSupportAgent,
+	},
+];
+
+export const BOOKING_STEPS = [
+	{
+		no: 1,
+		title: "Cari Venue",
+		description: "Bandingkan lokasi dan fasilitas venue.",
+	},
+	{
+		no: 2,
+		title: "Pilih Jadwal",
+		description: "Pilih tanggal dan waktu bermain.",
+	},
+	{
+		no: 3,
+		title: "Periksa rincian",
+		description: "Tinjau total sebelum melanjutkan pembayaran.",
+	},
+	{
+		no: 4,
+		title: "Konfirmasi",
+		description: "Simpan rincian booking. Siapkan tim untuk bermain.",
+	},
+];

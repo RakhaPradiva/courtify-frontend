@@ -16,4 +16,8 @@ export const authApi = {
 	me(config = {}) {
 		return apiClient.get("/me", config);
 	},
+
+	updateProfile(payload, config = {}) {
+		return apiClient.put("/me", payload, config);
+	},
 };
