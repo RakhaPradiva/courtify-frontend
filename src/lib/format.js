@@ -13,7 +13,7 @@ export const formatRupiah = (amount) => {
 		return "Rp 0";
 	}
 	return rupiahFormatter.format(Math.round(Number(amount)));
-}
+};
 
 /**
  * Mengubah string waktu "HH:mm:ss" menjadi "HH:mm"
@@ -21,7 +21,7 @@ export const formatRupiah = (amount) => {
 export const formatTimeShort = (timeString) => {
 	if (!timeString || typeof timeString !== "string") return "--:--";
 	return timeString.slice(0, 5);
-}
+};
 
 /**
  * Menggabungkan jam mulai & selesai menjadi "08:00 – 09:00 WIB"
@@ -30,7 +30,7 @@ export const formatSlotRange = (startTime, endTime, withZone = true) => {
 	const start = formatTimeShort(startTime);
 	const end = formatTimeShort(endTime);
 	return withZone ? `${start} – ${end} WIB` : `${start} – ${end}`;
-}
+};
 
 /**
  * Format tanggal "YYYY-MM-DD" atau ISO string ke bahasa Indonesia yang mudah dibaca
@@ -41,7 +41,7 @@ export const formatDateIndo = (dateInput, options = { day: "numeric", month: "sh
 	const date = new Date(normalized);
 	if (Number.isNaN(date.getTime())) return dateInput;
 	return new Intl.DateTimeFormat("id-ID", options).format(date);
-}
+};
 
 /**
  * Menghasilkan array N hari ke depan mulai hari ini dalam format YYYY-MM-DD (waktu lokal)
@@ -68,7 +68,7 @@ export const getUpcomingDates = (days = 14) => {
 	}
 
 	return result;
-}
+};
 
 /**
  * Menghitung sisa waktu menuju expires_at (ISO-8601) untuk timer lock 15 menit
@@ -92,4 +92,11 @@ export const getRemainingCountdown = (expiresAt) => {
 		totalSeconds,
 		formatted: `${minutes}:${seconds}`,
 	};
-}
+};
+
+export const clockFormat = new Intl.DateTimeFormat("en-GB", {
+	timeZone: "Asia/Jakarta",
+	hour: "2-digit",
+	minute: "2-digit",
+	hourCycle: "h23",
+});

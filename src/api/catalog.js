@@ -9,6 +9,10 @@ export const catalogApi = {
 		return apiClient.get(`/venues/${venueId}`, config);
 	},
 
+	getVenueReviews(venueId, params, config = {}) {
+		return apiClient.get(`/venues/${venueId}/reviews`, { ...config, params });
+	},
+
 	getCourtSlots(courtId, date, config = {}) {
 		return apiClient.get(`/courts/${courtId}/slots`, {
 			...config,

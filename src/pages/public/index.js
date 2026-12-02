@@ -1,3 +1,5 @@
 import HomePage from "./HomePage";
+import VenuesPage from "./VenuesPage";
+import DetailVenuePage from "./DetailVenuePage";
 
-export { HomePage };
+export { HomePage, VenuesPage, DetailVenuePage };

@@ -2,6 +2,8 @@ import { HiOutlineLightningBolt } from "react-icons/hi";
 import { IoShieldCheckmarkOutline } from "react-icons/io5";
 import { MdOutlineAccessTime, MdOutlineSupportAgent } from "react-icons/md";
 
+export const STORAGE_URL = import.meta.env.VITE_STORAGE_URL;
+
 export const ROLES = {
 	CUSTOMER: "customer",
 	OWNER: "owner",
@@ -91,9 +93,7 @@ export const FOOTER_LINKS = {
 		{ label: "Cari Venue", href: "/venues" },
 		{ label: "Tentang Kami", href: "/about" },
 	],
-	bantuan: [
-		{ label: "FAQ", href: "/faq" },
-	],
+	bantuan: [{ label: "FAQ", href: "/faq" }],
 	informasi: [
 		{ label: "Syarat & Ketentuan", href: "/terms" },
 		{ label: "Kebijakan Privasi", href: "/privacy" },
