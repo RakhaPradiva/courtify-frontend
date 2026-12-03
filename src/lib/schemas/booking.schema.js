@@ -7,7 +7,7 @@ export const storeBookingSchema = z.object({
 		.array(z.number().int().positive())
 		.min(BOOKING_RULES.MIN_SLOTS, `Pilih minimal ${BOOKING_RULES.MIN_SLOTS} slot.`)
 		.max(BOOKING_RULES.MAX_SLOTS, `Maksimal ${BOOKING_RULES.MAX_SLOTS} slot dalam satu booking.`),
-	notes: z.string().max(255, "Catatan maksimal 255 karakter.").optional().or(z.literal("")),
+	notes: z.string().max(BOOKING_RULES.MAX_NOTES_LENGTH, `Catatan maksimal ${BOOKING_RULES.MAX_NOTES_LENGTH} karakter.`).optional(),
 });
 
 export const storeReviewSchema = z.object({

@@ -13,6 +13,7 @@ export const ROLES = {
 export const BOOKING_RULES = {
 	MIN_SLOTS: 1,
 	MAX_SLOTS: 4,
+	MAX_NOTES_LENGTH: 255,
 	MAX_PENDING_BOOKINGS: 3,
 	LOCK_MINUTES: 15,
 	CATALOG_DAYS_AHEAD: 14,
@@ -26,7 +27,7 @@ export const UPLOAD_LIMITS = {
 
 export const BOOKING_STATUS_META = {
 	pending: {
-		label: "Pending (15m)",
+		label: "Pending",
 		badgeClass: "badge-soft badge-warning",
 	},
 	confirmed: {

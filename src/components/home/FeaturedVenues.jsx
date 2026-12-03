@@ -1,8 +1,8 @@
 import { catalogApi } from "../../api";
 import { useApi } from "../../hooks";
 import { STORAGE_URL } from "../../lib/constants";
-import Alert from "../Alert";
-import VenueCard from "../venue/VenueCard";
+import { Alert } from "../../components";
+import { VenueCard } from "../venue";
 
 const FeaturedVenues = () => {
 	const {

@@ -71,7 +71,7 @@ export const getUpcomingDates = (days = 14) => {
 };
 
 /**
- * Menghitung sisa waktu menuju expires_at (ISO-8601) untuk timer lock 15 menit
+ * Menghitung sisa waktu menuju expires_at untuk timer lock 15 menit
  */
 export const getRemainingCountdown = (expiresAt) => {
 	if (!expiresAt) {
@@ -94,9 +94,17 @@ export const getRemainingCountdown = (expiresAt) => {
 	};
 };
 
-export const clockFormat = new Intl.DateTimeFormat("en-GB", {
+/**
+ * Format waktu saat ini di zona WIB (UTC+7) menjadi "HH:mm"
+ * */
+export const timeFormat = new Intl.DateTimeFormat("en-GB", {
 	timeZone: "Asia/Jakarta",
 	hour: "2-digit",
 	minute: "2-digit",
 	hourCycle: "h23",
 });
+
+/**
+ * Mengambil tanggal saat ini di zona WIB (UTC+7) dalam format YYYY-MM-DD
+ * */
+export const getWibDate = (now) => new Date(now.getTime() + 7 * 60 * 60 * 1000).toISOString().slice(0, 10);

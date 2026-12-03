@@ -1,5 +1,4 @@
-import { FeaturedVenues, Hero, KeyFeatures, BookingStep } from "../../components";
-import CTA from "../../components/home/CTA";
+import { FeaturedVenues, Hero, KeyFeatures, BookingStep, CTA } from "../../components/home";
 
 const HomePage = () => {
 	return (

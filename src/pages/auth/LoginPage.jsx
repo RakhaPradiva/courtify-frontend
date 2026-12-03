@@ -6,6 +6,7 @@ import { useAuth } from "../../contexts";
 import { mapServerErrorsToForm, useMutation } from "../../hooks";
 import { getDefaultHomeByRole } from "../../routes/guards";
 import logoBrand from "../../assets/courtify-logo-brand.png";
+import Alert from "../../components/Alert";
 
 const LoginPage = () => {
 	const navigate = useNavigate();
@@ -52,9 +53,9 @@ const LoginPage = () => {
 				</header>
 
 				{error && error.status !== 422 && (
-					<div role="alert" className="alert alert-soft alert-error text-sm">
+					<Alert variant="error" className="text-sm">
 						{error.message}
-					</div>
+					</Alert>
 				)}
 
 				<form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
