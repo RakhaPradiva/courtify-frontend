@@ -66,7 +66,7 @@ const VenuesPage = () => {
 			{loading ? (
 				<p className="text-center text-gray-500">Memuat venue...</p>
 			) : error ? (
-				<Alert variant="error">
+				<Alert className="items-start alert-error">
 					<p className="font-semibold">{error.message}</p>
 					<button type="button" className="btn btn-primary btn-sm mt-2" onClick={refetch}>
 						Coba lagi
@@ -97,7 +97,7 @@ const VenuesPage = () => {
 					)}
 				</>
 			) : (
-				<Alert variant="info">Tidak ada venue yang ditemukan.</Alert>
+				<Alert className="alert-info">Tidak ada venue yang ditemukan.</Alert>
 			)}
 		</section>
 	);

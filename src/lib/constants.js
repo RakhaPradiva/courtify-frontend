@@ -1,6 +1,7 @@
 import { HiOutlineLightningBolt } from "react-icons/hi";
 import { IoShieldCheckmarkOutline } from "react-icons/io5";
-import { MdOutlineAccessTime, MdOutlineSupportAgent } from "react-icons/md";
+import { MdOutlineAccessTime, MdOutlineDashboard, MdOutlineFactCheck, MdOutlineHome, MdOutlineInfo, MdOutlinePeopleAlt, MdOutlineSupportAgent } from "react-icons/md";
+import { GiSoccerField } from "react-icons/gi";
 
 export const STORAGE_URL = import.meta.env.VITE_STORAGE_URL;
 
@@ -67,26 +68,28 @@ export const PAYMENT_STATUS_META = {
 	},
 };
 
+export const APPLICATION_STATUSES = {
+	PENDING: "pending",
+	APPROVED: "approved",
+	REJECTED: "rejected",
+};
+
 export const APPLICATION_STATUS_META = {
-	pending: {
+	[APPLICATION_STATUSES.PENDING]: {
 		label: "Menunggu Verifikasi",
 		badgeClass: "badge-soft badge-warning",
 	},
-	approved: {
+	[APPLICATION_STATUSES.APPROVED]: {
 		label: "Disetujui",
 		badgeClass: "badge-soft badge-success",
 	},
-	rejected: {
+	[APPLICATION_STATUSES.REJECTED]: {
 		label: "Ditolak",
 		badgeClass: "badge-soft badge-error",
 	},
 };
 
-export const PUBLIC_NAV_LINKS = [
-	{ label: "Beranda", href: "/" },
-	{ label: "Cari Venue", href: "/venues" },
-	{ label: "Tentang Kami", href: "/about" },
-];
+export const getApplicationStatusMeta = (status) => APPLICATION_STATUS_META[status] ?? APPLICATION_STATUS_META[APPLICATION_STATUSES.PENDING];
 
 export const FOOTER_LINKS = {
 	jelajahi: [
@@ -101,18 +104,51 @@ export const FOOTER_LINKS = {
 	],
 };
 
+export const PUBLIC_NAV_LINKS = [
+	{ label: "Beranda", href: "/", icon: MdOutlineHome },
+	{ label: "Cari Venue", href: "/venues", icon: GiSoccerField },
+	{ label: "Tentang Kami", href: "/about", icon: MdOutlineInfo },
+];
+
 export const OWNER_NAV_LINKS = [
 	{
 		label: "Dashboard",
 		href: "/ ",
+		icon: MdOutlineDashboard,
+	},
+	{
+		label: "Daftar Booking",
+		href: "/bookings",
 	},
 	{
 		label: "Kelola Venue",
 		href: "/venues",
+		icon: GiSoccerField,
 	},
 ];
 
-export const ADMIN_NAV_LINKS = [{}];
+export const ADMIN_NAV_LINKS = [
+	{
+		label: "Dashboard",
+		href: "/ ",
+		icon: MdOutlineDashboard,
+	},
+	{
+		label: "Verifikasi Owner",
+		href: "/applications",
+		icon: MdOutlineFactCheck,
+	},
+	{
+		label: "Kelola Pengguna",
+		href: "/users",
+		icon: MdOutlinePeopleAlt,
+	},
+	{
+		label: "Kelola Venue",
+		href: "/venues",
+		icon: GiSoccerField,
+	},
+];
 
 export const KEY_FEATURES = [
 	{

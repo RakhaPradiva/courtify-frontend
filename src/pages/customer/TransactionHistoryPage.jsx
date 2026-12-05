@@ -109,7 +109,7 @@ const TransactionHistoryPage = () => {
 					))}
 				</div>
 			) : error ? (
-				<Alert variant="error" className="items-start">
+				<Alert className="items-start alert-error">
 					<div>
 						<p>{error.message || "Riwayat transaksi tidak dapat dimuat."}</p>
 						<button type="button" className="btn btn-sm mt-2" onClick={refetch}>
@@ -204,7 +204,7 @@ const TransactionHistoryPage = () => {
 					</p>
 					{reviewSucceeded ? (
 						<div className="mt-4 space-y-4">
-							<Alert variant="success">Ulasan berhasil dikirim. Terima kasih!</Alert>
+							<Alert className="alert-success">Ulasan berhasil dikirim.</Alert>
 							<div className="modal-action">
 								<button type="button" className="btn btn-accent" onClick={closeReviewDialog}>
 									Tutup
@@ -215,7 +215,7 @@ const TransactionHistoryPage = () => {
 						<form className="mt-4 space-y-4" onSubmit={handleReviewSubmit} noValidate aria-busy={submittingReview}>
 							<fieldset className="fieldset">
 								<legend className="fieldset-legend">Rating</legend>
-								<div className="rating rating-lg" role="radiogroup" aria-label="Pilih rating">
+								<div className="rating justify-center rating-xl" role="radiogroup" aria-label="Pilih rating">
 									{[1, 2, 3, 4, 5].map((rating) => (
 										<input
 											key={rating}
@@ -224,7 +224,7 @@ const TransactionHistoryPage = () => {
 											value={rating}
 											checked={reviewRating === rating}
 											onChange={() => setReviewRating(rating)}
-											className="mask mask-star-2 bg-orange-400"
+											className="mask mx-3 mask-star-2 bg-orange-400"
 											aria-label={`${rating} bintang`}
 										/>
 									))}
@@ -247,7 +247,7 @@ const TransactionHistoryPage = () => {
 									{reviewValidationError}
 								</p>
 							)}
-							{submitReviewError && <Alert variant="error">{submitReviewError.message || "Ulasan tidak dapat dikirim."}</Alert>}
+							{submitReviewError && <Alert className="alert-error">{submitReviewError.message || "Ulasan tidak dapat dikirim."}</Alert>}
 							<div className="modal-action">
 								<button type="button" className="btn" disabled={submittingReview} onClick={closeReviewDialog}>
 									Batal

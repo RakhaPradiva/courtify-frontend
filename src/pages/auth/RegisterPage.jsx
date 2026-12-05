@@ -6,7 +6,7 @@ import { useAuth } from "../../contexts";
 import { mapServerErrorsToForm, useMutation } from "../../hooks";
 import { getDefaultHomeByRole } from "../../routes/guards";
 import logoBrand from "../../assets/courtify-logo-brand.png";
-import { Alert } from "../../components";
+import Alert from "../../components/Alert";
 
 const RegisterPage = () => {
 	const navigate = useNavigate();
@@ -62,7 +62,7 @@ const RegisterPage = () => {
 					</div>
 				</header>
 
-				{error && error.status !== 422 && <Alert variant="error">{error.message}</Alert>}
+				{error && error.status !== 422 && <Alert className="alert-error">{error.message}</Alert>}
 
 				<form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
 					<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

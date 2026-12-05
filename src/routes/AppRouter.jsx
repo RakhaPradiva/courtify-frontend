@@ -1,9 +1,9 @@
 import { Route, Routes } from "react-router-dom";
 import { AuthLayout, PublicLayout } from "../layouts";
 import { ROLES } from "../lib/constants";
-import { GuestRoute, RoleRoute } from "./guards";
+import { GuestRoute, ProtectedRoute, RoleRoute } from "./guards";
 import { LoginPage, RegisterPage } from "../pages/auth";
-import { CheckoutPage, BookingDetailPage, TransactionHistoryPage } from "../pages/customer";
+import { CheckoutPage, BookingDetailPage, ProfilePage, TransactionHistoryPage, OwnerApplicationPage } from "../pages/customer";
 import { DetailVenuePage, HomePage, VenuesPage } from "../pages/public";
 
 export const AppRouter = () => {
@@ -22,6 +22,10 @@ export const AppRouter = () => {
 				<Route path="/venues" element={<VenuesPage />} />
 				<Route path="/venues/:id" element={<DetailVenuePage />} />
 				<Route path="/about" element={<p>About</p>} />
+				<Route element={<ProtectedRoute />}>
+					<Route path="/profile" element={<ProfilePage />} />
+					<Route path="/apply-owner" element={<OwnerApplicationPage />} />
+				</Route>
 				<Route element={<RoleRoute allowedRoles={[ROLES.CUSTOMER]} />}>
 					<Route path="book/:courtId" element={<CheckoutPage />} />
 					<Route path="bookings/:code" element={<BookingDetailPage />} />

@@ -64,7 +64,7 @@ const SlotPicker = ({ court, date, venue }) => {
 	if (loading) return <div className="skeleton h-32" role="status" aria-label="Memuat jadwal" />;
 	if (error)
 		return (
-			<Alert variant="error">
+			<Alert className="alert-error">
 				<p>{error.message}</p>
 				<button type="button" className="btn btn-sm mt-2" onClick={refetch}>
 					Coba lagi
@@ -117,7 +117,9 @@ const SlotPicker = ({ court, date, venue }) => {
 				{hasUnavailableSelection && (
 					<div role="status" className="mt-2 text-sm text-error">
 						<p>Salah satu slot tidak lagi tersedia. Pilih ulang jadwal.</p>
-						<button type="button" className="btn btn-sm mt-2" onClick={booking.resetDraft}>Pilih ulang</button>
+						<button type="button" className="btn btn-sm mt-2" onClick={booking.resetDraft}>
+							Pilih ulang
+						</button>
 					</div>
 				)}
 				<button type="button" className="btn btn-accent mt-3 w-full" disabled={count < MIN_SLOTS || hasUnavailableSelection} onClick={() => navigate(`/book/${court.id}`)}>

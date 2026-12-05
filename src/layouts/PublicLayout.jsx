@@ -1,16 +1,20 @@
 import { Outlet } from "react-router-dom";
-import { Navbar, Footer } from "../components";
+import { Navbar, Footer, BottomNavbar } from "../components";
+import { PUBLIC_NAV_LINKS } from "../lib/constants";
 
 export const PublicLayout = () => {
 	return (
 		<>
 			<Navbar />
 			<div className="min-h-screen bg-base-200 text-base-content">
-				<main>
+				<main className="pb-20 md:pb-0">
 					<Outlet />
 				</main>
 			</div>
-			<Footer />
+			<div className="bg-neutral pb-20 md:pb-0">
+				<Footer />
+			</div>
+			<BottomNavbar links={PUBLIC_NAV_LINKS} />
 		</>
 	);
 };

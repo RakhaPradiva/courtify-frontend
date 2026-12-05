@@ -3,9 +3,11 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { PUBLIC_NAV_LINKS } from "../lib/constants";
 import logoBrand from "../assets/courtify-logo-brand.png";
+import { MdOutlineLogout, MdPayments } from "react-icons/md";
+import { FaRegUserCircle } from "react-icons/fa";
 
 const Navbar = () => {
-	const { isAuthenticated, user, logout } = useAuth();
+	const { isAuthenticated, isCustomer, user, logout } = useAuth();
 	const { pathname } = useLocation();
 	const isHomePage = pathname === "/";
 	const [isScrolled, setIsScrolled] = useState(window.scrollY > 280);
@@ -53,12 +55,24 @@ const Navbar = () => {
 								<span className="flex text-sm h-full w-full items-center justify-center bg-primary text-neutral-content">{displayName.charAt(0).toUpperCase()}</span>
 							</div>
 						</summary>
-						<ul className="menu dropdown-content z-10 mt-3 w-44 rounded-box bg-base-100 p-2 text-base-content shadow">
+						<ul className="menu dropdown-content gap-2 z-10 mt-3 w-52 rounded-box bg-base-100 p-2 text-base-content shadow-sm font-semibold">
+							{isCustomer && (
+								<li>
+									<Link to="/transaction-history">
+										<MdPayments size={15} />
+										Riwayat Transaksi
+									</Link>
+								</li>
+							)}
 							<li>
-								<Link to="/profile">Profil</Link>
+								<Link to="/profile">
+									<FaRegUserCircle />
+									Profil
+								</Link>
 							</li>
 							<li>
-								<button type="button" onClick={logout}>
+								<button className="btn btn-md btn-error" type="button" onClick={logout}>
+									<MdOutlineLogout size={15} />
 									Keluar
 								</button>
 							</li>

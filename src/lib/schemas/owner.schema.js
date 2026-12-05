@@ -15,7 +15,7 @@ export const ownerApplicationSchema = z.object({
 	phone: z
 		.string()
 		.trim()
-		.regex(/^[0-9]{10,20}$/, "Nomor telepon harus berupa 10–20 digit angka."),
+		.regex(/^08[0-9]{8,11}$/, "Nomor HP harus diawali 08 dan terdiri dari 10–13 digit."),
 	identity: z
 		.any()
 		.transform(extractFile)
@@ -30,7 +30,11 @@ const baseVenueFields = {
 	address: z.string().trim().min(1, "Alamat venue wajib diisi.").max(255, "Alamat maksimal 255 karakter."),
 	city: z.string().trim().min(1, "Kota wajib diisi.").max(100, "Nama kota maksimal 100 karakter."),
 	description: z.string().optional().or(z.literal("")),
-	phone: z.string().max(20, "Nomor telepon maksimal 20 karakter.").optional().or(z.literal("")),
+	phone: z
+		.string()
+		.trim()
+		.optional()
+		.refine((value) => !value || /^08[0-9]{8,11}$/.test(value), "Nomor HP harus diawali 08 dan terdiri dari 10–13 digit."),
 	facilities: z.array(z.string()).optional().default([]),
 	open_time: z.string().regex(timeRegex, "Format jam buka harus HH:mm:ss."),
 	close_time: z.string().regex(timeRegex, "Format jam tutup harus HH:mm:ss."),

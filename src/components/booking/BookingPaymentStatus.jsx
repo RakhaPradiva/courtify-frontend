@@ -239,7 +239,7 @@ const BookingPaymentStatus = ({ booking, onStatusChange }) => {
 					</h3>
 					<form method="dialog" className="modal-action">
 						<button className="btn" autoFocus>
-							Tida
+							Tidak
 						</button>
 						<button type="button" className="btn btn-error" onClick={cancel}>
 							Ya

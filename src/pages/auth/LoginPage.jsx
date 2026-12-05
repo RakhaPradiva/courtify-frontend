@@ -52,11 +52,7 @@ const LoginPage = () => {
 					</div>
 				</header>
 
-				{error && error.status !== 422 && (
-					<Alert variant="error" className="text-sm">
-						{error.message}
-					</Alert>
-				)}
+				{error && error.status !== 422 && <Alert className="text-sm alert-error">{error.message}</Alert>}
 
 				<form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
 					<fieldset className="fieldset">

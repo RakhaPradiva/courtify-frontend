@@ -93,7 +93,9 @@ export const AuthProvider = ({ children }) => {
 			const response = await authApi.updateProfile(payload);
 			const updatedUser = response?.data ?? null;
 			if (updatedUser) {
-				persistSession(getStoredAuth().token, updatedUser);
+				// PUT /me tidak mengirim has_venue; gabungkan agar flag onboarding owner tidak hilang
+				const current = getStoredAuth();
+				persistSession(current.token, { ...current.user, ...updatedUser });
 			}
 			return updatedUser;
 		},

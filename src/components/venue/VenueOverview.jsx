@@ -16,7 +16,7 @@ const VenueOverview = ({ id }) => {
 	const booking = useBooking();
 	const [photoFailed, setPhotoFailed] = useState(false);
 	const [currentTime] = useState(() => timeFormat.format(Date.now()));
-	const [selectedCourtId, setSelectedCourtId] = useState(() => String(booking.venueId) === id ? booking.courtId : null);
+	const [selectedCourtId, setSelectedCourtId] = useState(() => (String(booking.venueId) === id ? booking.courtId : null));
 	const { data: venue, loading, error, refetch } = useApi((signal) => catalogApi.getVenueDetail(id, { signal }), [id]);
 	const hasHours = Boolean(venue?.open_time && venue?.close_time);
 	const opensAt = formatTimeShort(venue?.open_time);
@@ -50,7 +50,7 @@ const VenueOverview = ({ id }) => {
 					<div className="skeleton aspect-video w-full lg:aspect-2/1 lg:w-2/3" aria-hidden="true" />
 				</div>
 			) : error || !venue ? (
-				<Alert variant="error">
+				<Alert className="error">
 					<p className="font-semibold">{error?.status === 404 ? "Venue tidak ditemukan atau sudah tidak aktif." : (error?.message ?? "Respons detail venue tidak valid.")}</p>
 					{error?.status !== 404 && (
 						<button type="button" className="btn btn-primary btn-sm mt-2" onClick={refetch}>
@@ -94,10 +94,14 @@ const VenueOverview = ({ id }) => {
 									<p className="text-sm text-secondary">Foto venue tidak tersedia.</p>
 								)}
 							</figure>
-							<CourtPicker courts={courts} selectedCourtId={selectedCourt?.id} onSelect={(courtId) => {
-								if (courtId !== selectedCourt?.id) booking.resetDraft();
-								setSelectedCourtId(courtId);
-							}} />
+							<CourtPicker
+								courts={courts}
+								selectedCourtId={selectedCourt?.id}
+								onSelect={(courtId) => {
+									if (courtId !== selectedCourt?.id) booking.resetDraft();
+									setSelectedCourtId(courtId);
+								}}
+							/>
 						</div>
 						{selectedCourt && (
 							<div className="min-w-0 lg:col-start-3 lg:row-span-2 lg:row-start-1">

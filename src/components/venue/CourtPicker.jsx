@@ -1,5 +1,5 @@
 import { formatRupiah } from "../../lib/format";
-import { Alert } from "../../components";
+import Alert from "../Alert";
 
 const CourtPicker = ({ courts, selectedCourtId, onSelect }) => (
 	<section className="mt-5" aria-labelledby="court-picker-heading">
@@ -7,7 +7,7 @@ const CourtPicker = ({ courts, selectedCourtId, onSelect }) => (
 			Pilih Lapangan
 		</h2>
 		{!Array.isArray(courts) ? (
-			<Alert variant="error">Daftar lapangan tidak dapat dimuat.</Alert>
+			<Alert className="alert-error">Daftar lapangan tidak dapat dimuat.</Alert>
 		) : courts.length === 0 ? (
 			<p className="mt-1 text-sm text-secondary">Belum ada lapangan aktif di venue ini.</p>
 		) : (

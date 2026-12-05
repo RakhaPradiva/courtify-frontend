@@ -22,7 +22,7 @@ const VenueReviewList = ({ venueId, page, expanded }) => {
 	if (loading) return <div className="skeleton h-20" role="status" aria-label="Memuat ulasan" />;
 	if (error)
 		return (
-			<Alert variant="error">
+			<Alert className="alert-error">
 				<p>{error.message}</p>
 				<button type="button" className="btn btn-sm mt-2" onClick={refetch}>
 					Coba lagi

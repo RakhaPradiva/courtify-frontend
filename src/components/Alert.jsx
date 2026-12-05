@@ -1,6 +1,6 @@
-const Alert = ({ variant = "info", children, className }) => {
+const Alert = ({ children, className }) => {
 	return (
-		<div role="alert" className={`alert alert-soft alert-${variant} ${className}`}>
+		<div role="alert" className={`alert alert-soft ${className}`}>
 			{children}
 		</div>
 	);

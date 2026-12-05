@@ -1,7 +1,7 @@
 import { catalogApi } from "../../api";
 import { useApi } from "../../hooks";
 import { STORAGE_URL } from "../../lib/constants";
-import { Alert } from "../../components";
+import Alert from "../Alert";
 import { VenueCard } from "../venue";
 
 const FeaturedVenues = () => {
@@ -27,7 +27,7 @@ const FeaturedVenues = () => {
 			{loading ? (
 				<p className="text-center text-gray-500">Memuat venue...</p>
 			) : error ? (
-				<Alert variant="error">
+				<Alert className="alert-error">
 					<p className="font-semibold">{error.message}</p>
 					<button type="button" className="btn btn-primary btn-sm mt-2" onClick={refetch}>
 						Coba lagi
@@ -51,7 +51,7 @@ const FeaturedVenues = () => {
 					))}
 				</div>
 			) : (
-				<Alert variant="info">Tidak ada venue yang ditemukan.</Alert>
+				<Alert className="alert-info">Tidak ada venue yang ditemukan.</Alert>
 			)}
 		</section>
 	);
