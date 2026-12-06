@@ -1,10 +1,11 @@
 import { Route, Routes } from "react-router-dom";
-import { AuthLayout, PublicLayout } from "../layouts";
+import { AuthLayout, OwnerLayout, PublicLayout } from "../layouts";
 import { ROLES } from "../lib/constants";
 import { GuestRoute, ProtectedRoute, RoleRoute } from "./guards";
 import { LoginPage, RegisterPage } from "../pages/auth";
 import { CheckoutPage, BookingDetailPage, ProfilePage, TransactionHistoryPage, OwnerApplicationPage } from "../pages/customer";
 import { DetailVenuePage, HomePage, VenuesPage } from "../pages/public";
+import OwnerDashboardPage from "../pages/owner/OwnerDashboardPage";
 
 export const AppRouter = () => {
 	return (
@@ -33,7 +34,13 @@ export const AppRouter = () => {
 				</Route>
 			</Route>
 
-			<Route path="/"></Route>
+			<Route element={<RoleRoute allowedRoles={[ROLES.OWNER]} />}>
+				<Route path="/owner" element={<OwnerLayout />}>
+					<Route index element={<OwnerDashboardPage />} />
+					<Route path="venues" element={<p>Owner Venue</p>} />
+					<Route path="bookings" element={<p>Owner Booking</p>} />
+				</Route>
+			</Route>
 		</Routes>
 	);
 };

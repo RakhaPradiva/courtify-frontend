@@ -1,11 +1,17 @@
 import { Outlet } from "react-router-dom";
+import { SidebarNavbar } from "../components";
+import { useAuth } from "../contexts/AuthContext";
+import { ADMIN_NAV_LINKS } from "../lib/constants";
 
 export const AdminLayout = () => {
+	const { logout } = useAuth();
+
 	return (
-		<div className="min-h-screen bg-base-200 text-base-content">
-			<main>
+		<div className="min-h-dvh bg-base-200 text-base-content lg:flex">
+			<SidebarNavbar items={ADMIN_NAV_LINKS} onLogout={logout} ariaLabel="Navigasi admin" />
+			<main className="min-w-0 flex-1">
 				<Outlet />
 			</main>
 		</div>
 	);
-}
+};

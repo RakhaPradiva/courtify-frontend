@@ -1,6 +1,15 @@
 import { HiOutlineLightningBolt } from "react-icons/hi";
 import { IoShieldCheckmarkOutline } from "react-icons/io5";
-import { MdOutlineAccessTime, MdOutlineDashboard, MdOutlineFactCheck, MdOutlineHome, MdOutlineInfo, MdOutlinePeopleAlt, MdOutlineSupportAgent } from "react-icons/md";
+import {
+	MdOutlineAccessTime,
+	MdOutlineCalendarToday,
+	MdOutlineDashboard,
+	MdOutlineFactCheck,
+	MdOutlineHome,
+	MdOutlineInfo,
+	MdOutlinePeopleAlt,
+	MdOutlineSupportAgent,
+} from "react-icons/md";
 import { GiSoccerField } from "react-icons/gi";
 
 export const STORAGE_URL = import.meta.env.VITE_STORAGE_URL;
@@ -113,39 +122,42 @@ export const PUBLIC_NAV_LINKS = [
 export const OWNER_NAV_LINKS = [
 	{
 		label: "Dashboard",
-		href: "/ ",
+		href: "/owner",
 		icon: MdOutlineDashboard,
-	},
-	{
-		label: "Daftar Booking",
-		href: "/bookings",
+		end: true,
 	},
 	{
 		label: "Kelola Venue",
-		href: "/venues",
+		href: "/owner/venues",
 		icon: GiSoccerField,
+	},
+	{
+		label: "Daftar Booking",
+		href: "/owner/bookings",
+		icon: MdOutlineCalendarToday,
 	},
 ];
 
 export const ADMIN_NAV_LINKS = [
 	{
 		label: "Dashboard",
-		href: "/ ",
+		href: "/admin",
 		icon: MdOutlineDashboard,
+		end: true,
 	},
 	{
 		label: "Verifikasi Owner",
-		href: "/applications",
+		href: "/admin/applications",
 		icon: MdOutlineFactCheck,
 	},
 	{
 		label: "Kelola Pengguna",
-		href: "/users",
+		href: "/admin/users",
 		icon: MdOutlinePeopleAlt,
 	},
 	{
 		label: "Kelola Venue",
-		href: "/venues",
+		href: "/admin/venues",
 		icon: GiSoccerField,
 	},
 ];
