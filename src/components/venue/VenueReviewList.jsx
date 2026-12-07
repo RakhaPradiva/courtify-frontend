@@ -2,7 +2,7 @@ import { IoStarSharp } from "react-icons/io5";
 import { catalogApi } from "../../api";
 import { useApi } from "../../hooks";
 import { formatDateIndo } from "../../lib/format";
-import Alert from "../Alert";
+import { Alert } from "../common";
 
 const VenueReviewList = ({ venueId, page, expanded }) => {
 	const {

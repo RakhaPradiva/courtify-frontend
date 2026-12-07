@@ -1,5 +1,5 @@
 import { formatRupiah } from "../../lib/format";
-import Alert from "../Alert";
+import { Alert } from "../common";
 
 const CourtPicker = ({ courts, selectedCourtId, onSelect }) => (
 	<section className="mt-5" aria-labelledby="court-picker-heading">

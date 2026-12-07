@@ -1,5 +1,5 @@
-import { FOOTER_LINKS } from "../lib/constants";
-import logoClear from "../assets/courtify-logo-clear.png";
+import { FOOTER_LINKS } from "../../lib/constants";
+import logoClear from "../../assets/courtify-logo-clear.png";
 
 const FooterLinkGroup = ({ title, links }) => (
 	<nav>

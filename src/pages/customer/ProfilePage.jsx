@@ -4,7 +4,7 @@ import { ownerApplicationsApi } from "../../api";
 import { useAuth } from "../../contexts/AuthContext";
 import { useApi } from "../../hooks";
 import { getApplicationStatusMeta, ROLES } from "../../lib/constants";
-import Alert from "../../components/Alert";
+import { Alert } from "../../components/common";
 import EditProfileForm from "../../components/profile/EditProfileForm";
 
 const ROLE_LABEL = {

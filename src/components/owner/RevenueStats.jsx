@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Bar } from "react-chartjs-2";
 import { BarElement, CategoryScale, Chart as ChartJS, LinearScale, Tooltip } from "chart.js";
 import { ownerApi } from "../../api/owner";
-import Alert from "../Alert";
+import { Alert } from "../common";
 import { useApi } from "../../hooks/useApi";
 import { formatDateIndo, formatRupiah } from "../../lib/format";
 

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { catalogApi } from "../../api";
 import { useApi } from "../../hooks";
 import { STORAGE_URL } from "../../lib/constants";
-import { Pagination, Alert } from "../../components";
+import { Pagination, Alert } from "../../components/common";
 import { VenueCard } from "../../components/venue";
 
 const VenuesPage = () => {

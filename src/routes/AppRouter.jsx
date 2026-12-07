@@ -6,6 +6,7 @@ import { LoginPage, RegisterPage } from "../pages/auth";
 import { CheckoutPage, BookingDetailPage, ProfilePage, TransactionHistoryPage, OwnerApplicationPage } from "../pages/customer";
 import { DetailVenuePage, HomePage, VenuesPage } from "../pages/public";
 import OwnerDashboardPage from "../pages/owner/OwnerDashboardPage";
+import ManageVenueOwnerPage from "../pages/owner/ManageVenueOwnerPage";
 
 export const AppRouter = () => {
 	return (
@@ -37,7 +38,8 @@ export const AppRouter = () => {
 			<Route element={<RoleRoute allowedRoles={[ROLES.OWNER]} />}>
 				<Route path="/owner" element={<OwnerLayout />}>
 					<Route index element={<OwnerDashboardPage />} />
-					<Route path="venues" element={<p>Owner Venue</p>} />
+					<Route path="venues" element={<ManageVenueOwnerPage />} />
+					<Route path="venues/:id" element={<p className="p-8">Detail venue segera hadir.</p>} />
 					<Route path="bookings" element={<p>Owner Booking</p>} />
 				</Route>
 			</Route>

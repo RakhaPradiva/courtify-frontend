@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
-import { useAuth } from "../contexts/AuthContext";
-import { PUBLIC_NAV_LINKS } from "../lib/constants";
-import logoBrand from "../assets/courtify-logo-brand.png";
+import { useAuth } from "../../contexts/AuthContext";
+import { PUBLIC_NAV_LINKS } from "../../lib/constants";
+import logoBrand from "../../assets/courtify-logo-brand.png";
 import { MdOutlineLogout, MdPayments } from "react-icons/md";
 import { FaRegUserCircle } from "react-icons/fa";
 

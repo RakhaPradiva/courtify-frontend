@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ownerApi } from "../../api/owner";
 import { useApi } from "../../hooks/useApi";
-import Alert from "../Alert";
+import { Alert } from "../common";
 import { BOOKING_STATUS_META } from "../../lib/constants";
 import { formatDateIndo, formatRupiah, formatSlotRange } from "../../lib/format";
 

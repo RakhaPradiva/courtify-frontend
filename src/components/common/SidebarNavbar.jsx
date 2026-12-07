@@ -1,6 +1,6 @@
 import { MdOutlineLogout } from "react-icons/md";
 import { NavLink, useNavigate } from "react-router-dom";
-import logoClean from "../assets/courtify-logo-clear.png";
+import logoClean from "../../assets/courtify-logo-clear.png";
 
 const SidebarNavbar = ({ items, onLogout, ariaLabel = "Navigasi dashboard" }) => {
 	const navigate = useNavigate();

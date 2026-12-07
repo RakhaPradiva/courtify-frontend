@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import Alert from "../Alert";
+import { Alert } from "../common";
 import { mapServerErrorsToForm, useMutation } from "../../hooks";
 import { updateProfileSchema } from "../../lib/schemas";
 

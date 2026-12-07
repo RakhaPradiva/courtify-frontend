@@ -1,3 +1,5 @@
 import OwnerDashboardPage from "./OwnerDashboardPage";
+import ManageVenueOwnerPage from "./ManageVenueOwnerPage";
+import BookingOwnerPage from "./BookingOwnerPage";
 
-export { OwnerDashboardPage };
+export { OwnerDashboardPage, ManageVenueOwnerPage, BookingOwnerPage };

@@ -1,5 +1,5 @@
 import { Outlet } from "react-router-dom";
-import { Navbar, Footer, BottomNavbar } from "../components";
+import { Navbar, Footer, BottomNavbar } from "../components/common";
 import { PUBLIC_NAV_LINKS } from "../lib/constants";
 
 export const PublicLayout = () => {

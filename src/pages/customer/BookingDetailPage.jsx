@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { bookingsApi } from "../../api/bookings";
 import { useApi } from "../../hooks";
-import Alert from "../../components/Alert";
+import { Alert } from "../../components/common";
 import BookingDetails from "../../components/booking/BookingDetails";
 import SelectedSlots from "../../components/booking/SelectedSlots";
 import BookingPaymentStatus from "../../components/booking/BookingPaymentStatus";

@@ -4,7 +4,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FiAlertCircle, FiArrowRight, FiCheckCircle, FiChevronLeft, FiClock } from "react-icons/fi";
 import { ownerApplicationsApi } from "../../api";
-import Alert from "../../components/Alert";
+import { Alert } from "../../components/common";
 import { ApplicationStatusSidebar, DocumentUploadZone } from "../../components/owner-application";
 import { mapServerErrorsToForm, useApi, useMutation } from "../../hooks";
 import { ownerApplicationSchema } from "../../lib/schemas";

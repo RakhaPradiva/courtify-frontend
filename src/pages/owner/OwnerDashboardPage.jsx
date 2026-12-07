@@ -1,6 +1,6 @@
 import { useApi } from "../../hooks/useApi";
 import { ownerApi } from "../../api/owner";
-import { Alert } from "../../components";
+import { Alert } from "../../components/common";
 import { DashboardHeader, BookingsTable, KPIStrip, RevenueStats } from "../../components/owner";
 
 const OwnerDashboardPage = () => {

@@ -1,7 +1,7 @@
 import { FiAlertCircle, FiCheck, FiCheckCircle, FiClock, FiFileText, FiRefreshCw, FiShield, FiXCircle } from "react-icons/fi";
 import { APPLICATION_STATUSES, getApplicationStatusMeta } from "../../lib/constants";
 import { formatDateIndo } from "../../lib/format";
-import Alert from "../Alert";
+import { Alert } from "../common";
 
 const VERIFICATION_CHECKLIST = [
 	"Foto atau pindaian KTP, NPWP, atau NIB terlihat utuh dan tidak buram.",

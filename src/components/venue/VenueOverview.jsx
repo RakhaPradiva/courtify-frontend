@@ -3,7 +3,7 @@ import { IoStarSharp } from "react-icons/io5";
 import { Link } from "react-router-dom";
 import { useBooking } from "../../contexts";
 import { catalogApi } from "../../api";
-import Alert from "../Alert";
+import { Alert } from "../common";
 import CourtPicker from "./CourtPicker";
 import VenueInformation from "./VenueInformation";
 import VenueReviews from "./VenueReviews";

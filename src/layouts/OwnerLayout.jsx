@@ -1,5 +1,5 @@
 import { Outlet } from "react-router-dom";
-import { BottomNavbar, SidebarNavbar } from "../components";
+import { BottomNavbar, SidebarNavbar } from "../components/common";
 import { useAuth } from "../contexts/AuthContext";
 import { OWNER_NAV_LINKS } from "../lib/constants";
 

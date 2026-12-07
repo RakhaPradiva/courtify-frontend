@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import Alert from "../../components/Alert";
+import { Alert } from "../../components/common";
 import { bookingsApi } from "../../api/bookings";
 import { useApi, useMutation } from "../../hooks";
 import { BOOKING_STATUS_META } from "../../lib/constants";

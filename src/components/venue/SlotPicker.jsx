@@ -5,7 +5,7 @@ import { useBooking } from "../../contexts";
 import { useApi } from "../../hooks";
 import { BOOKING_RULES } from "../../lib/constants";
 import { formatRupiah, formatSlotRange, formatTimeShort, getWibDate, timeFormat } from "../../lib/format";
-import Alert from "../Alert";
+import { Alert } from "../common";
 
 const { MIN_SLOTS, MAX_SLOTS } = BOOKING_RULES;
 

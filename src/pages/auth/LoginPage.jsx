@@ -6,7 +6,7 @@ import { useAuth } from "../../contexts";
 import { mapServerErrorsToForm, useMutation } from "../../hooks";
 import { getDefaultHomeByRole } from "../../routes/guards";
 import logoBrand from "../../assets/courtify-logo-brand.png";
-import Alert from "../../components/Alert";
+import { Alert } from "../../components/common";
 
 const LoginPage = () => {
 	const navigate = useNavigate();
