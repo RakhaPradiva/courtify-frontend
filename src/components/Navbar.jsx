@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { PUBLIC_NAV_LINKS } from "../lib/constants";
 import logoBrand from "../assets/courtify-logo-brand.png";
@@ -9,6 +9,7 @@ import { FaRegUserCircle } from "react-icons/fa";
 const Navbar = () => {
 	const { isAuthenticated, isCustomer, user, logout } = useAuth();
 	const { pathname } = useLocation();
+	const navigate = useNavigate();
 	const isHomePage = pathname === "/";
 	const [isScrolled, setIsScrolled] = useState(window.scrollY > 280);
 	const displayName = user?.name || user?.email || "Akun";
@@ -71,7 +72,7 @@ const Navbar = () => {
 								</Link>
 							</li>
 							<li>
-								<button className="btn btn-md btn-error" type="button" onClick={logout}>
+								<button className="btn btn-md btn-error" type="button" onClick={() => logout(() => navigate("/"))}>
 									<MdOutlineLogout size={15} />
 									Keluar
 								</button>

@@ -102,17 +102,23 @@ export const AuthProvider = ({ children }) => {
 		[persistSession],
 	);
 
-	const logout = useCallback(async () => {
-		try {
-			if (getStoredAuth().token) {
-				await authApi.logout();
+	const logout = useCallback(
+		async (onLogout) => {
+			try {
+				if (getStoredAuth().token) {
+					await authApi.logout();
+				}
+			} catch {
+				// Tetap bersihkan sesi lokal meskipun token di server sudah kedaluwarsa
+			} finally {
+				clearSession(false);
+				if (typeof onLogout === "function") {
+					onLogout();
+				}
 			}
-		} catch {
-			// Tetap bersihkan sesi lokal meskipun token di server sudah kedaluwarsa
-		} finally {
-			clearSession(false);
-		}
-	}, [clearSession]);
+		},
+		[clearSession],
+	);
 
 	const value = useMemo(() => {
 		const user = authState.user;

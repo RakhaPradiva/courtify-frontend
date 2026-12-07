@@ -3,11 +3,11 @@ import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../contexts";
 import { ROLES } from "../lib/constants";
 
-export const getDefaultHomeByRole = (user) => {
+export const getDefaultHomeByRole = (user, hasVenue) => {
 	if (!user) return "/";
 	if (user.role === ROLES.ADMIN) return "/admin";
 	if (user.role === ROLES.OWNER) {
-		return user.has_venue ? "/owner" : "/owner/venues/new";
+		return hasVenue ? "/owner" : "/owner/venues/new";
 	}
 	return "/";
 };
@@ -16,11 +16,11 @@ export const getDefaultHomeByRole = (user) => {
  * Hanya dapat diakses pengguna yang belum login (login / register).
  */
 export const GuestRoute = () => {
-	const { isAuthenticated, user } = useAuth();
+	const { isAuthenticated, isSyncing, user } = useAuth();
 	const location = useLocation();
 
-	if (isAuthenticated) {
-		const redirectTo = location.state?.from?.pathname || getDefaultHomeByRole(user);
+	if (isAuthenticated && !isSyncing) {
+		const redirectTo = location.state?.from?.pathname || getDefaultHomeByRole(user, user.has_venue);
 		return <Navigate to={redirectTo} replace />;
 	}
 
@@ -60,7 +60,7 @@ export const RoleRoute = ({ allowedRoles = [], requireVenue = false, requireNoVe
 	}
 
 	if (allowedRoles.length > 0 && !allowedRoles.includes(user?.role)) {
-		return <Navigate to={getDefaultHomeByRole(user)} replace />;
+		return <Navigate to={getDefaultHomeByRole(user, hasVenue)} replace />;
 	}
 
 	if (user?.role === ROLES.OWNER) {
