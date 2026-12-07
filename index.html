@@ -1,14 +1,1123 @@
-<!doctype html>
-<html lang="en" data-theme="courtify">
-	<head>
-		<meta charset="UTF-8" />
-		<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-		<title>Courtify</title>
-		<script src="%VITE_MIDTRANS_SNAP_URL%" data-client-key="%VITE_MIDTRANS_CLIENT_KEY%"></script>
-	</head>
-	<body>
-		<div id="root"></div>
-		<script type="module" src="/src/main.jsx"></script>
-	</body>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courtify — Admin Panel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+  </style>
+</head>
+<body class="flex h-screen overflow-hidden antialiased">
+
+  <!-- ==========================================
+       SIDEBAR (DARK NAVY #0B1324)
+  =========================================== -->
+  <aside class="w-64 bg-[#0B1324] text-white flex flex-col justify-between shrink-0 select-none">
+    <div>
+      <!-- Brand header -->
+      <div class="p-6 pb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-[#0D9468] flex items-center justify-center font-bold text-white text-base shadow-sm">
+            C
+          </div>
+          <span class="font-bold text-lg tracking-tight text-white">Courtify</span>
+        </div>
+        <div class="mt-5 flex items-center gap-2 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+          ADMIN PANEL
+        </div>
+      </div>
+
+      <!-- Navigation menu -->
+      <nav class="px-3 space-y-1 mt-1">
+        <button onclick="switchPage('verifikasi')" id="nav-verifikasi"
+          class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors bg-[#0D9468] text-white">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          Verifikasi Owner
+        </button>
+
+        <button onclick="switchPage('pengguna')" id="nav-pengguna"
+          class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800/70 hover:text-white">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          Kelola Pengguna
+        </button>
+
+        <button onclick="switchPage('venue')" id="nav-venue"
+          class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800/70 hover:text-white">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+          </svg>
+          Kelola Venue
+        </button>
+      </nav>
+    </div>
+
+    <!-- Bottom logout -->
+    <div class="p-4 border-t border-slate-800/80">
+      <button onclick="openSimulationModal('Simulasi keluar dari sesi Admin')"
+        class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800/60 transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+        </svg>
+        Keluar
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==========================================
+       MAIN CONTENT AREA
+  =========================================== -->
+  <main class="flex-1 overflow-y-auto bg-[#F8FAFC] p-8">
+    <div class="max-w-6xl mx-auto">
+
+      <!-- ======================================================
+           HALAMAN 1: VERIFIKASI PENGAJUAN OWNER
+      ======================================================= -->
+      <section id="page-verifikasi" class="space-y-6">
+        <!-- Breadcrumb and header -->
+        <div>
+          <p class="text-xs text-slate-400 mb-1">Admin / Verifikasi Pengajuan Owner</p>
+          <h1 class="text-2xl font-bold text-slate-900">Verifikasi Pengajuan Owner</h1>
+          <p class="text-sm text-slate-500 mt-0.5">Tinjau pengajuan pemilik lapangan baru beserta kelengkapan berkas identitas usaha.</p>
+        </div>
+
+        <!-- 3 stat cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white border border-slate-200/80 rounded-xl p-5 shadow-xs">
+            <p class="text-xs font-medium text-slate-500">Menunggu verifikasi</p>
+            <p id="stat-owner-pending" class="text-2xl font-bold text-amber-600 mt-2">2</p>
+          </div>
+          <div class="bg-white border border-slate-200/80 rounded-xl p-5 shadow-xs">
+            <p class="text-xs font-medium text-slate-500">Disetujui</p>
+            <p id="stat-owner-approved" class="text-2xl font-bold text-[#0D9468] mt-2">1</p>
+          </div>
+          <div class="bg-white border border-slate-200/80 rounded-xl p-5 shadow-xs">
+            <p class="text-xs font-medium text-slate-500">Ditolak</p>
+            <p id="stat-owner-rejected" class="text-2xl font-bold text-rose-600 mt-2">0</p>
+          </div>
+        </div>
+
+        <!-- Filter and table card -->
+        <div class="bg-white border border-slate-200/80 rounded-xl shadow-xs">
+          <!-- Filter Bar -->
+          <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2 flex-wrap" id="owner-filter-tabs">
+              <button onclick="setOwnerFilter('Semua')" data-filter="Semua"
+                class="owner-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#E6F4EF] text-[#0D9468] transition-colors">
+                Semua
+              </button>
+              <button onclick="setOwnerFilter('Pending')" data-filter="Pending"
+                class="owner-tab px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 transition-colors">
+                Pending (<span id="tab-pending-count">2</span>)
+              </button>
+              <button onclick="setOwnerFilter('Approved')" data-filter="Approved"
+                class="owner-tab px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 transition-colors">
+                Approved
+              </button>
+              <button onclick="setOwnerFilter('Rejected')" data-filter="Rejected"
+                class="owner-tab px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 transition-colors">
+                Rejected
+              </button>
+            </div>
+
+            <!-- Search input -->
+            <div class="relative w-full sm:w-64">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+              <input type="text" id="owner-search" oninput="renderOwnerTable()" placeholder="Cari nama usaha atau pemohon..."
+                class="w-full pl-9 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#0D9468] text-slate-700 placeholder:text-slate-400">
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-100 text-[11px] font-semibold text-slate-400 uppercase tracking-wider bg-slate-50/50">
+                  <th class="py-3.5 px-5">Pemohon</th>
+                  <th class="py-3.5 px-5">Nama Usaha</th>
+                  <th class="py-3.5 px-5">Tanggal</th>
+                  <th class="py-3.5 px-5">Status</th>
+                  <th class="py-3.5 px-5 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="owner-table-body" class="divide-y divide-slate-100 text-sm">
+                <!-- Diisi melalui JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Footer info -->
+          <div class="px-5 py-3 border-t border-slate-100 text-xs text-slate-400" id="owner-table-footer">
+            3 pengajuan ditampilkan
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+           HALAMAN 2: KELOLA PENGGUNA
+      ======================================================= -->
+      <section id="page-pengguna" class="space-y-6 hidden">
+        <div>
+          <p class="text-xs text-slate-400 mb-1">Admin / Kelola Pengguna</p>
+          <h1 class="text-2xl font-bold text-slate-900">Kelola Pengguna</h1>
+          <p class="text-sm text-slate-500 mt-0.5">Kelola akun pengguna, filter berdasarkan peran, dan atur status akses akun.</p>
+        </div>
+
+        <!-- 3 stat cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white border border-slate-200/80 rounded-xl p-5 shadow-xs">
+            <p class="text-xs font-medium text-slate-500">Total akun terdaftar</p>
+            <p id="stat-user-total" class="text-2xl font-bold text-slate-900 mt-2">5</p>
+          </div>
+          <div class="bg-white border border-slate-200/80 rounded-xl p-5 shadow-xs">
+            <p class="text-xs font-medium text-slate-500">Pemilik venue aktif</p>
+            <p id="stat-user-owner" class="text-2xl font-bold text-[#0D9468] mt-2">2</p>
+          </div>
+          <div class="bg-white border border-slate-200/80 rounded-xl p-5 shadow-xs">
+            <p class="text-xs font-medium text-slate-500">Akun ditangguhkan</p>
+            <p id="stat-user-suspended" class="text-2xl font-bold text-rose-600 mt-2">1</p>
+          </div>
+        </div>
+
+        <!-- Filter and table card -->
+        <div class="bg-white border border-slate-200/80 rounded-xl shadow-xs">
+          <div class="p-4 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <!-- Role tabs -->
+            <div class="flex items-center gap-2">
+              <button onclick="setUserRoleFilter('Semua')" data-role="Semua"
+                class="user-role-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#E6F4EF] text-[#0D9468] transition-colors">
+                Semua
+              </button>
+              <button onclick="setUserRoleFilter('Customer')" data-role="Customer"
+                class="user-role-tab px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 transition-colors">
+                Customer
+              </button>
+              <button onclick="setUserRoleFilter('Owner')" data-role="Owner"
+                class="user-role-tab px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 transition-colors">
+                Owner
+              </button>
+            </div>
+
+            <!-- Right controls: status dropdown + search -->
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <!-- Custom Status Dropdown (Sesuai Screenshot 1830) -->
+              <div class="relative" id="user-status-dropdown-wrapper">
+                <button onclick="toggleUserStatusDropdown()" type="button"
+                  class="flex items-center justify-between gap-3 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 min-w-[130px]">
+                  <span id="user-status-label">Status: Semua</span>
+                  <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </button>
+
+                <div id="user-status-menu" class="hidden absolute right-0 mt-1.5 w-36 bg-white border border-slate-200 rounded-xl shadow-lg py-1.5 z-20">
+                  <button onclick="setUserStatusFilter('Semua')" class="w-full text-left px-3.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">
+                    Semua
+                  </button>
+                  <button onclick="setUserStatusFilter('Active')" class="w-full text-left px-3.5 py-1.5 text-xs font-medium text-[#0D9468] hover:bg-slate-50">
+                    Active
+                  </button>
+                  <button onclick="setUserStatusFilter('Suspended')" class="w-full text-left px-3.5 py-1.5 text-xs font-medium text-rose-600 hover:bg-slate-50">
+                    Suspended
+                  </button>
+                </div>
+              </div>
+
+              <!-- Search input -->
+              <div class="relative w-full sm:w-60">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <input type="text" id="user-search" oninput="renderUserTable()" placeholder="Cari nama atau email..."
+                  class="w-full pl-9 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#0D9468] text-slate-700 placeholder:text-slate-400">
+              </div>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-100 text-[11px] font-semibold text-slate-400 uppercase tracking-wider bg-slate-50/50">
+                  <th class="py-3.5 px-5">Nama Pengguna</th>
+                  <th class="py-3.5 px-5">Email</th>
+                  <th class="py-3.5 px-5">Peran</th>
+                  <th class="py-3.5 px-5">Status</th>
+                  <th class="py-3.5 px-5 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="user-table-body" class="divide-y divide-slate-100 text-sm">
+                <!-- Diisi melalui JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Footer note -->
+          <div class="px-5 py-3 border-t border-slate-100 text-[11px] text-slate-400">
+            Data simulasi. Akun yang ditangguhkan tidak dapat masuk sampai diaktifkan kembali.
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+           HALAMAN 3: KELOLA VENUE
+      ======================================================= -->
+      <section id="page-venue" class="space-y-6 hidden">
+        <div>
+          <p class="text-xs text-slate-400 mb-1">Admin / Kelola Venue</p>
+          <h1 class="text-2xl font-bold text-slate-900">Kelola Semua Venue</h1>
+          <p class="text-sm text-slate-500 mt-0.5">Kelola informasi venue dan atur visibilitasnya di katalog publik.</p>
+        </div>
+
+        <div class="bg-white border border-slate-200/80 rounded-xl shadow-xs">
+          <!-- Filter bar -->
+          <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <button onclick="setVenueFilter('Semua')" data-vfilter="Semua"
+                class="venue-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#0D9468] text-white transition-colors">
+                Semua
+              </button>
+              <button onclick="setVenueFilter('Aktif')" data-vfilter="Aktif"
+                class="venue-tab px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 transition-colors">
+                Aktif
+              </button>
+              <button onclick="setVenueFilter('Nonaktif')" data-vfilter="Nonaktif"
+                class="venue-tab px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 transition-colors">
+                Nonaktif
+              </button>
+            </div>
+
+            <!-- Search input -->
+            <div class="relative w-full sm:w-64">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+              <input type="text" id="venue-search" oninput="renderVenueTable()" placeholder="Cari nama venue, kota, atau pemilik..."
+                class="w-full pl-9 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#0D9468] text-slate-700 placeholder:text-slate-400">
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-100 text-[11px] font-semibold text-slate-400 uppercase tracking-wider bg-slate-50/50">
+                  <th class="py-3.5 px-5">Nama Venue</th>
+                  <th class="py-3.5 px-5">Pemilik / Kontak</th>
+                  <th class="py-3.5 px-5">Kota & Alamat</th>
+                  <th class="py-3.5 px-5">Jam Operasional</th>
+                  <th class="py-3.5 px-5">Status Katalog</th>
+                  <th class="py-3.5 px-5 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="venue-table-body" class="divide-y divide-slate-100 text-sm">
+                <!-- Diisi melalui JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="px-5 py-3 border-t border-slate-100 text-xs text-slate-400" id="venue-table-footer">
+            Menampilkan 4 venue
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==========================================
+       DRAWER: DETAIL / TINJAU PENGAJUAN OWNER
+  =========================================== -->
+  <div id="owner-drawer-backdrop" onclick="closeOwnerDrawer()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] z-30 hidden transition-opacity"></div>
+  <aside id="owner-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-40 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Drawer Header -->
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <h2 class="text-base font-bold text-slate-900">Detail Pengajuan</h2>
+        <span id="drawer-status-badge" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-600">
+          • Pending
+        </span>
+      </div>
+      <button onclick="closeOwnerDrawer()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer content -->
+    <div class="p-6 overflow-y-auto flex-1 space-y-5 text-sm">
+      <div>
+        <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Nama Usaha</p>
+        <p id="drawer-nama-usaha" class="font-semibold text-slate-900 mt-0.5">-</p>
+      </div>
+
+      <div>
+        <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Pemohon</p>
+        <p id="drawer-pemohon" class="text-slate-800 mt-0.5">-</p>
+      </div>
+
+      <div>
+        <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Nomor Telepon</p>
+        <p id="drawer-telepon" class="text-slate-700 mt-0.5">-</p>
+      </div>
+
+      <div>
+        <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Alamat Calon Venue</p>
+        <p id="drawer-alamat" class="text-slate-700 mt-0.5">-</p>
+      </div>
+
+      <div>
+        <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Alasan Pengajuan</p>
+        <p id="drawer-alasan" class="text-slate-700 mt-0.5 leading-relaxed">-</p>
+      </div>
+
+      <!-- Berkas identitas/venue -->
+      <div class="pt-1">
+        <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50/60">
+          <p class="text-xs font-semibold text-slate-700 mb-2">Berkas Identitas / Venue</p>
+          <div class="flex items-center gap-2 text-xs text-slate-600">
+            <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <span id="drawer-berkas-nama">Berkas belum tersedia</span>
+          </div>
+        </div>
+
+        <!-- Pratinjau PDF box -->
+        <div id="drawer-pdf-preview" class="mt-3 border border-slate-200 rounded-xl h-44 flex flex-col items-center justify-center bg-slate-50/40 p-4 text-center">
+          <!-- Diisi via JS -->
+        </div>
+      </div>
+
+      <!-- Catatan admin (hanya tampil jika status Pending atau Rejected) -->
+      <div id="drawer-catatan-section" class="pt-1">
+        <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+          Catatan Admin <span class="text-slate-400 font-normal">(Wajib jika ditolak)</span>
+        </label>
+        <textarea id="drawer-catatan-input" rows="3" placeholder="Tulis alasan penolakan atau catatan verifikasi..."
+          class="w-full rounded-xl border border-slate-200 p-3 text-xs text-slate-800 focus:outline-none focus:border-[#0D9468] resize-none"></textarea>
+      </div>
+    </div>
+
+    <!-- Drawer footer actions (hanya tampil jika Pending) -->
+    <div id="drawer-footer-actions" class="p-4 border-t border-slate-100 bg-white flex items-center gap-3">
+      <button onclick="handleRejectClick()"
+        class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold text-xs transition-colors">
+        Tolak
+      </button>
+      <button onclick="openApproveModal()"
+        class="flex-1 py-2.5 px-4 rounded-xl bg-[#0D9468] hover:bg-[#0B7A56] text-white font-semibold text-xs transition-colors shadow-xs">
+        Setujui & Jadikan Owner
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==========================================
+       MODAL KONFIRMASI UNIVERSAL
+  =========================================== -->
+  <div id="confirm-modal" class="fixed inset-0 bg-slate-900/45 backdrop-blur-[1px] z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-100">
+      <h3 id="modal-title" class="text-base font-bold text-slate-900">Judul Modal</h3>
+      <p id="modal-desc" class="text-xs text-slate-500 mt-2 leading-relaxed">Deskripsi modal.</p>
+      <div id="modal-buttons" class="mt-6 flex items-center justify-end gap-2.5">
+        <!-- Diisi secara dinamis -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       JAVASCRIPT LOGIC & API INTEGRATION
+  =========================================== -->
+  <script>
+    const API_BASE = 'http://localhost:5000/api';
+
+    // State Lokal (Fallback otomatis jika backend tidak aktif)
+    let ownerData = [
+      {
+        id: 1,
+        pemohon: 'Rendra Wijaya',
+        email: 'rendra.wijaya@mail.test',
+        namaUsaha: 'Garuda Futsal Center',
+        nomorTelepon: '0812-3456-7890',
+        alamatCalonVenue: 'Jl. Sudirman No. 88, Bandung',
+        alasanPengajuan: 'Mengelola lapangan futsal indoor sejak 2023 dan ingin mendigitalkan sistem pemesanan.',
+        berkas: 'berkas_identitas_rendra.pdf',
+        hasBerkas: true,
+        tanggal: '27 Nov 2026',
+        status: 'Pending',
+        catatanAdmin: ''
+      },
+      {
+        id: 2,
+        pemohon: 'Siti Aminah',
+        email: 'siti.aminah@mail.test',
+        namaUsaha: 'Bintang Sport Arena',
+        nomorTelepon: '',
+        alamatCalonVenue: '',
+        alasanPengajuan: '',
+        berkas: '',
+        hasBerkas: false,
+        tanggal: '26 Nov 2026',
+        status: 'Pending',
+        catatanAdmin: ''
+      },
+      {
+        id: 3,
+        pemohon: 'Budi Santoso',
+        email: 'budi.santoso@mail.test',
+        namaUsaha: 'Futsal Arena Cempaka',
+        nomorTelepon: '',
+        alamatCalonVenue: '',
+        alasanPengajuan: '',
+        berkas: '',
+        hasBerkas: false,
+        tanggal: '20 Nov 2026',
+        status: 'Approved',
+        catatanAdmin: ''
+      }
+    ];
+
+    let userData = [
+      { id: 1, nama: 'Admin Utama', email: 'admin@courtify.test', peran: 'Admin', status: 'Active', isSelf: true },
+      { id: 2, nama: 'Budi Santoso', email: 'budi.santoso@mail.test', peran: 'Customer', status: 'Active', isSelf: false },
+      { id: 3, nama: 'Rina Puspitasari', email: 'rina.puspitasari@venuemore.test', peran: 'Owner', status: 'Active', isSelf: false },
+      { id: 4, nama: 'Maya Putri', email: 'maya.putri@mail.test', peran: 'Owner', status: 'Active', isSelf: false },
+      { id: 5, nama: 'Dewi Lestari', email: 'dewi.lestari@mail.test', peran: 'Owner', status: 'Suspended', isSelf: false }
+    ];
+
+    let venueData = [
+      {
+        id: 1,
+        namaVenue: 'Futsal Arena Cempaka',
+        pemilik: 'Budi Santoso',
+        kontakPemilik: '081234567890',
+        kota: 'Bandung',
+        alamat: 'Jl. Cempaka No. 12',
+        jamOperasional: '08:00 - 22:00',
+        statusKatalog: 'Aktif',
+        lapangan: [
+          { nama: 'Lapangan A - Rumput Sintetis', tipe: 'Indoor' },
+          { nama: 'Lapangan B - Vinyl', tipe: 'Indoor' }
+        ],
+        fasilitas: 'Parkir, Wi-Fi, Kantin, Musala'
+      },
+      {
+        id: 2,
+        namaVenue: 'Garuda Futsal Center',
+        pemilik: 'Rendra Wijaya',
+        kontakPemilik: '081987654321',
+        kota: 'Bandung',
+        alamat: 'Jl. Soekarno Hatta No. 88',
+        jamOperasional: '09:00 - 23:00',
+        statusKatalog: 'Aktif',
+        lapangan: [
+          { nama: 'Lapangan 1 - Interlock', tipe: 'Indoor' },
+          { nama: 'Lapangan 2 - Interlock', tipe: 'Indoor' }
+        ],
+        fasilitas: 'Parkir Luas, Ruang Ganti, Wi-Fi'
+      },
+      {
+        id: 3,
+        namaVenue: 'Bintang Sport Arena',
+        pemilik: 'Siti Aminah',
+        kontakPemilik: '085612349876',
+        kota: 'Jakarta',
+        alamat: 'Jl. Gatot Subroto Kav. 5',
+        jamOperasional: '07:00 - 22:00',
+        statusKatalog: 'Aktif',
+        lapangan: [{ nama: 'Court A - Vinyl Pro', tipe: 'Indoor' }],
+        fasilitas: 'AC, Cafe, Toilet, Parkir'
+      },
+      {
+        id: 4,
+        namaVenue: 'Indoor Futsal Dago',
+        pemilik: 'Ahmad Fauzi',
+        kontakPemilik: '082144556677',
+        kota: 'Bandung',
+        alamat: 'Jl. Ir. H. Juanda No. 110',
+        jamOperasional: '09:00 - 21:00',
+        statusKatalog: 'Nonaktif',
+        lapangan: [{ nama: 'Lapangan Utama - Sintetis', tipe: 'Indoor' }],
+        fasilitas: 'Parkir, Toilet, Warung'
+      }
+    ];
+
+    // Filter states
+    let currentOwnerFilter = 'Semua';
+    let selectedOwnerId = null;
+
+    let currentUserRoleFilter = 'Semua';
+    let currentUserStatusFilter = 'Semua';
+
+    let currentVenueFilter = 'Semua';
+    let expandedVenueIds = new Set([1]); // Default baris pertama terbuka sesuai Screenshot 1827
+
+    // ==========================================
+    // INIT & SYNC DATA FROM BACKEND
+    // ==========================================
+    async function syncFromBackend() {
+      try {
+        const [resOwner, resUser, resVenue] = await Promise.all([
+          fetch(`${API_BASE}/owner-applications`),
+          fetch(`${API_BASE}/users`),
+          fetch(`${API_BASE}/venues`)
+        ]);
+        if (resOwner.ok) ownerData = (await resOwner.json()).data;
+        if (resUser.ok) userData = (await resUser.json()).data;
+        if (resVenue.ok) venueData = (await resVenue.json()).data;
+      } catch (err) {
+        console.info('Berjalan menggunakan mode data lokal (Backend belum aktif).');
+      }
+      renderOwnerTable();
+      renderUserTable();
+      renderVenueTable();
+    }
+
+    // ==========================================
+    // NAVIGASI HALAMAN SIDEBAR
+    // ==========================================
+    function switchPage(page) {
+      ['verifikasi', 'pengguna', 'venue'].forEach(p => {
+        document.getElementById(`page-${p}`).classList.add('hidden');
+        const btn = document.getElementById(`nav-${p}`);
+        btn.classList.remove('bg-[#0D9468]', 'text-white');
+        btn.classList.add('text-slate-300', 'hover:bg-slate-800/70', 'hover:text-white');
+      });
+
+      document.getElementById(`page-${page}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`nav-${page}`);
+      activeBtn.classList.add('bg-[#0D9468]', 'text-white');
+      activeBtn.classList.remove('text-slate-300', 'hover:bg-slate-800/70', 'hover:text-white');
+    }
+
+    // ==========================================
+    // LOGIKA HALAMAN 1: VERIFIKASI OWNER
+    // ==========================================
+    function setOwnerFilter(status) {
+      currentOwnerFilter = status;
+      document.querySelectorAll('.owner-tab').forEach(btn => {
+        if (btn.dataset.filter === status) {
+          btn.className = 'owner-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#E6F4EF] text-[#0D9468] transition-colors';
+        } else {
+          btn.className = 'owner-tab px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 transition-colors';
+        }
+      });
+      renderOwnerTable();
+    }
+
+    function renderOwnerTable() {
+      const search = document.getElementById('owner-search').value.toLowerCase();
+      const pendingCount = ownerData.filter(d => d.status === 'Pending').length;
+      const approvedCount = ownerData.filter(d => d.status === 'Approved').length;
+      const rejectedCount = ownerData.filter(d => d.status === 'Rejected').length;
+
+      document.getElementById('stat-owner-pending').textContent = pendingCount;
+      document.getElementById('stat-owner-approved').textContent = approvedCount;
+      document.getElementById('stat-owner-rejected').textContent = rejectedCount;
+      document.getElementById('tab-pending-count').textContent = pendingCount;
+
+      const filtered = ownerData.filter(item => {
+        const matchStatus = currentOwnerFilter === 'Semua' || item.status === currentOwnerFilter;
+        const matchSearch = item.pemohon.toLowerCase().includes(search) || item.namaUsaha.toLowerCase().includes(search);
+        return matchStatus && matchSearch;
+      });
+
+      const tbody = document.getElementById('owner-table-body');
+      tbody.innerHTML = filtered.map(item => {
+        let badge = '';
+        if (item.status === 'Pending') {
+          badge = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-600">• Pending</span>`;
+        } else if (item.status === 'Approved') {
+          badge = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#E6F4EF] text-[#0D9468]">• Approved</span>`;
+        } else {
+          badge = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-50 text-rose-600">• Rejected</span>`;
+        }
+
+        const actionLabel = item.status === 'Pending' ? 'Tinjau' : 'Detail';
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition-colors">
+            <td class="py-4 px-5 font-semibold text-slate-800">${item.pemohon}</td>
+            <td class="py-4 px-5 text-slate-600">${item.namaUsaha}</td>
+            <td class="py-4 px-5 text-slate-500 text-xs">${item.tanggal}</td>
+            <td class="py-4 px-5">${badge}</td>
+            <td class="py-4 px-5 text-right">
+              <button onclick="openOwnerDrawer(${item.id})"
+                class="px-3.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors">
+                ${actionLabel}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('owner-table-footer').textContent = `${filtered.length} pengajuan ditampilkan`;
+    }
+
+    function openOwnerDrawer(id) {
+      selectedOwnerId = id;
+      const item = ownerData.find(d => d.id === id);
+      if (!item) return;
+
+      document.getElementById('drawer-nama-usaha').textContent = item.namaUsaha;
+      document.getElementById('drawer-pemohon').textContent = item.email ? `${item.pemohon} (${item.email})` : item.pemohon;
+      document.getElementById('drawer-telepon').textContent = item.nomorTelepon || 'Belum tersedia pada data contoh';
+      document.getElementById('drawer-alamat').textContent = item.alamatCalonVenue || 'Belum tersedia pada data contoh';
+      document.getElementById('drawer-alasan').textContent = item.alasanPengajuan || 'Belum tersedia pada data contoh';
+
+      const badgeEl = document.getElementById('drawer-status-badge');
+      if (item.status === 'Pending') {
+        badgeEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-600';
+        badgeEl.textContent = '• Pending';
+      } else if (item.status === 'Approved') {
+        badgeEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#E6F4EF] text-[#0D9468]';
+        badgeEl.textContent = '• Approved';
+      } else {
+        badgeEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-50 text-rose-600';
+        badgeEl.textContent = '• Rejected';
+      }
+
+      const berkasNamaEl = document.getElementById('drawer-berkas-nama');
+      const pdfPreviewEl = document.getElementById('drawer-pdf-preview');
+
+      if (item.hasBerkas) {
+        berkasNamaEl.textContent = item.berkas;
+        pdfPreviewEl.innerHTML = `
+          <div class="w-12 h-14 rounded-lg bg-rose-50 border border-rose-200 flex flex-col items-center justify-center text-rose-600 font-bold text-[11px] mb-2">
+            PDF
+            <div class="w-6 h-0.5 bg-rose-300 mt-1"></div>
+            <div class="w-6 h-0.5 bg-rose-300 mt-0.5"></div>
+          </div>
+          <p class="text-[11px] text-slate-500">Pratinjau PDF • Ilustrasi</p>
+        `;
+      } else {
+        berkasNamaEl.textContent = 'Berkas belum tersedia';
+        pdfPreviewEl.innerHTML = `
+          <p class="text-xs text-slate-400">Pratinjau tidak tersedia pada data contoh</p>
+        `;
+      }
+
+      const catatanSection = document.getElementById('drawer-catatan-section');
+      const footerActions = document.getElementById('drawer-footer-actions');
+      const catatanInput = document.getElementById('drawer-catatan-input');
+
+      catatanInput.value = item.catatanAdmin || '';
+
+      if (item.status === 'Pending') {
+        catatanSection.classList.remove('hidden');
+        footerActions.classList.remove('hidden');
+        catatanInput.disabled = false;
+      } else if (item.status === 'Rejected') {
+        catatanSection.classList.remove('hidden');
+        footerActions.classList.add('hidden');
+        catatanInput.disabled = true;
+      } else {
+        catatanSection.classList.add('hidden');
+        footerActions.classList.add('hidden');
+      }
+
+      document.getElementById('owner-drawer-backdrop').classList.remove('hidden');
+      document.getElementById('owner-drawer').classList.remove('translate-x-full');
+    }
+
+    function closeOwnerDrawer() {
+      document.getElementById('owner-drawer-backdrop').classList.add('hidden');
+      document.getElementById('owner-drawer').classList.add('translate-x-full');
+    }
+
+    // Modal persetujuan owner 
+    function openApproveModal() {
+      showModal(
+        'Setujui pengajuan ini?',
+        'Pemohon akan mendapat akses sebagai Owner. Konfirmasi ini hanya simulasi prototipe.',
+        `
+          <button onclick="closeModal()" class="px-4 py-2 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50">
+            Batal
+          </button>
+          <button onclick="confirmApproveOwner()" class="px-4 py-2 rounded-lg bg-[#0D9468] hover:bg-[#0B7A56] text-xs font-semibold text-white">
+            Setujui
+          </button>
+        `
+      );
+    }
+
+    async function confirmApproveOwner() {
+      const item = ownerData.find(d => d.id === selectedOwnerId);
+      if (item) {
+        item.status = 'Approved';
+        try {
+          await fetch(`${API_BASE}/owner-applications/${item.id}/approve`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ catatanAdmin: '' })
+          });
+        } catch (e) {}
+      }
+      closeModal();
+      closeOwnerDrawer();
+      renderOwnerTable();
+    }
+
+    // Validasi dan penolakan owner 
+    function handleRejectClick() {
+      const catatan = document.getElementById('drawer-catatan-input').value.trim();
+      if (!catatan) {
+        showModal(
+          'Alasan penolakan diperlukan',
+          'Isi Catatan Admin sebelum menolak pengajuan ini.',
+          `
+            <button onclick="closeModal()" class="px-4 py-2 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-semibold">
+              Kembali ke catatan
+            </button>
+          `
+        );
+        return;
+      }
+
+      const item = ownerData.find(d => d.id === selectedOwnerId);
+      if (item) {
+        item.status = 'Rejected';
+        item.catatanAdmin = catatan;
+        fetch(`${API_BASE}/owner-applications/${item.id}/reject`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ catatanAdmin: catatan })
+        }).catch(() => {});
+      }
+      closeOwnerDrawer();
+      renderOwnerTable();
+    }
+
+    // ==========================================
+    // LOGIKA HALAMAN 2: KELOLA PENGGUNA
+    // ==========================================
+    function setUserRoleFilter(role) {
+      currentUserRoleFilter = role;
+      document.querySelectorAll('.user-role-tab').forEach(btn => {
+        if (btn.dataset.role === role) {
+          btn.className = 'user-role-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#E6F4EF] text-[#0D9468] transition-colors';
+        } else {
+          btn.className = 'user-role-tab px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 transition-colors';
+        }
+      });
+      renderUserTable();
+    }
+
+    function toggleUserStatusDropdown() {
+      document.getElementById('user-status-menu').classList.toggle('hidden');
+    }
+
+    function setUserStatusFilter(status) {
+      currentUserStatusFilter = status;
+      document.getElementById('user-status-label').textContent = `Status: ${status}`;
+      document.getElementById('user-status-menu').classList.add('hidden');
+      renderUserTable();
+    }
+
+    function renderUserTable() {
+      const search = document.getElementById('user-search').value.toLowerCase();
+
+      document.getElementById('stat-user-total').textContent = userData.length;
+      document.getElementById('stat-user-owner').textContent = userData.filter(u => u.peran === 'Owner' && u.status === 'Active').length;
+      document.getElementById('stat-user-suspended').textContent = userData.filter(u => u.status === 'Suspended').length;
+
+      const filtered = userData.filter(u => {
+        const matchRole = currentUserRoleFilter === 'Semua' || u.peran === currentUserRoleFilter;
+        const matchStatus = currentUserStatusFilter === 'Semua' || u.status === currentUserStatusFilter;
+        const matchSearch = u.nama.toLowerCase().includes(search) || u.email.toLowerCase().includes(search);
+        return matchRole && matchStatus && matchSearch;
+      });
+
+      const tbody = document.getElementById('user-table-body');
+      tbody.innerHTML = filtered.map(u => {
+        const statusText = u.status === 'Active'
+          ? `<span class="text-xs font-semibold text-[#0D9468]">Active</span>`
+          : `<span class="text-xs font-semibold text-rose-600">Suspended</span>`;
+
+        let actionBtn = '';
+        if (u.isSelf) {
+          actionBtn = `<span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-400 text-xs font-medium">Akun Anda</span>`;
+        } else if (u.status === 'Active') {
+          actionBtn = `
+            <button onclick="openUserActionModal(${u.id}, 'Suspended')"
+              class="px-3.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-xs font-medium text-slate-700 transition-colors">
+              Tangguhkan
+            </button>`;
+        } else {
+          actionBtn = `
+            <button onclick="openUserActionModal(${u.id}, 'Active')"
+              class="px-3.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-[#E6F4EF] hover:text-[#0D9468] hover:border-[#0D9468]/30 text-xs font-medium text-slate-700 transition-colors">
+              Aktifkan
+            </button>`;
+        }
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition-colors">
+            <td class="py-4 px-5 font-semibold text-slate-800">${u.nama}</td>
+            <td class="py-4 px-5 text-slate-500 text-xs">${u.email}</td>
+            <td class="py-4 px-5 text-slate-600 text-xs">${u.peran}</td>
+            <td class="py-4 px-5">${statusText}</td>
+            <td class="py-4 px-5 text-right">${actionBtn}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Modal tangguhkan/aktifkan akun 
+    function openUserActionModal(userId, targetStatus) {
+      const user = userData.find(u => u.id === userId);
+      if (!user) return;
+
+      if (targetStatus === 'Suspended') {
+        showModal(
+          'Tangguhkan akun?',
+          'Akun yang ditangguhkan tidak dapat mengakses layanan hingga diaktifkan kembali.',
+          `
+            <button onclick="closeModal()" class="px-4 py-2 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50">
+              Batal
+            </button>
+            <button onclick="confirmUserStatus(${userId}, 'Suspended')" class="px-4 py-2 rounded-lg bg-[#BE123C] hover:bg-rose-800 text-xs font-semibold text-white">
+              Tangguhkan
+            </button>
+          `
+        );
+      } else {
+        showModal(
+          'Aktifkan akun?',
+          `${user.nama.split(' ')[0]} akan dapat kembali mengakses Courtify setelah akun diaktifkan.`,
+          `
+            <button onclick="closeModal()" class="px-4 py-2 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50">
+              Batal
+            </button>
+            <button onclick="confirmUserStatus(${userId}, 'Active')" class="px-4 py-2 rounded-lg bg-[#0D9468] hover:bg-[#0B7A56] text-xs font-semibold text-white">
+              Aktifkan akun
+            </button>
+          `
+        );
+      }
+    }
+
+    async function confirmUserStatus(userId, targetStatus) {
+      const user = userData.find(u => u.id === userId);
+      if (user) {
+        user.status = targetStatus;
+        try {
+          await fetch(`${API_BASE}/users/${userId}/status`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status: targetStatus })
+          });
+        } catch (e) {}
+      }
+      closeModal();
+      renderUserTable();
+    }
+
+    // ==========================================
+    // LOGIKA HALAMAN 3: KELOLA VENUE
+    // ==========================================
+    function setVenueFilter(status) {
+      currentVenueFilter = status;
+      document.querySelectorAll('.venue-tab').forEach(btn => {
+        if (btn.dataset.vfilter === status) {
+          btn.className = 'venue-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#0D9468] text-white transition-colors';
+        } else {
+          btn.className = 'venue-tab px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 transition-colors';
+        }
+      });
+      renderVenueTable();
+    }
+
+    function toggleVenueExpand(venueId) {
+      if (expandedVenueIds.has(venueId)) {
+        expandedVenueIds.delete(venueId);
+      } else {
+        expandedVenueIds.add(venueId);
+      }
+      renderVenueTable();
+    }
+
+    function renderVenueTable() {
+      const search = document.getElementById('venue-search').value.toLowerCase();
+      const filtered = venueData.filter(v => {
+        const matchStatus = currentVenueFilter === 'Semua' || v.statusKatalog === currentVenueFilter;
+        const matchSearch =
+          v.namaVenue.toLowerCase().includes(search) ||
+          v.kota.toLowerCase().includes(search) ||
+          v.pemilik.toLowerCase().includes(search);
+        return matchStatus && matchSearch;
+      });
+
+      const tbody = document.getElementById('venue-table-body');
+      tbody.innerHTML = filtered.map(v => {
+        const isExpanded = expandedVenueIds.has(v.id);
+        const statusBadge = v.statusKatalog === 'Aktif'
+          ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#E6F4EF] text-[#0D9468]">Aktif</span>`
+          : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-50 text-rose-600">Nonaktif</span>`;
+
+        const detailActionBtn = v.statusKatalog === 'Aktif'
+          ? `<button onclick="openVenueActionModal(${v.id}, 'Nonaktif')" class="px-3.5 py-1.5 rounded-lg border border-rose-200 bg-white hover:bg-rose-50 text-rose-600 text-xs font-semibold transition-colors">Nonaktifkan Venue</button>`
+          : `<button onclick="openVenueActionModal(${v.id}, 'Aktif')" class="px-3.5 py-1.5 rounded-lg bg-[#0D9468] hover:bg-[#0B7A56] text-white text-xs font-semibold transition-colors">Aktifkan Venue</button>`;
+
+        const mainRow = `
+          <tr class="hover:bg-slate-50/70 transition-colors">
+            <td class="py-4 px-5 font-semibold text-slate-800">${v.namaVenue}</td>
+            <td class="py-4 px-5">
+              <div class="font-medium text-slate-800 text-xs">${v.pemilik}</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">${v.kontakPemilik}</div>
+            </td>
+            <td class="py-4 px-5">
+              <div class="font-medium text-slate-800 text-xs">${v.kota}</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">${v.alamat}</div>
+            </td>
+            <td class="py-4 px-5 text-xs text-slate-600">${v.jamOperasional}</td>
+            <td class="py-4 px-5">${statusBadge}</td>
+            <td class="py-4 px-5 text-right">
+              <button onclick="toggleVenueExpand(${v.id})"
+                class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors">
+                Detail ${isExpanded ? '▴' : '▾'}
+              </button>
+            </td>
+          </tr>
+        `;
+
+        const expandedRow = isExpanded ? `
+          <tr class="bg-slate-50/80 border-b border-slate-100">
+            <td colspan="6" class="px-6 py-4">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+                <div>
+                  <p class="text-xs font-bold text-slate-800 mb-1.5">Daftar Lapangan (${v.lapangan.length})</p>
+                  <ul class="space-y-1 text-xs text-slate-600">
+                    ${v.lapangan.map(l => `<li>${l.nama} · <span class="text-slate-400">${l.tipe}</span></li>`).join('')}
+                  </ul>
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-slate-800 mb-1.5">Fasilitas</p>
+                  <p class="text-xs text-slate-600">${v.fasilitas}</p>
+                </div>
+                <div class="md:text-right">
+                  <p class="text-xs font-bold text-slate-800 mb-2">Visibilitas Katalog</p>
+                  ${detailActionBtn}
+                  <p class="text-[11px] text-slate-400 mt-2 max-w-xs md:ml-auto leading-relaxed">
+                    Disembunyikan dari katalog jika nonaktif. Booking berjalan tetap berlaku; status berubah mengikuti tindakan admin.
+                  </p>
+                </div>
+              </div>
+            </td>
+          </tr>
+        ` : '';
+
+        return mainRow + expandedRow;
+      }).join('');
+
+      document.getElementById('venue-table-footer').textContent = `Menampilkan ${filtered.length} venue`;
+    }
+
+    // Modal nonaktifkan/aktifkan venue 
+    function openVenueActionModal(venueId, targetStatus) {
+      const venue = venueData.find(v => v.id === venueId);
+      if (!venue) return;
+
+      if (targetStatus === 'Nonaktif') {
+        showModal(
+          'Nonaktifkan venue?',
+          'Venue disembunyikan dari katalog publik. Booking berjalan tetap berlaku; venue tidak menerima booking baru.',
+          `
+            <button onclick="closeModal()" class="px-4 py-2 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50">
+              Batal
+            </button>
+            <button onclick="confirmVenueStatus(${venueId}, 'Nonaktif')" class="px-4 py-2 rounded-lg bg-[#BE123C] hover:bg-rose-800 text-xs font-semibold text-white">
+              Nonaktifkan
+            </button>
+          `
+        );
+      } else {
+        showModal(
+          'Aktifkan venue?',
+          `${venue.namaVenue} dapat kembali tampil di katalog jika profil dan lapangannya memenuhi syarat.`,
+          `
+            <button onclick="closeModal()" class="px-4 py-2 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50">
+              Batal
+            </button>
+            <button onclick="confirmVenueStatus(${venueId}, 'Aktif')" class="px-4 py-2 rounded-lg bg-[#0D9468] hover:bg-[#0B7A56] text-xs font-semibold text-white">
+              Aktifkan venue
+            </button>
+          `
+        );
+      }
+    }
+
+    async function confirmVenueStatus(venueId, targetStatus) {
+      const venue = venueData.find(v => v.id === venueId);
+      if (venue) {
+        venue.statusKatalog = targetStatus;
+        try {
+          await fetch(`${API_BASE}/venues/${venueId}/status`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ statusKatalog: targetStatus })
+          });
+        } catch (e) {}
+      }
+      closeModal();
+      renderVenueTable();
+    }
+
+    // ==========================================
+    // HELPER MODAL
+    // ==========================================
+    function showModal(title, desc, buttonsHtml) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-desc').textContent = desc;
+      document.getElementById('modal-buttons').innerHTML = buttonsHtml;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+    }
+
+    function openSimulationModal(text) {
+      showModal(
+        'Simulasi konfirmasi selesai',
+        text,
+        `<button onclick="closeModal()" class="px-4 py-2 rounded-lg bg-[#0D9468] text-white text-xs font-semibold">Tutup</button>`
+      );
+    }
+
+    // Tutup dropdown status user jika klik di luar
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('user-status-dropdown-wrapper');
+      if (wrapper && !wrapper.contains(e.target)) {
+        document.getElementById('user-status-menu').classList.add('hidden');
+      }
+    });
+
+    // Jalankan saat halaman dimuat
+    syncFromBackend();
+  </script>
+</body>
 </html>
