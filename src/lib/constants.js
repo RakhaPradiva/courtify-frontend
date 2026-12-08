@@ -1,15 +1,6 @@
 import { HiOutlineLightningBolt } from "react-icons/hi";
 import { IoShieldCheckmarkOutline } from "react-icons/io5";
-import {
-	MdOutlineAccessTime,
-	MdOutlineCalendarToday,
-	MdOutlineDashboard,
-	MdOutlineFactCheck,
-	MdOutlineHome,
-	MdOutlineInfo,
-	MdOutlinePeopleAlt,
-	MdOutlineSupportAgent,
-} from "react-icons/md";
+import { MdOutlineAccessTime, MdOutlineCalendarToday, MdOutlineDashboard, MdOutlineFactCheck, MdOutlineHome, MdOutlinePeopleAlt, MdOutlineSupportAgent } from "react-icons/md";
 import { GiSoccerField } from "react-icons/gi";
 
 export const STORAGE_URL = import.meta.env.VITE_STORAGE_URL;
@@ -100,11 +91,36 @@ export const APPLICATION_STATUS_META = {
 
 export const getApplicationStatusMeta = (status) => APPLICATION_STATUS_META[status] ?? APPLICATION_STATUS_META[APPLICATION_STATUSES.PENDING];
 
+export const USER_ROLE_META = {
+	[ROLES.CUSTOMER]: { label: "Customer" },
+	[ROLES.OWNER]: { label: "Owner" },
+	[ROLES.ADMIN]: { label: "Admin" },
+};
+
+export const getUserRoleMeta = (role) => USER_ROLE_META[role] ?? { label: role };
+
+export const USER_STATUSES = {
+	ACTIVE: "active",
+	SUSPENDED: "suspended",
+};
+
+export const USER_STATUS_META = {
+	[USER_STATUSES.ACTIVE]: {
+		label: "Aktif",
+		badgeClass: "badge-soft badge-success",
+	},
+	[USER_STATUSES.SUSPENDED]: {
+		label: "Ditangguhkan",
+		badgeClass: "badge-soft badge-warning",
+	},
+};
+
+export const getUserStatusMeta = (status) => USER_STATUS_META[status] ?? USER_STATUS_META[USER_STATUSES.SUSPENDED];
+
 export const FOOTER_LINKS = {
 	jelajahi: [
 		{ label: "Beranda", href: "/" },
 		{ label: "Cari Venue", href: "/venues" },
-		{ label: "Tentang Kami", href: "/about" },
 	],
 	bantuan: [{ label: "FAQ", href: "/faq" }],
 	informasi: [
@@ -116,7 +132,6 @@ export const FOOTER_LINKS = {
 export const PUBLIC_NAV_LINKS = [
 	{ label: "Beranda", href: "/", icon: MdOutlineHome },
 	{ label: "Cari Venue", href: "/venues", icon: GiSoccerField },
-	{ label: "Tentang Kami", href: "/about", icon: MdOutlineInfo },
 ];
 
 export const OWNER_NAV_LINKS = [
@@ -147,7 +162,7 @@ export const ADMIN_NAV_LINKS = [
 	},
 	{
 		label: "Verifikasi Owner",
-		href: "/admin/applications",
+		href: "/admin/verify",
 		icon: MdOutlineFactCheck,
 	},
 	{

@@ -2,8 +2,8 @@ import { useState } from "react";
 import { ownerApi } from "../../api/owner";
 import { useApi } from "../../hooks/useApi";
 import { Alert } from "../common";
-import { BOOKING_STATUS_META } from "../../lib/constants";
-import { formatDateIndo, formatRupiah, formatSlotRange } from "../../lib/format";
+import { getBookingScheduleRange, getBookingStatusDisplay } from "../../lib/booking";
+import { formatDateIndo, formatRupiah } from "../../lib/format";
 
 const MAX_VISIBLE_BOOKINGS = 5;
 
@@ -12,24 +12,6 @@ const getToday = () => {
 	const month = String(today.getMonth() + 1).padStart(2, "0");
 	const day = String(today.getDate()).padStart(2, "0");
 	return `${today.getFullYear()}-${month}-${day}`;
-};
-
-const getBookingStatus = (status) => {
-	const statusMeta = BOOKING_STATUS_META[status];
-	return {
-		label: status === "pending" ? "Menunggu bayar" : status === "confirmed" ? "Dikonfirmasi" : (statusMeta?.label ?? "Tidak diketahui"),
-		badgeClass: statusMeta?.badgeClass ?? "badge-soft badge-neutral",
-	};
-};
-
-const getBookingSchedule = (booking) => {
-	const slots = (booking.booking_slots ?? [])
-		.map(({ slot }) => slot)
-		.filter(Boolean)
-		.sort((first, second) => first.start_time.localeCompare(second.start_time));
-
-	if (!slots.length) return "Jadwal tidak tersedia";
-	return formatSlotRange(slots[0].start_time, slots.at(-1).end_time, false);
 };
 
 const BookingsTable = () => {
@@ -122,13 +104,13 @@ const BookingsTable = () => {
 								))
 							) : visibleBookings.length ? (
 								visibleBookings.map((booking) => {
-									const status = getBookingStatus(booking.status);
+									const status = getBookingStatusDisplay(booking.status);
 									return (
 										<tr key={booking.id ?? booking.code} className="border-b border-base-200 transition-colors hover:bg-base-200/50">
 											<td className="pl-0 py-3.5 font-mono text-xs text-base-content/75">{booking.code}</td>
 											<td className="py-3.5 font-semibold text-base-content">{booking.user?.name ?? "Pelanggan"}</td>
 											<td className="py-3.5 text-base-content/80">{booking.court?.name ?? "Lapangan"}</td>
-											<td className="py-3.5 text-base-content/80">{getBookingSchedule(booking)}</td>
+											<td className="py-3.5 text-base-content/80">{getBookingScheduleRange(booking) ?? "Jadwal tidak tersedia"}</td>
 											<td className="py-3.5 text-right font-medium text-base-content">{formatRupiah(booking.total_price)}</td>
 											<td className="pr-0 py-3.5 text-center">
 												<span className={`badge badge-sm font-medium ${status.badgeClass}`}>{status.label}</span>

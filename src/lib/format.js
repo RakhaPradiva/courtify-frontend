@@ -5,6 +5,10 @@ const rupiahFormatter = new Intl.NumberFormat("id-ID", {
 	maximumFractionDigits: 0,
 });
 
+const thousandFormatter = new Intl.NumberFormat("id-ID", {
+	maximumFractionDigits: 0,
+});
+
 /**
  * Format bilangan bulat rupiah menjadi "Rp 150.000"
  */
@@ -13,6 +17,16 @@ export const formatRupiah = (amount) => {
 		return "Rp 0";
 	}
 	return rupiahFormatter.format(Math.round(Number(amount)));
+};
+
+/**
+ * Format digit bilangan bulat menjadi pemisah ribuan Indonesia, misalnya "100.000"
+ */
+export const formatThousands = (value) => {
+	if (value === null || value === undefined) return "";
+	const digits = String(value).replace(/\D/g, "");
+	if (digits === "") return "";
+	return thousandFormatter.format(Number(digits));
 };
 
 /**
@@ -39,6 +53,16 @@ export const formatDateIndo = (dateInput, options = { day: "numeric", month: "sh
 	if (!dateInput) return "-";
 	const normalized = dateInput.length === 10 ? `${dateInput}T00:00:00` : dateInput;
 	const date = new Date(normalized);
+	if (Number.isNaN(date.getTime())) return dateInput;
+	return new Intl.DateTimeFormat("id-ID", options).format(date);
+};
+
+/**
+ * Format tanggal & waktu ISO menjadi bahasa Indonesia, termasuk jam.
+ */
+export const formatDateTimeIndo = (dateInput, options = { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) => {
+	if (!dateInput) return "-";
+	const date = new Date(dateInput);
 	if (Number.isNaN(date.getTime())) return dateInput;
 	return new Intl.DateTimeFormat("id-ID", options).format(date);
 };

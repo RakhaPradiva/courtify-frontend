@@ -9,6 +9,10 @@ export const ownerApi = {
 		return apiClient.get("/owner/venues", config);
 	},
 
+	getVenue(venueId, config = {}) {
+		return apiClient.get(`/owner/venues/${venueId}`, config);
+	},
+
 	createVenue(payload, config = {}) {
 		const formData = buildFormData(payload);
 		return apiClient.post("/owner/venues", formData, config);
@@ -32,6 +36,10 @@ export const ownerApi = {
 		return apiClient.put(`/owner/courts/${courtId}`, payload, config);
 	},
 
+	deleteCourt(courtId, config = {}) {
+		return apiClient.delete(`/owner/courts/${courtId}`, config);
+	},
+
 	getCourtPrices(courtId, config = {}) {
 		return apiClient.get(`/owner/courts/${courtId}/prices`, config);
 	},
@@ -42,6 +50,10 @@ export const ownerApi = {
 
 	getCourtReviews(courtId, config = {}) {
 		return apiClient.get(`/owner/courts/${courtId}/reviews`, config);
+	},
+
+	getVenueReviews(venueId, params = {}, config = {}) {
+		return apiClient.get(`/owner/venues/${venueId}/reviews`, { ...config, params });
 	},
 
 	getBookings(params = {}, config = {}) {

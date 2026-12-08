@@ -288,7 +288,7 @@ const CreateVenueDialog = ({ isOpen, onClose, onCreated }) => {
 										{errors.phone.message}
 									</p>
 								) : (
-									<p className="label">Diawali 08, 10–13 digit. Opsional.</p>
+									<p className="label">Diawali 08, 10–13 digit.</p>
 								)}
 							</fieldset>
 
@@ -302,7 +302,7 @@ const CreateVenueDialog = ({ isOpen, onClose, onCreated }) => {
 									value={facilitiesInput}
 									onChange={(event) => setFacilitiesInput(event.target.value)}
 								/>
-								<p className="label">Pisahkan dengan koma. Opsional.</p>
+								<p className="label">Pisahkan dengan koma.</p>
 							</fieldset>
 						</div>
 
@@ -315,7 +315,7 @@ const CreateVenueDialog = ({ isOpen, onClose, onCreated }) => {
 								maxLength={1000}
 								{...register("description")}
 							/>
-							<p className="label">Opsional, maksimal 1000 karakter.</p>
+							<p className="label">Maksimal 1000 karakter.</p>
 						</fieldset>
 
 						<div className="grid gap-4 sm:grid-cols-2">

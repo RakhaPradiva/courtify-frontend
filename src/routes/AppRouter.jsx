@@ -1,12 +1,12 @@
 import { Route, Routes } from "react-router-dom";
-import { AuthLayout, OwnerLayout, PublicLayout } from "../layouts";
+import { AdminLayout, AuthLayout, OwnerLayout, PublicLayout } from "../layouts";
 import { ROLES } from "../lib/constants";
 import { GuestRoute, ProtectedRoute, RoleRoute } from "./guards";
 import { LoginPage, RegisterPage } from "../pages/auth";
 import { CheckoutPage, BookingDetailPage, ProfilePage, TransactionHistoryPage, OwnerApplicationPage } from "../pages/customer";
 import { DetailVenuePage, HomePage, VenuesPage } from "../pages/public";
-import OwnerDashboardPage from "../pages/owner/OwnerDashboardPage";
-import ManageVenueOwnerPage from "../pages/owner/ManageVenueOwnerPage";
+import { ManageDetailVenuePage, BookingOwnerPage, ManageVenueOwnerPage, OwnerDashboardPage } from "../pages/owner";
+import { AdminDashboardPage, ManageUserPage, ManageVenueAdminPage, VerifyApplicationPage } from "../pages/admin";
 
 export const AppRouter = () => {
 	return (
@@ -19,28 +19,41 @@ export const AppRouter = () => {
 				</Route>
 			</Route>
 
+			{/* Public & Customer */}
 			<Route path="/" element={<PublicLayout />}>
 				<Route index element={<HomePage />} />
-				<Route path="/venues" element={<VenuesPage />} />
-				<Route path="/venues/:id" element={<DetailVenuePage />} />
-				<Route path="/about" element={<p>About</p>} />
-				<Route element={<ProtectedRoute />}>
-					<Route path="/profile" element={<ProfilePage />} />
-					<Route path="/apply-owner" element={<OwnerApplicationPage />} />
-				</Route>
+				<Route path="venues" element={<VenuesPage />} />
+				<Route path="venues/:id" element={<DetailVenuePage />} />
 				<Route element={<RoleRoute allowedRoles={[ROLES.CUSTOMER]} />}>
-					<Route path="book/:courtId" element={<CheckoutPage />} />
-					<Route path="bookings/:code" element={<BookingDetailPage />} />
-					<Route path="transaction-history" element={<TransactionHistoryPage />} />
+					<Route element={<ProtectedRoute />}>
+						<Route path="profile" element={<ProfilePage />} />
+						<Route path="apply-owner" element={<OwnerApplicationPage />} />
+					</Route>
+					<Route element={<RoleRoute allowedRoles={[ROLES.CUSTOMER]} />}>
+						<Route path="book/:courtId" element={<CheckoutPage />} />
+						<Route path="bookings/:code" element={<BookingDetailPage />} />
+						<Route path="transaction-history" element={<TransactionHistoryPage />} />
+					</Route>
 				</Route>
 			</Route>
 
+			{/* Owner */}
 			<Route element={<RoleRoute allowedRoles={[ROLES.OWNER]} />}>
 				<Route path="/owner" element={<OwnerLayout />}>
 					<Route index element={<OwnerDashboardPage />} />
 					<Route path="venues" element={<ManageVenueOwnerPage />} />
-					<Route path="venues/:id" element={<p className="p-8">Detail venue segera hadir.</p>} />
-					<Route path="bookings" element={<p>Owner Booking</p>} />
+					<Route path="venues/:id" element={<ManageDetailVenuePage />} />
+					<Route path="bookings" element={<BookingOwnerPage />} />
+				</Route>
+			</Route>
+
+			{/* Admin */}
+			<Route element={<RoleRoute allowedRoles={[ROLES.ADMIN]} />}>
+				<Route path="/admin" element={<AdminLayout />}>
+					<Route index element={<AdminDashboardPage />} />
+					<Route path="verify" element={<VerifyApplicationPage />} />
+					<Route path="users" element={<ManageUserPage />} />
+					<Route path="venues" element={<ManageVenueAdminPage />} />
 				</Route>
 			</Route>
 		</Routes>
