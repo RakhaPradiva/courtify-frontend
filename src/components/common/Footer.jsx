@@ -26,7 +26,6 @@ const Footer = () => (
 				</aside>
 
 				<FooterLinkGroup title="Jelajahi" links={FOOTER_LINKS.jelajahi} />
-				<FooterLinkGroup title="Bantuan" links={FOOTER_LINKS.bantuan} />
 				<FooterLinkGroup title="Informasi" links={FOOTER_LINKS.informasi} />
 			</div>
 

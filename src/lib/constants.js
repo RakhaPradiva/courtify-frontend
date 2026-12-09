@@ -1,6 +1,15 @@
 import { HiOutlineLightningBolt } from "react-icons/hi";
 import { IoShieldCheckmarkOutline } from "react-icons/io5";
-import { MdOutlineAccessTime, MdOutlineCalendarToday, MdOutlineDashboard, MdOutlineFactCheck, MdOutlineHome, MdOutlinePeopleAlt, MdOutlinePersonOutline, MdOutlineSupportAgent } from "react-icons/md";
+import {
+	MdOutlineAccessTime,
+	MdOutlineCalendarToday,
+	MdOutlineDashboard,
+	MdOutlineFactCheck,
+	MdOutlineHome,
+	MdOutlinePeopleAlt,
+	MdOutlinePersonOutline,
+	MdOutlineSupportAgent,
+} from "react-icons/md";
 import { GiSoccerField } from "react-icons/gi";
 
 export const STORAGE_URL = import.meta.env.VITE_STORAGE_URL;
@@ -140,7 +149,6 @@ export const FOOTER_LINKS = {
 		{ label: "Beranda", href: "/" },
 		{ label: "Cari Venue", href: "/venues" },
 	],
-	bantuan: [{ label: "FAQ", href: "/faq" }],
 	informasi: [
 		{ label: "Syarat & Ketentuan", href: "/terms" },
 		{ label: "Kebijakan Privasi", href: "/privacy" },

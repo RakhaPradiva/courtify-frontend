@@ -1,5 +1,6 @@
 import { Outlet } from "react-router-dom";
 import { Navbar, Footer, BottomNavbar } from "../components/common";
+import { ChatWidget } from "../components/chat";
 import { PUBLIC_NAV_LINKS } from "../lib/constants";
 
 export const PublicLayout = () => {
@@ -15,6 +16,7 @@ export const PublicLayout = () => {
 				<Footer />
 			</div>
 			<BottomNavbar links={PUBLIC_NAV_LINKS} />
+			<ChatWidget />
 		</>
 	);
 };

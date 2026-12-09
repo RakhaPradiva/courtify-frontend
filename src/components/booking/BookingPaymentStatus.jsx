@@ -20,7 +20,6 @@ const BookingPaymentStatus = ({ booking, onStatusChange }) => {
 	const [busy, setBusy] = useState("");
 	const [message, setMessage] = useState("");
 	const [error, setError] = useState("");
-	const [manual, setManual] = useState(false);
 	const [transactionCreated, setTransactionCreated] = useState(false);
 	const inFlight = useRef(false);
 	const cancelDialog = useRef(null);
@@ -115,13 +114,6 @@ const BookingPaymentStatus = ({ booking, onStatusChange }) => {
 		try {
 			const response = await paymentsApi.initiatePayment(code);
 			const data = response?.data;
-			if (data?.payment_mode === "manual" && typeof data.message === "string") {
-				paymentHeading.current?.focus();
-				setManual(true);
-				setMessage(data.message);
-				finish();
-				return;
-			}
 			if (data?.payment_mode !== "midtrans" || typeof data.snap_token !== "string" || !data.snap_token) throw new Error("Respons pembayaran tidak lengkap.");
 			setTransactionCreated(true);
 			const snap = await loadMidtransSnap();
@@ -206,7 +198,7 @@ const BookingPaymentStatus = ({ booking, onStatusChange }) => {
 					</div>
 				) : (
 					<>
-						{payable && !manual && (
+						{payable && (
 							<button type="button" className="btn btn-accent w-full" disabled={Boolean(busy)} onClick={pay}>
 								{busy === "pay" ? "Memproses pembayaran..." : hasTransaction ? "Coba lagi" : "Bayar sekarang"}
 							</button>

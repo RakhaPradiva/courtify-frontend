@@ -78,7 +78,7 @@ const TransactionHistoryPage = () => {
 		const result = await submitReview(reviewTarget.code, payload.data);
 		if (!result.ok) return;
 
-		setBookings((current) => current?.map((booking) => (booking.code === reviewTarget.code ? { ...booking, status: "completed", has_review: true } : booking)));
+		setBookings((current) => current?.map((booking) => (booking.code === reviewTarget.code ? { ...booking, has_review: true } : booking)));
 		setReviewSucceeded(true);
 	};
 
@@ -151,7 +151,7 @@ const TransactionHistoryPage = () => {
 													<dd className="font-semibold tabular-nums">{formatRupiah(booking.total_price)}</dd>
 												</div>
 											</dl>
-											{["confirmed", "completed"].includes(booking.status) && booking.payment_status === "paid" && !booking.has_review && (
+											{booking.status === "completed" && !booking.has_review && (
 												<button type="button" className="btn btn-accent btn-sm" onClick={() => openReviewDialog(booking)}>
 													Beri Ulasan
 												</button>
