@@ -13,4 +13,7 @@ import CourtPricingPanel from "./CourtPricingPanel";
 import VenueReviewsPanel from "./VenueReviewsPanel";
 import BookingListTable from "./BookingListTable";
 import BookingDetailDialog from "./BookingDetailDialog";
-export { DashboardHeader, KPIStrip, RevenueStats, BookingsTable, VenueList, VenueManageCard, CreateVenueDialog, VenueDetailHeader, EditVenueDialog, CourtManagementPanel, CourtFormDialog, CourtPricingPanel, VenueReviewsPanel, BookingListTable, BookingDetailDialog };
+import OnboardingStepper from "./OnboardingStepper";
+import OnboardingVenueStep from "./OnboardingVenueStep";
+import OnboardingCourtStep from "./OnboardingCourtStep";
+export { DashboardHeader, KPIStrip, RevenueStats, BookingsTable, VenueList, VenueManageCard, CreateVenueDialog, VenueDetailHeader, EditVenueDialog, CourtManagementPanel, CourtFormDialog, CourtPricingPanel, VenueReviewsPanel, BookingListTable, BookingDetailDialog, OnboardingStepper, OnboardingVenueStep, OnboardingCourtStep };

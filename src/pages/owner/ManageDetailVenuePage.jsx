@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { ownerApi } from "../../api";
 import { Alert } from "../../components/common";
 import { CourtFormDialog, CourtManagementPanel, CourtPricingPanel, EditVenueDialog, VenueDetailHeader, VenueReviewsPanel } from "../../components/owner";
@@ -87,12 +87,13 @@ const VenueDetailTabs = ({ tabs, activeTabId, onChange }) => {
 };
 
 const ManageDetailVenueContent = ({ venueId }) => {
+	const location = useLocation();
 	const [selectedCourtId, setSelectedCourtId] = useState(null);
 	const [activeTabId, setActiveTabId] = useState(venueDetailTabs[0].id);
 	const [isCourtDialogOpen, setIsCourtDialogOpen] = useState(false);
 	const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
 	const [editingCourt, setEditingCourt] = useState(null);
-	const [notice, setNotice] = useState("");
+	const [notice, setNotice] = useState(() => location.state?.notice ?? "");
 	const [deleteError, setDeleteError] = useState("");
 	const [deletingCourtId, setDeletingCourtId] = useState(null);
 	const [reviewsPage, setReviewsPage] = useState(1);

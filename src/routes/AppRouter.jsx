@@ -5,7 +5,7 @@ import { GuestRoute, ProtectedRoute, RoleRoute } from "./guards";
 import { LoginPage, RegisterPage } from "../pages/auth";
 import { CheckoutPage, BookingDetailPage, ProfilePage, TransactionHistoryPage, OwnerApplicationPage } from "../pages/customer";
 import { DetailVenuePage, HomePage, VenuesPage } from "../pages/public";
-import { ManageDetailVenuePage, BookingOwnerPage, ManageVenueOwnerPage, OwnerDashboardPage } from "../pages/owner";
+import { ManageDetailVenuePage, BookingOwnerPage, ManageVenueOwnerPage, OwnerDashboardPage, CreateFirstVenuePage, OwnerProfilePage } from "../pages/owner";
 import { AdminDashboardPage, ManageUserPage, ManageVenueAdminPage, VerifyApplicationPage } from "../pages/admin";
 
 export const AppRouter = () => {
@@ -40,10 +40,19 @@ export const AppRouter = () => {
 			{/* Owner */}
 			<Route element={<RoleRoute allowedRoles={[ROLES.OWNER]} />}>
 				<Route path="/owner" element={<OwnerLayout />}>
-					<Route index element={<OwnerDashboardPage />} />
-					<Route path="venues" element={<ManageVenueOwnerPage />} />
-					<Route path="venues/:id" element={<ManageDetailVenuePage />} />
-					<Route path="bookings" element={<BookingOwnerPage />} />
+					{/* Profil dapat diakses sebelum maupun sesudah venue pertama dibuat */}
+					<Route path="profile" element={<OwnerProfilePage />} />
+					{/* Owner baru wajib menyelesaikan wizard venue pertama */}
+					<Route element={<RoleRoute allowedRoles={[ROLES.OWNER]} requireNoVenue />}>
+						<Route path="venues/new" element={<CreateFirstVenuePage />} />
+					</Route>
+					{/* Dashboard owner baru aktif setelah venue pertama tersimpan */}
+					<Route element={<RoleRoute allowedRoles={[ROLES.OWNER]} requireVenue />}>
+						<Route index element={<OwnerDashboardPage />} />
+						<Route path="venues" element={<ManageVenueOwnerPage />} />
+						<Route path="venues/:id" element={<ManageDetailVenuePage />} />
+						<Route path="bookings" element={<BookingOwnerPage />} />
+					</Route>
 				</Route>
 			</Route>
 

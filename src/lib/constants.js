@@ -1,6 +1,6 @@
 import { HiOutlineLightningBolt } from "react-icons/hi";
 import { IoShieldCheckmarkOutline } from "react-icons/io5";
-import { MdOutlineAccessTime, MdOutlineCalendarToday, MdOutlineDashboard, MdOutlineFactCheck, MdOutlineHome, MdOutlinePeopleAlt, MdOutlineSupportAgent } from "react-icons/md";
+import { MdOutlineAccessTime, MdOutlineCalendarToday, MdOutlineDashboard, MdOutlineFactCheck, MdOutlineHome, MdOutlinePeopleAlt, MdOutlinePersonOutline, MdOutlineSupportAgent } from "react-icons/md";
 import { GiSoccerField } from "react-icons/gi";
 
 export const STORAGE_URL = import.meta.env.VITE_STORAGE_URL;
@@ -117,6 +117,24 @@ export const USER_STATUS_META = {
 
 export const getUserStatusMeta = (status) => USER_STATUS_META[status] ?? USER_STATUS_META[USER_STATUSES.SUSPENDED];
 
+export const VENUE_STATUSES = {
+	ACTIVE: "active",
+	INACTIVE: "inactive",
+};
+
+export const VENUE_STATUS_META = {
+	[VENUE_STATUSES.ACTIVE]: {
+		label: "Aktif",
+		badgeClass: "badge-soft badge-success",
+	},
+	[VENUE_STATUSES.INACTIVE]: {
+		label: "Nonaktif",
+		badgeClass: "badge-soft badge-warning",
+	},
+};
+
+export const getVenueStatusMeta = (status) => VENUE_STATUS_META[status] ?? VENUE_STATUS_META[VENUE_STATUSES.INACTIVE];
+
 export const FOOTER_LINKS = {
 	jelajahi: [
 		{ label: "Beranda", href: "/" },
@@ -150,6 +168,11 @@ export const OWNER_NAV_LINKS = [
 		label: "Daftar Booking",
 		href: "/owner/bookings",
 		icon: MdOutlineCalendarToday,
+	},
+	{
+		label: "Profil",
+		href: "/owner/profile",
+		icon: MdOutlinePersonOutline,
 	},
 ];
 

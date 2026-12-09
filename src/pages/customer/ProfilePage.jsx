@@ -4,21 +4,12 @@ import { ownerApplicationsApi } from "../../api";
 import { useAuth } from "../../contexts/AuthContext";
 import { useApi } from "../../hooks";
 import { getApplicationStatusMeta, ROLES } from "../../lib/constants";
+import { getInitials } from "../../lib/format";
 import { Alert } from "../../components/common";
 import EditProfileForm from "../../components/profile/EditProfileForm";
 
 const ROLE_LABEL = {
 	[ROLES.CUSTOMER]: "Customer",
-};
-
-const getInitials = (name) => {
-	const words = String(name || "")
-		.trim()
-		.split(/\s+/)
-		.filter(Boolean);
-	if (!words.length) return "?";
-	if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
-	return `${words[0].charAt(0)}${words[1].charAt(0)}`.toUpperCase();
 };
 
 const ProfilePage = () => {

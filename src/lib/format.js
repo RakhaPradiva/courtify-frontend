@@ -119,6 +119,19 @@ export const getRemainingCountdown = (expiresAt) => {
 };
 
 /**
+ * Mengambil satu atau dua huruf awal nama untuk avatar berbasis inisial
+ */
+export const getInitials = (name) => {
+	const words = String(name || "")
+		.trim()
+		.split(/\s+/)
+		.filter(Boolean);
+	if (!words.length) return "?";
+	if (words.length === 1) return Array.from(words[0]).slice(0, 2).join("").toUpperCase();
+	return `${Array.from(words[0])[0]}${Array.from(words[1])[0]}`.toUpperCase();
+};
+
+/**
  * Format waktu saat ini di zona WIB (UTC+7) menjadi "HH:mm"
  * */
 export const timeFormat = new Intl.DateTimeFormat("en-GB", {

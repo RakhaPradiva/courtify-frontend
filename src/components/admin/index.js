@@ -1,8 +1,31 @@
-export { default as AccountSummary } from "./AccountSummary";
-export { default as ApplicationDetailDialog } from "./ApplicationDetailDialog";
-export { default as ApplicationListTable } from "./ApplicationListTable";
-export { default as ApproveApplicationDialog } from "./ApproveApplicationDialog";
-export { default as RejectApplicationDialog } from "./RejectApplicationDialog";
-export { default as StatusChangeDialog } from "./StatusChangeDialog";
-export { default as StatusSummary } from "./StatusSummary";
-export { default as UserListTable } from "./UserListTable";
+import AccountSummary from "./AccountSummary";
+import AdminKPIStrip from "./AdminKPIStrip";
+import ApplicationDetailDialog from "./ApplicationDetailDialog";
+import ApplicationListTable from "./ApplicationListTable";
+import ApproveApplicationDialog from "./ApproveApplicationDialog";
+import PendingApplicationsPanel from "./PendingApplicationsPanel";
+import RecentAccountsPanel from "./RecentAccountsPanel";
+import RecentVenuesPanel from "./RecentVenuesPanel";
+import RejectApplicationDialog from "./RejectApplicationDialog";
+import StatusChangeDialog from "./StatusChangeDialog";
+import StatusSummary from "./StatusSummary";
+import UserListTable from "./UserListTable";
+import VenueDirectoryTable from "./VenueDirectoryTable";
+import VenueVisibilityDialog from "./VenueVisibilityDialog";
+
+export {
+	AccountSummary,
+	AdminKPIStrip,
+	ApplicationDetailDialog,
+	ApplicationListTable,
+	ApproveApplicationDialog,
+	PendingApplicationsPanel,
+	RecentAccountsPanel,
+	RecentVenuesPanel,
+	RejectApplicationDialog,
+	StatusChangeDialog,
+	StatusSummary,
+	UserListTable,
+	VenueDirectoryTable,
+	VenueVisibilityDialog,
+};

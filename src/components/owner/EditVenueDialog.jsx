@@ -6,20 +6,8 @@ import { ownerApi } from "../../api";
 import { Alert } from "../common";
 import { mapServerErrorsToForm, useMutation } from "../../hooks";
 import { updateVenueSchema } from "../../lib/schemas";
+import { parseFacilities, toTimeValue } from "../../lib/venue";
 import { STORAGE_URL, UPLOAD_LIMITS } from "../../lib/constants";
-
-const parseFacilities = (value) =>
-	value
-		.split(",")
-		.map((item) => item.trim())
-		.filter(Boolean);
-
-const toTimeValue = (value) => {
-	if (typeof value !== "string") return "";
-	const trimmed = value.trim();
-	if (!trimmed) return "";
-	return trimmed.length === 5 ? `${trimmed}:00` : trimmed;
-};
 
 const getVenueFormDefaults = (venue) => ({
 	name: venue?.name ?? "",

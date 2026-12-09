@@ -3,6 +3,9 @@ import { UPLOAD_LIMITS } from "../constants";
 
 const timeRegex = /^([01]\d|2[0-3]):([0-5]\d):([0-5]\d)$/;
 
+// Input `type="time"` menghasilkan "HH:mm", sedangkan backend mengharapkan "HH:mm:ss"
+const normalizeTimeInput = (value) => (typeof value === "string" && /^\d{2}:\d{2}$/.test(value) ? `${value}:00` : value);
+
 const extractFile = (val) => {
 	if (val instanceof File) return val;
 	if (val instanceof FileList && val.length > 0) return val[0];
@@ -36,8 +39,8 @@ const baseVenueFields = {
 		.optional()
 		.refine((value) => !value || /^08[0-9]{8,11}$/.test(value), "Nomor HP harus diawali 08 dan terdiri dari 10–13 digit."),
 	facilities: z.array(z.string()).optional().default([]),
-	open_time: z.string().regex(timeRegex, "Format jam buka harus HH:mm:ss."),
-	close_time: z.string().regex(timeRegex, "Format jam tutup harus HH:mm:ss."),
+	open_time: z.preprocess(normalizeTimeInput, z.string().regex(timeRegex, "Format jam buka harus HH:mm:ss.")),
+	close_time: z.preprocess(normalizeTimeInput, z.string().regex(timeRegex, "Format jam tutup harus HH:mm:ss.")),
 };
 
 const validateOperatingHours = (data, ctx) => {
@@ -81,6 +84,16 @@ export const courtSchema = z.object({
 	surface: z.string().max(50, "Jenis permukaan maksimal 50 karakter.").optional().or(z.literal("")),
 	is_indoor: z.boolean().default(true),
 	is_active: z.boolean().default(true),
+});
+
+export const onboardingCourtSchema = courtSchema.pick({ name: true, surface: true }).extend({
+	court_type: z.enum(["indoor", "outdoor"]),
+	price: z
+		.string()
+		.trim()
+		.min(1, "Tarif per jam wajib diisi.")
+		.regex(/^\d+$/, "Tarif harus berupa angka.")
+		.transform((value) => Number(value)),
 });
 
 export const updateCourtPricesSchema = z.object({

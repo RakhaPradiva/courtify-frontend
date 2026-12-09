@@ -56,7 +56,11 @@ export const RoleRoute = ({ allowedRoles = [], requireVenue = false, requireNoVe
 
 	// Tunggu sinkronisasi GET /me selesai saat baru menyegarkan halaman agar role/has_venue akurat
 	if (isSyncing) {
-		return null;
+		return (
+			<div className="grid min-h-dvh place-items-center bg-base-200" role="status" aria-live="polite">
+				<span className="loading loading-spinner loading-lg text-primary" aria-label="Memuat sesi pengguna" />
+			</div>
+		);
 	}
 
 	if (allowedRoles.length > 0 && !allowedRoles.includes(user?.role)) {

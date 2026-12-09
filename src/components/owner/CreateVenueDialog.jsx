@@ -6,6 +6,7 @@ import { ownerApi } from "../../api";
 import { Alert } from "../common";
 import { mapServerErrorsToForm, useMutation } from "../../hooks";
 import { createVenueSchema } from "../../lib/schemas";
+import { parseFacilities } from "../../lib/venue";
 import { UPLOAD_LIMITS } from "../../lib/constants";
 
 const getVenueFormDefaults = () => ({
@@ -19,12 +20,6 @@ const getVenueFormDefaults = () => ({
 	close_time: "22:00:00",
 	venue_photo: null,
 });
-
-const parseFacilities = (value) =>
-	value
-		.split(",")
-		.map((item) => item.trim())
-		.filter(Boolean);
 
 const CreateVenueDialog = ({ isOpen, onClose, onCreated }) => {
 	const [photoPreview, setPhotoPreview] = useState("");
