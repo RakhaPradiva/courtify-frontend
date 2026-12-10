@@ -29,7 +29,7 @@ const VenueSchedule = ({ court, venue }) => {
 			<div className="space-y-3 p-4">
 				<fieldset className="min-w-0">
 					<legend className="text-sm font-semibold">Tanggal bermain</legend>
-					<div className="mt-2 flex gap-2 overflow-x-auto pb-2">
+					<div className="relative mt-2 flex gap-2 overflow-x-auto pb-2">
 						{dates.map((option) => (
 							<button
 								key={option}
