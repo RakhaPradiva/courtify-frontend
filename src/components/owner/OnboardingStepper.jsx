@@ -1,6 +1,6 @@
 const ONBOARDING_STEPS = [
-	{ id: "venue", label: "Informasi Venue" },
-	{ id: "court", label: "Lapangan & Tarif" },
+	{ id: "venue", label: "Info venue" },
+	{ id: "court", label: "Lapangan & tarif" },
 ];
 
 const OnboardingStepper = ({ currentStep }) => (

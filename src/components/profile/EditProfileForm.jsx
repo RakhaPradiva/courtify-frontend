@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Alert } from "../common";
+import { Alert, LoadingButton } from "../common";
 import { mapServerErrorsToForm, useMutation } from "../../hooks";
 import { updateProfileSchema } from "../../lib/schemas";
 
@@ -72,7 +72,7 @@ const EditProfileForm = ({ user, updateProfile, onCancel, onSaved }) => {
 						<span className="text-sm text-secondary sm:py-2.5">Email</span>
 						<div className="sm:col-span-2">
 							<p className="wrap-break-word text-sm font-semibold">{user.email}</p>
-							<p className="text-xs text-secondary">Email tidak dapat diubah.</p>
+							<p className="text-xs text-secondary">Email tidak bisa diubah.</p>
 						</div>
 					</div>
 
@@ -100,16 +100,19 @@ const EditProfileForm = ({ user, updateProfile, onCancel, onSaved }) => {
 					</div>
 				</div>
 
-				{error && error.status !== 422 && <Alert className="alert-error mt-4 text-sm">{error.message || "Profil tidak dapat disimpan."}</Alert>}
+				{error && error.status !== 422 && (
+					<Alert variant="error" size="sm" className="mt-4">
+						{error.message || "Profil gagal disimpan."}
+					</Alert>
+				)}
 
 				<div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
 					<button type="button" className="btn btn-outline btn-error w-full sm:w-auto" disabled={loading} onClick={onCancel}>
 						Batal
 					</button>
-					<button type="submit" className="btn btn-accent w-full sm:w-auto" disabled={loading}>
-						{loading && <span className="loading loading-spinner loading-xs" />}
-						{loading ? "Menyimpan..." : "Simpan Perubahan"}
-					</button>
+					<LoadingButton type="submit" className="btn btn-accent w-full sm:w-auto" loading={loading} loadingText="Menyimpan…">
+						Simpan
+					</LoadingButton>
 				</div>
 			</form>
 		</>

@@ -53,7 +53,7 @@ const VenueReviews = ({ venue }) => {
 								setExpanded(!expanded);
 							}}
 						>
-							{expanded ? "Tampilkan ulasan terbaru saja" : `Lihat semua ${total} ulasan`}
+							{expanded ? "Tampilkan ulasan terbaru" : `Lihat semua ${total} ulasan`}
 						</button>
 					)}
 				</>

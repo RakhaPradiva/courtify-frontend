@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { FiX } from "react-icons/fi";
+import { Alert, LoadingButton } from "../common";
 
 const VenueVisibilityDialog = ({ venue, nextActive, submitting, error, onConfirm, onCancel }) => {
 	const dialogRef = useRef(null);
@@ -30,14 +31,24 @@ const VenueVisibilityDialog = ({ venue, nextActive, submitting, error, onConfirm
 					<button type="button" className="btn btn-ghost btn-sm btn-square shrink-0" aria-label="Tutup konfirmasi" disabled={submitting} onClick={() => dialogRef.current?.close()}><FiX aria-hidden="true" /></button>
 				</div>
 				<p className="mt-2 text-sm text-base-content/70">
-					Venue <span className="font-semibold text-base-content">{venue?.name ?? "venue"}</span> {nextActive ? "akan ditampilkan kembali" : "tidak akan tampil"} di katalog publik.
+					Venue <span className="font-semibold text-base-content">{venue?.name ?? "venue"}</span> {nextActive ? "kembali tampil" : "tidak tampil"} di katalog publik.
 				</p>
-				{error && <p role="alert" className="mt-3 text-sm font-medium text-error">{error}</p>}
+				{error && (
+					<Alert variant="error" size="sm" className="mt-3">
+						{error}
+					</Alert>
+				)}
 				<div className="modal-action">
 					<button type="button" className="btn btn-sm" disabled={submitting} onClick={() => dialogRef.current?.close()}>Batal</button>
-					<button type="button" className={`btn btn-sm font-semibold ${nextActive ? "btn-primary" : "btn-error"}`} disabled={submitting} onClick={onConfirm}>
-						{submitting ? <><span className="loading loading-spinner loading-xs" aria-hidden="true" />Memproses...</> : actionLabel}
-					</button>
+					<LoadingButton
+						type="button"
+						className={`btn btn-sm font-semibold ${nextActive ? "btn-primary" : "btn-error"}`}
+						loading={submitting}
+						loadingText="Memproses…"
+						onClick={onConfirm}
+					>
+						{actionLabel}
+					</LoadingButton>
 				</div>
 			</div>
 		</dialog>

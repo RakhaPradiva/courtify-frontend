@@ -1,12 +1,12 @@
-import { FiAlertCircle, FiCheck, FiCheckCircle, FiClock, FiFileText, FiRefreshCw, FiShield, FiXCircle } from "react-icons/fi";
+import { FiCheck, FiCheckCircle, FiClock, FiFileText, FiShield, FiXCircle } from "react-icons/fi";
 import { APPLICATION_STATUSES, getApplicationStatusMeta } from "../../lib/constants";
 import { formatDateIndo } from "../../lib/format";
-import { Alert } from "../common";
+import { Alert, EmptyState, ErrorState, Skeleton } from "../common";
 
 const VERIFICATION_CHECKLIST = [
 	"Foto atau pindaian KTP, NPWP, atau NIB terlihat utuh dan tidak buram.",
 	"Nomor telepon aktif untuk konfirmasi tim Courtify.",
-	"Informasi usaha sesuai dengan dokumen resmi yang diajukan.",
+	"Info usaha sesuai dokumen resmi yang diajukan.",
 ];
 
 const StatusSteps = ({ status }) => {
@@ -21,15 +21,15 @@ const StatusSteps = ({ status }) => {
 					<FiCheck aria-hidden="true" />
 				</span>
 				<div className="text-left">
-					<p className="font-semibold text-base-content">Pengajuan Terkirim</p>
-					<p className="text-secondary">Berkas diterima oleh sistem</p>
+					<p className="font-semibold text-base-content">Pengajuan terkirim</p>
+					<p className="text-secondary">Berkas diterima sistem</p>
 				</div>
 			</li>
 
 			<li className={`step ${isReviewed ? "step-primary" : "step-warning"}`}>
 				<span className="step-icon">{isReviewed ? <FiCheck aria-hidden="true" /> : <FiClock aria-hidden="true" />}</span>
 				<div className="text-left">
-					<p className={`font-semibold ${isReviewed ? "text-base-content" : "text-warning"}`}>Peninjauan Admin</p>
+					<p className={`font-semibold ${isReviewed ? "text-base-content" : "text-warning"}`}>Peninjauan admin</p>
 					<p className="text-secondary">{isReviewed ? "Selesai diperiksa admin" : "Estimasi 1–2 hari kerja"}</p>
 				</div>
 			</li>
@@ -38,10 +38,10 @@ const StatusSteps = ({ status }) => {
 				<span className="step-icon">{isRejected ? <FiXCircle aria-hidden="true" /> : <FiCheckCircle aria-hidden="true" />}</span>
 				<div className="text-left">
 					<p className={`font-semibold ${isApproved ? "text-success" : isRejected ? "text-error" : "text-secondary"}`}>
-						{isApproved ? "Pengajuan Disetujui" : isRejected ? "Pengajuan Ditolak" : "Keputusan & Aktivasi"}
+						{isApproved ? "Pengajuan disetujui" : isRejected ? "Pengajuan ditolak" : "Keputusan & aktivasi"}
 					</p>
 					<p className="text-secondary">
-						{isApproved ? "Akun Anda telah aktif sebagai mitra Owner" : isRejected ? "Perbaiki data dan ajukan ulang" : "Akses dashboard owner dibuka"}
+						{isApproved ? "Akun sudah aktif sebagai mitra owner" : isRejected ? "Perbaiki data dan ajukan ulang" : "Akses dashboard owner dibuka"}
 					</p>
 				</div>
 			</li>
@@ -59,7 +59,7 @@ const ApplicationStatusSidebar = ({ application, loading, error, onRetry }) => {
 					<div className="flex items-start justify-between gap-3">
 						<div>
 							<h2 id="application-status-heading" className="text-base font-bold">
-								Status Pengajuan Terakhir
+								Status pengajuan terakhir
 							</h2>
 							{application && !loading && (
 								<p className="mt-1 text-xs text-secondary">
@@ -72,34 +72,29 @@ const ApplicationStatusSidebar = ({ application, loading, error, onRetry }) => {
 
 					{loading && (
 						<div className="space-y-3" role="status" aria-busy="true" aria-label="Memuat status pengajuan">
-							<div className="h-4 w-2/3 animate-pulse rounded bg-base-300" />
-							<div className="h-16 w-full animate-pulse rounded-box bg-base-200" />
-							<div className="h-12 w-full animate-pulse rounded-box bg-base-200" />
+							<Skeleton className="h-4 w-2/3 rounded-field" />
+							<Skeleton className="h-16 w-full rounded-box" />
+							<Skeleton className="h-12 w-full rounded-box" />
 						</div>
 					)}
 
 					{!loading && error && (
-						<Alert className="alert-error text-xs">
-							<FiAlertCircle className="shrink-0" aria-hidden="true" />
-							<div className="flex-1">
-								<p className="font-semibold">Gagal memuat status pengajuan</p>
-								<p className="mt-0.5">{error.message || "Terjadi kesalahan saat menghubungi server."}</p>
-							</div>
-							{onRetry && (
-								<button type="button" className="btn btn-ghost btn-xs" onClick={onRetry}>
-									<FiRefreshCw aria-hidden="true" />
-									Coba lagi
-								</button>
-							)}
-						</Alert>
+						<ErrorState
+							error={error}
+							onRetry={onRetry}
+							size="xs"
+							title="Status pengajuan gagal dimuat"
+							description={error.message || "Terjadi kesalahan saat menghubungi server."}
+						/>
 					)}
 
 					{!loading && !error && !application && (
-						<div className="rounded-box border border-dashed border-base-300 bg-base-200/60 p-4 text-center">
-							<FiFileText className="mx-auto size-7 text-secondary" aria-hidden="true" />
-							<p className="mt-2 text-sm font-semibold">Belum ada pengajuan</p>
-							<p className="mt-1 text-xs text-secondary">Isi formulir untuk mengajukan diri sebagai mitra Owner Courtify.</p>
-						</div>
+						<EmptyState
+							icon={FiFileText}
+							title="Belum ada pengajuan"
+							description="Isi formulir untuk mendaftar sebagai mitra owner Courtify."
+							compact
+						/>
 					)}
 
 					{!loading && !error && application && (
@@ -114,19 +109,17 @@ const ApplicationStatusSidebar = ({ application, loading, error, onRetry }) => {
 							)}
 
 							{application.admin_note ? (
-								<Alert className={`text-xs ${application.status === APPLICATION_STATUSES.REJECTED ? "alert-error" : "alert-warning"}`}>
-									<div>
-										<p className="font-semibold">Catatan admin</p>
-										<p className="mt-0.5 text-base-content">{application.admin_note}</p>
-									</div>
+								<Alert
+									variant={application.status === APPLICATION_STATUSES.REJECTED ? "error" : "warning"}
+									size="xs"
+									title="Catatan admin"
+								>
+									{application.admin_note}
 								</Alert>
 							) : (
 								application.status === APPLICATION_STATUSES.PENDING && (
-									<Alert className="alert-warning text-xs">
-										<div>
-											<p className="font-semibold">Sedang ditinjau</p>
-											<p className="mt-0.5 text-base-content">Pengajuan Anda sedang diperiksa tim Courtify. Estimasi verifikasi 1–2 hari kerja.</p>
-										</div>
+									<Alert variant="warning" size="xs" title="Sedang ditinjau">
+										Pengajuan sedang diperiksa tim Courtify. Estimasi verifikasi 1–2 hari kerja.
 									</Alert>
 								)
 							)}
@@ -139,7 +132,7 @@ const ApplicationStatusSidebar = ({ application, loading, error, onRetry }) => {
 				<div className="card-body gap-3 p-5">
 					<h2 id="verification-guide-heading" className="flex items-center gap-2 text-sm font-bold">
 						<FiShield className="text-primary" aria-hidden="true" />
-						Panduan Verifikasi
+						Panduan verifikasi
 					</h2>
 					<ul className="space-y-2 text-xs text-secondary">
 						{VERIFICATION_CHECKLIST.map((tip) => (

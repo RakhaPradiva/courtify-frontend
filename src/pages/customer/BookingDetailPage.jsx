@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { bookingsApi } from "../../api/bookings";
 import { useApi } from "../../hooks";
-import { Alert } from "../../components/common";
+import { ErrorState, Skeleton } from "../../components/common";
 import BookingDetails from "../../components/booking/BookingDetails";
 import SelectedSlots from "../../components/booking/SelectedSlots";
 import BookingPaymentStatus from "../../components/booking/BookingPaymentStatus";
@@ -34,22 +34,43 @@ const BookingDetailContent = ({ code }) => {
 		[code],
 	);
 
-	if (loading) return <div className="skeleton h-48" role="status" aria-label="Memuat detail booking" />;
+	if (loading)
+		return (
+			<div className="grid items-start gap-5 lg:grid-cols-3" role="status" aria-busy="true" aria-label="Memuat detail booking">
+				<div className="min-w-0 space-y-5 lg:col-span-2">
+					<Skeleton className="h-24 rounded-box" />
+					<Skeleton className="h-48 rounded-box" />
+					<Skeleton className="h-36 rounded-box" />
+				</div>
+				<Skeleton className="h-72 rounded-box" />
+			</div>
+		);
 	if (error) {
 		return (
-			<Alert className="alert-error items-start">
-				<div>
-					<p>{error.status === 404 ? "Booking tidak ditemukan." : error.status === 403 ? "Anda tidak memiliki akses ke booking ini." : error.message}</p>
-					{error.status !== 403 && error.status !== 404 && (
-						<button type="button" className="btn btn-sm mt-2" onClick={refetch}>
-							Coba lagi
-						</button>
-					)}
-				</div>
-			</Alert>
+			<ErrorState
+				error={error}
+				onRetry={refetch}
+				title={
+					error.status === 404 ? "Booking tidak ditemukan" : error.status === 403 ? "Akses ditolak" : undefined
+				}
+				description={
+					error.status === 404
+						? "Booking dengan kode ini tidak ada atau sudah dihapus."
+						: error.status === 403
+							? "Booking ini bukan milik akun yang sedang aktif."
+							: undefined
+				}
+			/>
 		);
 	}
-	if (!booking) return <Alert className="alert-error">Detail booking tidak tersedia.</Alert>;
+	if (!booking)
+		return (
+			<ErrorState
+				error={{ status: 500, message: "Detail booking tidak tersedia." }}
+				onRetry={refetch}
+				title="Detail booking tidak tersedia"
+			/>
+		);
 
 	const { court, slots } = booking;
 	const venue = court.venue;
@@ -95,16 +116,16 @@ const BookingDetailPage = () => {
 					</li>
 					<li>
 						<span aria-current="page" className="font-semibold text-base-content">
-							Detail Booking
+							Detail booking
 						</span>
 					</li>
 				</ul>
 			</nav>
 			<header className="mb-6 space-y-1">
 				<h1 id="booking-detail-heading" className="text-2xl font-bold sm:text-3xl">
-					Detail Booking
+					Detail booking
 				</h1>
-				<p className="text-sm text-secondary">Lihat rincian lapangan dan jadwal yang Anda pesan.</p>
+				<p className="text-sm text-secondary">Lihat rincian lapangan dan jadwal yang dipesan.</p>
 			</header>
 			<BookingDetailContent key={code} code={code} />
 		</section>

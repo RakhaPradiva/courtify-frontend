@@ -4,13 +4,13 @@ const BookingStep = () => (
 	<section id="steps" className="bg-gray-50 py-20 px-6 md:px-12 lg:px-20">
 		<div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12 lg:gap-16">
 			<div className="lg:w-1/3 flex flex-col justify-center">
-				<p className="text-primary font-semibold text-sm uppercase mb-4">Cara Booking Lapangan</p>
+				<p className="text-primary font-semibold text-sm uppercase mb-4">Cara booking lapangan</p>
 				<h2 className="text-3xl md:text-4xl font-bold text-gray-900 leading-tight mb-4">
 					Pilih venue,
 					<br />
 					atur jadwal main.
 				</h2>
-				<p className="text-gray-500 text-base">Dari memilih venue hingga konfirmasi.</p>
+				<p className="text-gray-500 text-base">Dari pilih venue sampai konfirmasi.</p>
 			</div>
 			<div className="lg:w-2/3">
 				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-6 relative">

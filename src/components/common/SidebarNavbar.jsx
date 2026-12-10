@@ -32,7 +32,7 @@ const SidebarNavbar = ({ items, onLogout, ariaLabel = "Navigasi dashboard" }) =>
 			<button
 				type="button"
 				aria-label="Keluar"
-				className="btn btn-ghost btn-error min-h-11 gap-2 px-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-content md:justify-start md:gap-3 lg:mt-auto lg:gap-0 lg:group-hover:gap-3 lg:group-focus-within:gap-3 lg:transition-[gap] lg:duration-200 motion-reduce:transition-none"
+				className="btn btn-ghost min-h-11 gap-2 px-3 text-rose-400 hover:bg-rose-400/15 hover:text-rose-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-content md:justify-start md:gap-3 lg:mt-auto lg:gap-0 lg:group-hover:gap-3 lg:group-focus-within:gap-3 lg:transition-[gap] lg:duration-200 motion-reduce:transition-none"
 				onClick={() => onLogout(() => navigate("/"))}
 			>
 				<MdOutlineLogout className="size-5 shrink-0" aria-hidden="true" />

@@ -16,7 +16,6 @@ export const DashboardHeader = () => {
 
 	return (
 		<header className="space-y-1">
-			<p className="text-xs font-medium text-base-content/55">Dashboard</p>
 			<h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-base-content">
 				{getTimeGreeting()}, {displayName}
 			</h1>

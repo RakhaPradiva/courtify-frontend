@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { FiAlertCircle } from "react-icons/fi";
+import { Alert } from "../common";
 import ChatMessageContent from "./ChatMessageContent";
 
 const SOURCE_META = {
@@ -40,7 +40,7 @@ const ChatMessageList = ({ messages, sending, errorMessage, canRetry, onRetry })
 				return (
 					<div key={message.id} className={`chat ${isUser ? "chat-end" : "chat-start"}`}>
 						<div className="chat-header mb-1 flex items-center gap-2 text-xs text-base-content/60">
-							<span>{isUser ? "Kamu" : "Asisten Courtify"}</span>
+							<span>{isUser ? "Anda" : "Asisten Courtify"}</span>
 							{sourceMeta && (
 								<span className={`badge badge-xs ${sourceMeta.className}`} title={sourceMeta.description}>
 									{sourceMeta.label}
@@ -68,17 +68,20 @@ const ChatMessageList = ({ messages, sending, errorMessage, canRetry, onRetry })
 			)}
 
 			{errorMessage && (
-				<div role="alert" className="alert alert-soft alert-error items-start gap-2 p-3 text-sm">
-					<FiAlertCircle className="mt-0.5 shrink-0" aria-hidden="true" />
-					<div className="min-w-0">
-						<p>{errorMessage}</p>
-						{canRetry && (
-							<button type="button" className="btn btn-error btn-xs mt-2" onClick={onRetry}>
+				<Alert
+					variant="error"
+					size="sm"
+					className="items-start p-3"
+					action={
+						canRetry ? (
+							<button type="button" className="btn btn-error btn-xs" onClick={onRetry}>
 								Coba lagi
 							</button>
-						)}
-					</div>
-				</div>
+						) : null
+					}
+				>
+					{errorMessage}
+				</Alert>
 			)}
 
 			<div ref={endRef} aria-hidden="true" />

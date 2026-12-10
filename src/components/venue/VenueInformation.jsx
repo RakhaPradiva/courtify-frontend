@@ -21,7 +21,7 @@ const VenueInformation = ({ venue }) => {
 		<div className="min-w-0 space-y-4 lg:col-span-2 lg:col-start-1 lg:row-start-2">
 			<section className="card card-border gap-2 bg-base-100 p-4 sm:p-5" aria-labelledby="venue-about-heading">
 				<h2 id="venue-about-heading" className="font-bold">
-					Tentang Venue
+					Tentang venue
 				</h2>
 				<p className="wrap-break-word text-sm leading-relaxed whitespace-pre-line text-secondary">{description?.trim() || "Deskripsi venue belum tersedia."}</p>
 			</section>
@@ -45,7 +45,7 @@ const VenueInformation = ({ venue }) => {
 
 			<section className="card card-border gap-3 bg-base-100 p-4 sm:p-5" aria-labelledby="venue-location-heading">
 				<h2 id="venue-location-heading" className="font-bold">
-					Lokasi &amp; Jam Operasional
+					Lokasi &amp; jam operasional
 				</h2>
 				<dl className="grid min-w-0 grid-cols-[auto_1fr] gap-x-3 gap-y-2 text-sm">
 					<dt className="font-semibold">Alamat</dt>

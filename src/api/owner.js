@@ -48,10 +48,6 @@ export const ownerApi = {
 		return apiClient.put(`/owner/courts/${courtId}/prices`, { prices }, config);
 	},
 
-	getCourtReviews(courtId, config = {}) {
-		return apiClient.get(`/owner/courts/${courtId}/reviews`, config);
-	},
-
 	getVenueReviews(venueId, params = {}, config = {}) {
 		return apiClient.get(`/owner/venues/${venueId}/reviews`, { ...config, params });
 	},

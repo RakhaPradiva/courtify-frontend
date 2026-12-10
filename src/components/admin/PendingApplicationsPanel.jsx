@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { FiInbox } from "react-icons/fi";
 import { getApplicationStatusMeta } from "../../lib/constants";
 import { formatDateIndo, formatThousands } from "../../lib/format";
-import { Alert } from "../common";
+import { EmptyState, ErrorState, Skeleton } from "../common";
 
 const PendingApplicationsPanel = ({ applications, pendingCount, loading, error, onRetry }) => {
 	return (
@@ -11,7 +11,7 @@ const PendingApplicationsPanel = ({ applications, pendingCount, loading, error, 
 				<div className="flex flex-wrap items-start justify-between gap-3">
 					<div>
 						<h2 id="pending-applications-heading" className="text-lg font-bold sm:text-xl">
-							Perlu Ditinjau
+							Perlu ditinjau
 						</h2>
 						<p className="mt-1 text-sm text-base-content/60">Pengajuan owner yang menunggu verifikasi admin.</p>
 					</div>
@@ -19,32 +19,32 @@ const PendingApplicationsPanel = ({ applications, pendingCount, loading, error, 
 				</div>
 
 				{error ? (
-					<Alert className="alert-error text-sm">
-						<span>{error.message || "Pengajuan gagal dimuat."}</span>
-						<button type="button" className="btn btn-sm" onClick={onRetry}>
-							Coba lagi
-						</button>
-					</Alert>
+					<ErrorState
+						error={error}
+						onRetry={onRetry}
+						size="sm"
+						title="Pengajuan gagal dimuat"
+						description={error.message || "Pengajuan menunggu belum bisa ditampilkan."}
+					/>
 				) : loading ? (
-					<div className="divide-y divide-base-200" role="status" aria-label="Memuat pengajuan pending">
+					<div className="divide-y divide-base-200" role="status" aria-busy="true" aria-label="Memuat pengajuan menunggu">
 						{Array.from({ length: 4 }, (_, index) => (
 							<div key={index} className="flex items-center justify-between gap-4 py-3.5" aria-hidden="true">
 								<div className="min-w-0 flex-1 space-y-2">
-									<div className="skeleton h-4 w-40" />
-									<div className="skeleton h-3 w-56" />
+									<Skeleton className="h-4 w-40 rounded-field" />
+									<Skeleton className="h-3 w-56 rounded-field" />
 								</div>
-								<div className="skeleton h-5 w-24 shrink-0" />
+								<Skeleton className="h-5 w-24 shrink-0 rounded-field" />
 							</div>
 						))}
 					</div>
 				) : applications.length === 0 ? (
-					<div className="flex flex-col items-center px-4 py-10 text-center">
-						<span className="grid size-12 place-items-center rounded-full bg-primary/10 text-primary">
-							<FiInbox size={22} aria-hidden="true" />
-						</span>
-						<h3 className="mt-4 text-base font-bold">Tidak ada pengajuan menunggu</h3>
-						<p className="mt-1 max-w-sm text-sm text-base-content/60">Pengajuan owner yang masuk akan muncul di sini untuk ditinjau.</p>
-					</div>
+					<EmptyState
+						icon={FiInbox}
+						title="Tidak ada pengajuan menunggu"
+						description="Pengajuan owner yang masuk muncul di sini untuk ditinjau."
+						compact
+					/>
 				) : (
 					<ul className="divide-y divide-base-200 border-t border-base-200">
 						{applications.map((application) => {
@@ -61,7 +61,7 @@ const PendingApplicationsPanel = ({ applications, pendingCount, loading, error, 
 									</div>
 									<div className="flex shrink-0 flex-wrap items-center gap-2 sm:flex-col sm:items-end">
 										<span className={`badge badge-sm ${statusMeta.badgeClass}`}>{statusMeta.label}</span>
-										<span className="text-xs text-base-content/55">{formatDateIndo(application.created_at)}</span>
+										<span className="text-xs text-base-content/60">{formatDateIndo(application.created_at)}</span>
 									</div>
 								</li>
 							);
@@ -71,7 +71,7 @@ const PendingApplicationsPanel = ({ applications, pendingCount, loading, error, 
 
 				{!error && (
 					<Link to="/admin/verify" className="btn btn-outline btn-sm w-full sm:w-auto sm:self-start">
-						Buka Verifikasi Owner
+						Buka verifikasi owner
 					</Link>
 				)}
 			</div>

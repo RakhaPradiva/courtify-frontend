@@ -4,7 +4,7 @@ import { ROLES } from "../lib/constants";
 import { GuestRoute, ProtectedRoute, RoleRoute } from "./guards";
 import { LoginPage, RegisterPage } from "../pages/auth";
 import { CheckoutPage, BookingDetailPage, ProfilePage, TransactionHistoryPage, OwnerApplicationPage } from "../pages/customer";
-import { DetailVenuePage, HomePage, VenuesPage } from "../pages/public";
+import { DetailVenuePage, HomePage, NotFoundPage, PrivacyPage, TermsPage, VenuesPage } from "../pages/public";
 import { ManageDetailVenuePage, BookingOwnerPage, ManageVenueOwnerPage, OwnerDashboardPage, CreateFirstVenuePage, OwnerProfilePage } from "../pages/owner";
 import { AdminDashboardPage, ManageUserPage, ManageVenueAdminPage, VerifyApplicationPage } from "../pages/admin";
 
@@ -24,6 +24,8 @@ export const AppRouter = () => {
 				<Route index element={<HomePage />} />
 				<Route path="venues" element={<VenuesPage />} />
 				<Route path="venues/:id" element={<DetailVenuePage />} />
+				<Route path="terms" element={<TermsPage />} />
+				<Route path="privacy" element={<PrivacyPage />} />
 				<Route element={<RoleRoute allowedRoles={[ROLES.CUSTOMER]} />}>
 					<Route element={<ProtectedRoute />}>
 						<Route path="profile" element={<ProfilePage />} />
@@ -40,7 +42,7 @@ export const AppRouter = () => {
 			{/* Owner */}
 			<Route element={<RoleRoute allowedRoles={[ROLES.OWNER]} />}>
 				<Route path="/owner" element={<OwnerLayout />}>
-					{/* Profil dapat diakses sebelum maupun sesudah venue pertama dibuat */}
+					{/* Profil bisa diakses sebelum maupun sesudah venue pertama dibuat */}
 					<Route path="profile" element={<OwnerProfilePage />} />
 					{/* Owner baru wajib menyelesaikan wizard venue pertama */}
 					<Route element={<RoleRoute allowedRoles={[ROLES.OWNER]} requireNoVenue />}>
@@ -64,6 +66,11 @@ export const AppRouter = () => {
 					<Route path="users" element={<ManageUserPage />} />
 					<Route path="venues" element={<ManageVenueAdminPage />} />
 				</Route>
+			</Route>
+
+			{/* Fallback: tampilkan halaman 404 di dalam layout publik */}
+			<Route element={<PublicLayout />}>
+				<Route path="*" element={<NotFoundPage />} />
 			</Route>
 		</Routes>
 	);

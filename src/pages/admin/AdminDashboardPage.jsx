@@ -6,13 +6,7 @@ import { formatDateIndo } from "../../lib/format";
 const RECENT_ITEM_LIMIT = 5;
 
 const AdminDashboardPage = () => {
-	const {
-		data: users,
-		meta: usersMeta,
-		loading: usersLoading,
-		error: usersError,
-		refetch: refetchUsers,
-	} = useApi((signal) => adminApi.getUsers({ page: 1 }, { signal }), []);
+	const { data: users, meta: usersMeta, loading: usersLoading, error: usersError, refetch: refetchUsers } = useApi((signal) => adminApi.getUsers({ page: 1 }, { signal }), []);
 
 	const {
 		data: applications,
@@ -43,7 +37,6 @@ const AdminDashboardPage = () => {
 	return (
 		<section className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-8 sm:py-8" aria-labelledby="admin-dashboard-heading">
 			<header className="space-y-1">
-				<p className="text-xs font-medium text-base-content/55">Dashboard</p>
 				<h1 id="admin-dashboard-heading" className="text-2xl font-bold tracking-tight text-base-content lg:text-3xl">
 					Dashboard Admin
 				</h1>

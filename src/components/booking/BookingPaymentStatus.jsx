@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { paymentsApi } from "../../api/payments";
 import { bookingsApi } from "../../api/bookings";
+import { Alert, LoadingButton } from "../common";
 import { BOOKING_STATUS_META, PAYMENT_STATUS_META } from "../../lib/constants";
 import { formatRupiah, getRemainingCountdown } from "../../lib/format";
 import { loadMidtransSnap } from "../../lib/midtransSnap";
@@ -87,7 +88,7 @@ const BookingPaymentStatus = ({ booking, onStatusChange }) => {
 			);
 		} catch (err) {
 			setMessage(feedback || "");
-			setError(err.message || "Status pembayaran belum dapat diperbarui.");
+			setError(err.message || "Status pembayaran belum bisa diperbarui.");
 		} finally {
 			finish();
 		}
@@ -98,12 +99,12 @@ const BookingPaymentStatus = ({ booking, onStatusChange }) => {
 		cancelDialog.current.close();
 		try {
 			const response = await bookingsApi.cancelBooking(code);
-			if (response?.data?.status !== "cancelled") throw new Error("Pembatalan belum dapat dikonfirmasi.");
+			if (response?.data?.status !== "cancelled") throw new Error("Pembatalan belum bisa dikonfirmasi.");
 			applyStatus(response);
 			paymentHeading.current?.focus();
 			setMessage("Booking dibatalkan.");
 		} catch (err) {
-			setError(err.message || "Booking tidak dapat dibatalkan.");
+			setError(err.message || "Booking gagal dibatalkan.");
 		} finally {
 			finish();
 		}
@@ -147,7 +148,7 @@ const BookingPaymentStatus = ({ booking, onStatusChange }) => {
 			}
 		} catch (err) {
 			clearSnapResponseTimeout();
-			setError(err.message || "Pembayaran tidak dapat dimulai.");
+			setError(err.message || "Pembayaran gagal dimulai.");
 			finish();
 		}
 	};
@@ -168,24 +169,24 @@ const BookingPaymentStatus = ({ booking, onStatusChange }) => {
 				{pending && (
 					<div className="rounded-box border border-warning/30 p-3">
 						<p role="status" className="text-sm font-semibold">
-							{countdown.isExpired ? "Batas waktu pembayaran habis" : "Sisa waktu pembayaran"}
+							{countdown.isExpired ? "Batas waktu pembayaran habis" : "Sisa waktu bayar"}
 						</p>
 						{!countdown.isExpired && (
-							<p role="timer" aria-label="Sisa waktu pembayaran" className="text-2xl font-bold tabular-nums">
+							<p role="timer" aria-label="Sisa waktu bayar" className="text-2xl font-bold tabular-nums">
 								{countdown.formatted}
 							</p>
 						)}
 					</div>
 				)}
 				{error && (
-					<p role="alert" className="text-sm text-error">
+					<Alert variant="error" size="sm">
 						{error}
-					</p>
+					</Alert>
 				)}
 				{message && (
-					<p role="status" className="text-sm text-secondary">
+					<Alert variant="success" size="sm">
 						{message}
-					</p>
+					</Alert>
 				)}
 				{showResultActions ? (
 					<div className="grid gap-3 sm:grid-cols-2" aria-label="Pilihan setelah pembayaran">
@@ -193,34 +194,50 @@ const BookingPaymentStatus = ({ booking, onStatusChange }) => {
 							Selesai
 						</Link>
 						<Link to="/transaction-history" className="btn btn-outline w-full">
-							Riwayat Transaksi
+							Riwayat transaksi
 						</Link>
 					</div>
 				) : (
 					<>
 						{payable && (
-							<button type="button" className="btn btn-accent w-full" disabled={Boolean(busy)} onClick={pay}>
-								{busy === "pay" ? "Memproses pembayaran..." : hasTransaction ? "Coba lagi" : "Bayar sekarang"}
-							</button>
+							<LoadingButton
+								type="button"
+								className="btn btn-accent w-full"
+								loading={busy === "pay"}
+								loadingText="Memproses pembayaran…"
+								disabled={Boolean(busy)}
+								onClick={pay}
+							>
+								{hasTransaction ? "Coba lagi" : "Bayar sekarang"}
+							</LoadingButton>
 						)}
 						{hasTransaction && (
-							<button
+							<LoadingButton
 								type="button"
 								className="btn btn-outline w-full"
+								loading={busy === "sync"}
+								loadingText="Menyinkronkan status…"
 								disabled={Boolean(busy)}
 								onClick={() => {
 									if (begin("sync")) void sync();
 								}}
 							>
-								{busy === "sync" ? "Menyinkronkan status..." : "Sinkronkan status pembayaran"}
-							</button>
+								Sinkronkan status pembayaran
+							</LoadingButton>
 						)}
 						{canCancel && (
-							<button type="button" className="btn btn-ghost text-error w-full" disabled={Boolean(busy)} onClick={() => cancelDialog.current.showModal()}>
-								{busy === "cancel" ? "Membatalkan booking..." : "Batalkan booking"}
-							</button>
+							<LoadingButton
+								type="button"
+								className="btn btn-ghost w-full text-error"
+								loading={busy === "cancel"}
+								loadingText="Membatalkan booking…"
+								disabled={Boolean(busy)}
+								onClick={() => cancelDialog.current.showModal()}
+							>
+								Batalkan booking
+							</LoadingButton>
 						)}
-						{pending && hasTransaction && <p className="text-sm text-secondary">Booking tidak dapat dibatalkan setelah pembayaran dimulai.</p>}
+						{pending && hasTransaction && <p className="text-sm text-secondary">Booking tidak bisa dibatalkan setelah pembayaran dimulai.</p>}
 					</>
 				)}
 			</div>

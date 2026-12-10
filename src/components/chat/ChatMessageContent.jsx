@@ -67,6 +67,6 @@ const buildBlocks = (content) => {
 	return blocks;
 };
 
-const ChatMessageContent = ({ content }) => <div className="space-y-1.5 break-words">{buildBlocks(content)}</div>;
+const ChatMessageContent = ({ content }) => <div className="space-y-1.5 wrap-break-word">{buildBlocks(content)}</div>;
 
 export default ChatMessageContent;

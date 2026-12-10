@@ -1,5 +1,5 @@
 import { FiInfo, FiUsers } from "react-icons/fi";
-import { Pagination } from "../common";
+import { EmptyState, Pagination, SkeletonTable } from "../common";
 import { getUserRoleMeta, getUserStatusMeta, USER_STATUSES } from "../../lib/constants";
 
 const COLUMN_COUNT = 5;
@@ -25,8 +25,8 @@ const UserRow = ({ user, currentUserId, onSelectStatus }) => {
 			</td>
 			<td className="whitespace-nowrap py-3.5 pl-3 pr-4 text-right sm:pr-6">
 				{isSelf ? (
-					<span className="inline-flex items-center gap-1.5 text-xs font-semibold text-base-content/45" title="Anda tidak dapat mengubah status akun sendiri">
-						Akun Anda
+					<span className="inline-flex items-center gap-1.5 text-xs font-semibold text-base-content/60" title="Status akun sendiri tidak bisa diubah">
+						Akun ini
 					</span>
 				) : (
 					<button
@@ -43,39 +43,23 @@ const UserRow = ({ user, currentUserId, onSelectStatus }) => {
 	);
 };
 
-const UserTableSkeleton = () => (
-	<div className="overflow-x-auto" role="status" aria-busy="true" aria-label="Memuat daftar pengguna">
-		<table className="table w-full">
-			<tbody>
-				{Array.from({ length: 5 }, (_, rowIndex) => (
-					<tr key={rowIndex} aria-hidden="true">
-						{Array.from({ length: COLUMN_COUNT }, (_, cellIndex) => (
-							<td key={cellIndex} className="px-3 py-4 first:pl-4 sm:first:pl-6">
-								<div className="skeleton h-4 w-24" />
-							</td>
-						))}
-					</tr>
-				))}
-			</tbody>
-		</table>
-	</div>
-);
-
 const UserEmptyState = ({ hasFilters, onResetFilters }) => (
-	<div className="flex flex-col items-center px-6 py-14 text-center">
-		<span className="grid size-12 place-items-center rounded-full bg-primary/10 text-primary">
-			<FiUsers size={22} aria-hidden="true" />
-		</span>
-		<h2 className="mt-4 text-base font-bold text-base-content">{hasFilters ? "Pengguna tidak ditemukan" : "Belum ada pengguna"}</h2>
-		<p className="mt-1 max-w-md text-sm text-base-content/60">
-			{hasFilters ? "Coba ubah kata kunci, peran, atau status untuk menemukan akun yang dimaksud." : "Akun yang mendaftar ke Courtify akan muncul di sini."}
-		</p>
-		{hasFilters && (
-			<button type="button" className="btn btn-outline btn-sm mt-4" onClick={onResetFilters}>
-				Reset filter
-			</button>
-		)}
-	</div>
+	<EmptyState
+		icon={FiUsers}
+		title={hasFilters ? "Pengguna tidak ditemukan" : "Belum ada pengguna"}
+		description={
+			hasFilters
+				? "Ubah kata kunci, peran, atau status untuk menemukan akunnya."
+				: "Akun yang mendaftar ke Courtify muncul di sini."
+		}
+		action={
+			hasFilters ? (
+				<button type="button" className="btn btn-outline btn-sm" onClick={onResetFilters}>
+					Reset filter
+				</button>
+			) : null
+		}
+	/>
 );
 
 const UserListTable = ({ users, meta, loading, hasFilters, page, currentUserId, onPageChange, onSelectStatus, onResetFilters }) => {
@@ -84,7 +68,7 @@ const UserListTable = ({ users, meta, loading, hasFilters, page, currentUserId, 
 	if (loading && userList.length === 0) {
 		return (
 			<section className="card card-border overflow-hidden border-base-300 bg-base-100" aria-label="Daftar pengguna">
-				<UserTableSkeleton />
+				<SkeletonTable rows={5} columns={COLUMN_COUNT} label="Memuat daftar pengguna" />
 			</section>
 		);
 	}
@@ -99,8 +83,8 @@ const UserListTable = ({ users, meta, loading, hasFilters, page, currentUserId, 
 
 	return (
 		<section className="card card-border overflow-hidden border-base-300 bg-base-100" aria-label="Daftar pengguna" aria-busy={loading}>
-			<p className="border-b border-base-300 px-4 py-2 text-xs text-base-content/50 sm:hidden">Geser tabel ke samping untuk melihat kolom lainnya.</p>
-			<div className="overflow-x-auto" role="region" aria-label="Tabel pengguna, dapat digeser horizontal" tabIndex={0}>
+			<p className="border-b border-base-300 px-4 py-2 text-xs text-base-content/60 sm:hidden">Geser tabel ke samping untuk melihat kolom lainnya.</p>
+			<div className="overflow-x-auto" role="region" aria-label="Tabel pengguna, bisa digeser horizontal" tabIndex={0}>
 				<table className="table w-full">
 					<caption className="sr-only">Daftar akun pengguna Courtify beserta peran dan status akses</caption>
 					<thead>
@@ -131,9 +115,9 @@ const UserListTable = ({ users, meta, loading, hasFilters, page, currentUserId, 
 			</div>
 
 			<div className="flex flex-col gap-3 border-t border-base-300 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-				<p className="flex items-center gap-2 text-xs text-base-content/55" aria-live="polite">
+				<p className="flex items-center gap-2 text-xs text-base-content/60" aria-live="polite">
 					<FiInfo aria-hidden="true" />
-					{loading ? "Memuat pengguna…" : `Menampilkan ${userList.length} dari ${meta?.total ?? userList.length} pengguna · akun ditangguhkan tidak dapat masuk`}
+					{loading ? "Memuat pengguna…" : `Menampilkan ${userList.length} dari ${meta?.total ?? userList.length} pengguna · akun ditangguhkan tidak bisa masuk`}
 				</p>
 				<Pagination currentPage={meta?.current_page ?? page} lastPage={meta?.last_page ?? 1} onPageChange={onPageChange} label="Navigasi halaman pengguna" />
 			</div>

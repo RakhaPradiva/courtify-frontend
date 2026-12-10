@@ -1,4 +1,5 @@
 import { APPLICATION_STATUSES, getApplicationStatusMeta } from "../../lib/constants";
+import { Skeleton } from "../common";
 
 const STATUS_CARDS = [
 	{ status: APPLICATION_STATUSES.PENDING, valueClass: "text-warning", borderClass: "border-warning/40" },
@@ -13,7 +14,7 @@ const StatusSummary = ({ counts, loading }) => (
 				<div className="card-body gap-2 p-5">
 					<p className="text-sm text-secondary">{getApplicationStatusMeta(status).label}</p>
 					{loading ? (
-						<div className="skeleton h-9 w-10" aria-hidden="true" />
+						<Skeleton className="h-9 w-10 rounded-field" />
 					) : (
 						<p className={`text-3xl font-bold tabular-nums ${valueClass}`}>{counts?.[status] ?? 0}</p>
 					)}

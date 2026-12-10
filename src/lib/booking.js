@@ -1,23 +1,15 @@
 import { BOOKING_STATUS_META, PAYMENT_STATUS_META } from "./constants";
 import { formatSlotRange } from "./format";
 
-const BOOKING_STATUS_LABELS = {
-	pending: "Menunggu bayar",
-	confirmed: "Dikonfirmasi",
-	completed: "Selesai",
-	cancelled: "Dibatalkan",
-};
+const BOOKING_STATUS_ORDER = ["pending", "confirmed", "completed", "cancelled"];
 
 export const BOOKING_STATUS_OPTIONS = [
 	{ value: "", label: "Semua status" },
-	{ value: "pending", label: BOOKING_STATUS_LABELS.pending },
-	{ value: "confirmed", label: BOOKING_STATUS_LABELS.confirmed },
-	{ value: "completed", label: BOOKING_STATUS_LABELS.completed },
-	{ value: "cancelled", label: BOOKING_STATUS_LABELS.cancelled },
+	...BOOKING_STATUS_ORDER.map((value) => ({ value, label: BOOKING_STATUS_META[value].label })),
 ];
 
 export const getBookingStatusDisplay = (status) => ({
-	label: BOOKING_STATUS_LABELS[status] ?? BOOKING_STATUS_META[status]?.label ?? "Tidak diketahui",
+	label: BOOKING_STATUS_META[status]?.label ?? "Tidak diketahui",
 	badgeClass: BOOKING_STATUS_META[status]?.badgeClass ?? "badge-soft badge-neutral",
 });
 

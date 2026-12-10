@@ -5,7 +5,7 @@ import { formatDateIndo, formatDateTimeIndo, formatRupiah, formatTimeShort } fro
 
 const DetailItem = ({ label, children }) => (
 	<div className="space-y-1">
-		<dt className="text-xs font-medium text-base-content/55">{label}</dt>
+		<dt className="text-xs font-medium text-base-content/60">{label}</dt>
 		<dd className="wrap-break-word text-sm font-medium text-base-content">{children}</dd>
 	</div>
 );
@@ -37,7 +37,7 @@ const BookingDetailDialog = ({ booking, onClose }) => {
 			<div className="modal-box max-h-[90vh] w-full max-w-2xl overflow-y-auto p-0">
 				<header className="flex items-start justify-between gap-4 border-b border-base-300 px-5 py-4 sm:px-6">
 					<div className="min-w-0">
-						<p className="text-xs font-medium text-base-content/55">Detail booking</p>
+						<p className="text-xs font-medium text-base-content/60">Detail booking</p>
 						<h2 id="booking-detail-title" className="mt-0.5 wrap-break-word font-mono text-lg font-bold">
 							{booking.code}
 						</h2>
@@ -52,7 +52,7 @@ const BookingDetailDialog = ({ booking, onClose }) => {
 						<span className={`badge badge-soft font-medium ${status.badgeClass}`}>{status.label}</span>
 						<span className={`badge badge-soft font-medium ${payment.badgeClass}`}>{payment.label}</span>
 						{isAwaitingPayment && (
-							<span className="text-xs text-base-content/55">Batas bayar {formatDateTimeIndo(booking.expires_at)}</span>
+							<span className="text-xs text-base-content/60">Batas bayar {formatDateTimeIndo(booking.expires_at)}</span>
 						)}
 					</div>
 
@@ -67,7 +67,7 @@ const BookingDetailDialog = ({ booking, onClose }) => {
 					</dl>
 
 					<section aria-labelledby="booking-detail-slots">
-						<h3 id="booking-detail-slots" className="text-xs font-medium text-base-content/55">
+						<h3 id="booking-detail-slots" className="text-xs font-medium text-base-content/60">
 							Slot main {slots.length > 0 && `(${slots.length} slot)`}
 						</h3>
 						{slots.length > 0 ? (
@@ -86,7 +86,7 @@ const BookingDetailDialog = ({ booking, onClose }) => {
 					</section>
 
 					<section aria-labelledby="booking-detail-notes">
-						<h3 id="booking-detail-notes" className="text-xs font-medium text-base-content/55">
+						<h3 id="booking-detail-notes" className="text-xs font-medium text-base-content/60">
 							Catatan pelanggan
 						</h3>
 						<p className="mt-1 wrap-break-word whitespace-pre-line text-sm text-base-content/80">{booking.notes?.trim() || "Tidak ada catatan."}</p>

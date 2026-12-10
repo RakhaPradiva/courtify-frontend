@@ -1,9 +1,9 @@
 import { useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { FiAlertCircle, FiX } from "react-icons/fi";
+import { FiX } from "react-icons/fi";
 import { ownerApi } from "../../api";
-import { Alert } from "../common";
+import { Alert, LoadingButton } from "../common";
 import { mapServerErrorsToForm, useMutation } from "../../hooks";
 import { courtSchema } from "../../lib/schemas";
 
@@ -74,7 +74,7 @@ const CourtFormDialog = ({ onClose, venueId, court, onSaved }) => {
 				<div className="flex items-start justify-between gap-4 border-b border-base-300 px-5 py-4 sm:px-6">
 					<div>
 						<h2 id="court-form-title" className="text-lg font-bold">
-							{court ? "Ubah Lapangan" : "Tambah Lapangan"}
+							{court ? "Ubah lapangan" : "Tambah lapangan"}
 						</h2>
 						<p className="mt-1 text-xs text-base-content/60">Atur identitas dan status lapangan.</p>
 					</div>
@@ -86,9 +86,8 @@ const CourtFormDialog = ({ onClose, venueId, court, onSaved }) => {
 				<form onSubmit={handleSubmit(onSubmit)} noValidate aria-busy={submitting}>
 					<div className="space-y-4 px-5 py-5 sm:px-6">
 						{submitError && (
-							<Alert className="alert-error text-sm">
-								<FiAlertCircle className="shrink-0" aria-hidden="true" />
-								<span>{submitError.message}</span>
+							<Alert variant="error" size="sm">
+								{submitError.message}
 							</Alert>
 						)}
 
@@ -146,18 +145,9 @@ const CourtFormDialog = ({ onClose, venueId, court, onSaved }) => {
 						<button type="button" className="btn btn-ghost" disabled={submitting} onClick={() => dialogRef.current?.close()}>
 							Batal
 						</button>
-						<button type="submit" className="btn btn-primary font-semibold" disabled={submitting}>
-							{submitting ? (
-								<>
-									<span className="loading loading-spinner loading-xs" aria-hidden="true" />
-									Menyimpan...
-								</>
-							) : court ? (
-								"Simpan Perubahan"
-							) : (
-								"Simpan Lapangan"
-							)}
-						</button>
+						<LoadingButton type="submit" className="btn btn-primary font-semibold" loading={submitting} loadingText="Menyimpan…">
+							{court ? "Simpan" : "Simpan lapangan"}
+						</LoadingButton>
 					</div>
 				</form>
 			</div>

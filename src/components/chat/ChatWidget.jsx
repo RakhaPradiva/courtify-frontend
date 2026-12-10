@@ -50,7 +50,7 @@ const ChatWidgetLauncher = () => {
 			type="button"
 			className="btn btn-primary btn-circle fixed right-4 bottom-24 z-40 size-14 shadow-lg md:right-6 md:bottom-6"
 			aria-label="Buka asisten AI Courtify"
-			aria-controls="chat-panel"
+			aria-haspopup="dialog"
 			onClick={() => setOpen(true)}
 		>
 			<MdOutlineSupportAgent className="size-7" aria-hidden="true" />

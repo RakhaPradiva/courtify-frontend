@@ -84,7 +84,7 @@ const CheckoutPage = () => {
 						<Link to="/">Beranda</Link>
 					</li>
 					<li>
-						<Link to="/venues">Cari Venue</Link>
+						<Link to="/venues">Cari venue</Link>
 					</li>
 					{hasMatchingDraft && venueId != null && (
 						<li className="min-w-0">
@@ -103,9 +103,9 @@ const CheckoutPage = () => {
 
 			<header className="mb-6 space-y-1">
 				<h1 id="checkout-heading" className="text-2xl font-bold sm:text-3xl">
-					Checkout Booking
+					Checkout
 				</h1>
-				<p className="text-sm text-secondary">Periksa detail pesanan sebelum mengonfirmasi booking.</p>
+				<p className="text-sm text-secondary">Periksa detail pesanan sebelum konfirmasi.</p>
 			</header>
 
 			<form onSubmit={handleSubmit} className="grid items-start gap-5 lg:grid-cols-3" aria-busy={loading}>
@@ -122,10 +122,10 @@ const CheckoutPage = () => {
 					<div className="card card-border border-base-300 bg-base-100 lg:col-span-2">
 						<div className="card-body">
 							<h2 className="card-title">Belum ada jadwal terpilih</h2>
-							<p className="text-secondary">Pilih jadwal bermain di halaman venue untuk memulai booking.</p>
+							<p className="text-secondary">Pilih jadwal di halaman venue untuk mulai booking.</p>
 							<div className="card-actions mt-2">
 								<Link to="/venues" className="btn btn-accent">
-									Cari Venue
+									Cari venue
 								</Link>
 							</div>
 						</div>

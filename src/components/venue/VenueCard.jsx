@@ -28,7 +28,7 @@ const VenueCard = ({ name, city, address, openTime, closeTime, price, rating, im
 
 				<div className="mt-auto flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
 					<p className="text-base font-bold">
-						Mulai dari <span className="text-primary">{formatRupiah(price)} / Jam</span>
+						Mulai <span className="text-primary">{formatRupiah(price)} / jam</span>
 					</p>
 					<Link to={detailsUrl} className="btn btn-sm ml-auto shrink-0 rounded-xl border-0 bg-primary px-4 text-xs font-semibold text-white">
 						Lihat detail

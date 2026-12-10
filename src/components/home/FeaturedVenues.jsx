@@ -1,8 +1,12 @@
+import { FiMapPin } from "react-icons/fi";
+import { Link } from "react-router-dom";
 import { catalogApi } from "../../api";
 import { useApi } from "../../hooks";
 import { STORAGE_URL } from "../../lib/constants";
-import { Alert } from "../common";
-import { VenueCard } from "../venue";
+import { EmptyState, ErrorState } from "../common";
+import { VenueCard, VenueCardSkeleton } from "../venue";
+
+const SKELETON_COUNT = 3;
 
 const FeaturedVenues = () => {
 	const {
@@ -21,18 +25,22 @@ const FeaturedVenues = () => {
 	return (
 		<section className="mb-5 lg:mb-10">
 			<div className="flex flex-col gap-3 mb-5">
-				<p className="uppercase text-sm text-primary font-semibold">PILIH VENUE, MULAI PERMAINAN</p>
-				<h2 className="font-bold text-4xl">Venue favorit untuk tim kamu.</h2>
+				<p className="uppercase text-sm text-primary font-semibold">PILIH VENUE, MULAI MAIN</p>
+				<h2 className="font-bold text-4xl">Venue favorit untuk tim.</h2>
 			</div>
 			{loading ? (
-				<p className="text-center text-gray-500">Memuat venue...</p>
+				<div
+					className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+					role="status"
+					aria-busy="true"
+					aria-label="Memuat venue favorit"
+				>
+					{Array.from({ length: SKELETON_COUNT }, (_, index) => (
+						<VenueCardSkeleton key={index} />
+					))}
+				</div>
 			) : error ? (
-				<Alert className="alert-error">
-					<p className="font-semibold">{error.message}</p>
-					<button type="button" className="btn btn-primary btn-sm mt-2" onClick={refetch}>
-						Coba lagi
-					</button>
-				</Alert>
+				<ErrorState error={error} onRetry={refetch} />
 			) : venues?.length ? (
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 					{venues.map((venue) => (
@@ -51,7 +59,18 @@ const FeaturedVenues = () => {
 					))}
 				</div>
 			) : (
-				<Alert className="alert-info">Tidak ada venue yang ditemukan.</Alert>
+				<EmptyState
+					icon={FiMapPin}
+					title="Belum ada venue"
+					description="Venue yang bekerja sama dengan Courtify tampil di sini."
+					action={
+						<Link to="/venues" className="btn btn-primary btn-sm">
+							Jelajahi venue
+						</Link>
+					}
+					compact
+					bordered
+				/>
 			)}
 		</section>
 	);

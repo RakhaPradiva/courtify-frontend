@@ -1,17 +1,18 @@
 import { useEffect, useRef } from "react";
 import { FiX } from "react-icons/fi";
 import { USER_STATUSES } from "../../lib/constants";
+import { Alert, LoadingButton } from "../common";
 
 const COPY = {
 	[USER_STATUSES.SUSPENDED]: {
 		title: "Tangguhkan akun ini?",
-		description: "Akun ini tidak akan bisa masuk sampai diaktifkan kembali.",
+		description: "Akun ini tidak bisa masuk sampai diaktifkan kembali.",
 		confirmLabel: "Tangguhkan",
 		buttonClass: "btn-error",
 	},
 	[USER_STATUSES.ACTIVE]: {
 		title: "Aktifkan akun ini?",
-		description: "Akun ini akan bisa masuk kembali dengan peran yang sama.",
+		description: "Akun ini bisa masuk lagi dengan peran yang sama.",
 		confirmLabel: "Aktifkan",
 		buttonClass: "btn-primary",
 	},
@@ -56,25 +57,24 @@ const StatusChangeDialog = ({ user, nextStatus, submitting, error, onConfirm, on
 				</p>
 
 				{error && (
-					<p role="alert" className="mt-3 text-sm font-medium text-error">
+					<Alert variant="error" size="sm" className="mt-3">
 						{error}
-					</p>
+					</Alert>
 				)}
 
 				<div className="modal-action">
 					<button type="button" className="btn btn-sm" disabled={submitting} onClick={() => dialogRef.current?.close()}>
 						Batal
 					</button>
-					<button type="button" className={`btn btn-sm font-semibold ${copy.buttonClass}`} disabled={submitting} onClick={onConfirm}>
-						{submitting ? (
-							<>
-								<span className="loading loading-spinner loading-xs" aria-hidden="true" />
-								Memproses...
-							</>
-						) : (
-							copy.confirmLabel
-						)}
-					</button>
+					<LoadingButton
+						type="button"
+						className={`btn btn-sm font-semibold ${copy.buttonClass}`}
+						loading={submitting}
+						loadingText="Memproses…"
+						onClick={onConfirm}
+					>
+						{copy.confirmLabel}
+					</LoadingButton>
 				</div>
 			</div>
 		</dialog>

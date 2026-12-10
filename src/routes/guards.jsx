@@ -1,5 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { PageLoader } from "../components/common";
 import { useAuth } from "../contexts";
 import { ROLES } from "../lib/constants";
 
@@ -13,7 +14,7 @@ export const getDefaultHomeByRole = (user, hasVenue) => {
 };
 
 /**
- * Hanya dapat diakses pengguna yang belum login (login / register).
+ * Hanya bisa diakses pengguna yang belum login (login / register).
  */
 export const GuestRoute = () => {
 	const { isAuthenticated, isSyncing, user } = useAuth();
@@ -56,11 +57,7 @@ export const RoleRoute = ({ allowedRoles = [], requireVenue = false, requireNoVe
 
 	// Tunggu sinkronisasi GET /me selesai saat baru menyegarkan halaman agar role/has_venue akurat
 	if (isSyncing) {
-		return (
-			<div className="grid min-h-dvh place-items-center bg-base-200" role="status" aria-live="polite">
-				<span className="loading loading-spinner loading-lg text-primary" aria-label="Memuat sesi pengguna" />
-			</div>
-		);
+		return <PageLoader label="Memuat sesi pengguna" />;
 	}
 
 	if (allowedRoles.length > 0 && !allowedRoles.includes(user?.role)) {

@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FiX } from "react-icons/fi";
 import { adminApi } from "../../api";
+import { Alert, LoadingButton } from "../common";
 import { mapServerErrorsToForm, useMutation } from "../../hooks";
 import { rejectApplicationSchema } from "../../lib/schemas";
 
@@ -84,7 +85,7 @@ const RejectApplicationDialog = ({ application, onRejected, onCancel }) => {
 							id="reject-admin-note"
 							rows={4}
 							className={`textarea w-full ${errors.admin_note ? "textarea-error" : ""}`}
-							placeholder="Tulis alasan penolakan agar pemohon dapat memperbaiki pengajuannya."
+							placeholder="Tulis alasan penolakan agar pemohon bisa memperbaiki pengajuannya."
 							aria-invalid={Boolean(errors.admin_note)}
 							{...register("admin_note")}
 						/>
@@ -93,30 +94,23 @@ const RejectApplicationDialog = ({ application, onRejected, onCancel }) => {
 								{errors.admin_note.message}
 							</p>
 						) : (
-							<p className="label">Catatan ini akan ditampilkan ke pemohon pada halaman status pengajuan.</p>
+							<p className="label">Catatan ini tampil ke pemohon di halaman status pengajuan.</p>
 						)}
 					</fieldset>
 
 					{submitError && submitError.status !== 422 && (
-						<p role="alert" className="text-sm font-medium text-error">
-							{submitError.message || "Gagal menolak pengajuan. Silakan coba lagi."}
-						</p>
+						<Alert variant="error" size="sm">
+							{submitError.message || "Pengajuan gagal ditolak. Coba lagi."}
+						</Alert>
 					)}
 
 					<div className="modal-action">
 						<button type="button" className="btn btn-sm" disabled={submitting} onClick={closeDialog}>
 							Batal
 						</button>
-						<button type="submit" className="btn btn-error btn-sm font-semibold" disabled={submitting}>
-							{submitting ? (
-								<>
-									<span className="loading loading-spinner loading-xs" aria-hidden="true" />
-									Memproses...
-								</>
-							) : (
-								"Tolak pengajuan"
-							)}
-						</button>
+						<LoadingButton type="submit" className="btn btn-error btn-sm font-semibold" loading={submitting} loadingText="Memproses…">
+							Tolak pengajuan
+						</LoadingButton>
 					</div>
 				</form>
 			</div>

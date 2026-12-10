@@ -21,8 +21,9 @@ const ChatPanel = ({ id, messages, sending, error, canRetry, onSend, onRetry, on
 	return (
 		<section
 			id={id}
+			role="dialog"
 			aria-label="Asisten AI Courtify"
-			className="fixed inset-0 z-[60] flex flex-col bg-base-100 shadow-2xl md:inset-auto md:right-6 md:bottom-6 md:h-[min(34rem,calc(100dvh-3rem))] md:w-96 md:rounded-box md:border md:border-base-300"
+			className="fixed inset-0 z-60 flex flex-col bg-base-100 shadow-2xl md:inset-auto md:right-6 md:bottom-6 md:h-[min(34rem,calc(100dvh-3rem))] md:w-96 md:rounded-box md:border md:border-base-300"
 		>
 			<header className="flex items-center justify-between gap-2 border-b border-base-300 px-4 py-3">
 				<div className="min-w-0">

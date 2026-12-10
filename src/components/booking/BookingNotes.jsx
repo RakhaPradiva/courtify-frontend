@@ -19,7 +19,7 @@ const BookingNotes = () => {
 					name="notes"
 					className="textarea w-full resize-y"
 					rows={3}
-					placeholder="Contoh: Kami membawa bola sendiri."
+					placeholder="Contoh: Bawa bola sendiri."
 					maxLength={limit}
 					aria-describedby={`${inputId}-limit`}
 					value={notes}

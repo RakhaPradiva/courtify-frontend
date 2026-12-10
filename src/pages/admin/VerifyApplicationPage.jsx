@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { FiCheckCircle, FiSearch, FiX } from "react-icons/fi";
+import { FiSearch, FiX } from "react-icons/fi";
 import { adminApi } from "../../api";
-import { Alert } from "../../components/common";
+import { ErrorState } from "../../components/common";
 import { ApplicationDetailDialog, ApplicationListTable, ApproveApplicationDialog, RejectApplicationDialog, StatusSummary } from "../../components/admin";
+import { useToast } from "../../contexts";
 import { useApi, useMutation } from "../../hooks";
 import { APPLICATION_STATUSES, getApplicationStatusMeta } from "../../lib/constants";
 
@@ -15,11 +16,11 @@ const STATUS_FILTERS = [
 ];
 
 const VerifyApplicationPage = () => {
+	const toast = useToast();
 	const [searchInput, setSearchInput] = useState("");
 	const [search, setSearch] = useState("");
 	const [status, setStatus] = useState("");
 	const [page, setPage] = useState(1);
-	const [notice, setNotice] = useState("");
 	const [selectedId, setSelectedId] = useState(null);
 	const [approveTarget, setApproveTarget] = useState(null);
 	const [rejectTarget, setRejectTarget] = useState(null);
@@ -89,13 +90,13 @@ const VerifyApplicationPage = () => {
 		if (!result.ok) return;
 
 		setApproveTarget(null);
-		setNotice(result.response?.message || "Pengajuan disetujui.");
+		toast.success(result.response?.message || "Pengajuan disetujui.");
 		refetch();
 	};
 
 	const handleRejected = (message) => {
 		setRejectTarget(null);
-		setNotice(message);
+		toast.success(message || "Pengajuan ditolak.");
 		refetch();
 	};
 
@@ -112,24 +113,7 @@ const VerifyApplicationPage = () => {
 
 			<StatusSummary counts={counts} loading={loading} />
 
-			{notice && (
-				<Alert className="alert-success text-sm">
-					<FiCheckCircle className="shrink-0" aria-hidden="true" />
-					<span>{notice}</span>
-					<button type="button" className="btn btn-ghost btn-xs" aria-label="Tutup notifikasi" onClick={() => setNotice("")}>
-						<FiX aria-hidden="true" />
-					</button>
-				</Alert>
-			)}
-
-			{error && (
-				<Alert className="alert-error">
-					<span>{error.message}</span>
-					<button type="button" className="btn btn-sm" onClick={refetch}>
-						Coba lagi
-					</button>
-				</Alert>
-			)}
+			{error && <ErrorState error={error} onRetry={refetch} title="Daftar pengajuan gagal dimuat" />}
 
 			<section aria-label="Filter dan pencarian pengajuan" className="card card-border border-base-300 bg-base-100">
 				<div className="card-body gap-4 p-4 sm:p-5">
@@ -160,14 +144,14 @@ const VerifyApplicationPage = () => {
 									Cari pengajuan
 								</label>
 								<div className="input flex w-full items-center gap-2.5 border-base-300 bg-base-100">
-									<FiSearch className="size-4 shrink-0 text-base-content/40" aria-hidden="true" />
+									<FiSearch className="size-4 shrink-0 text-base-content/60" aria-hidden="true" />
 									<input
 										id="application-search"
 										type="search"
 										value={searchInput}
 										onChange={(event) => setSearchInput(event.target.value)}
 										placeholder="Nama usaha, pemohon, atau email"
-										className="grow text-sm placeholder:text-base-content/40"
+										className="grow text-sm placeholder:text-base-content/60"
 									/>
 								</div>
 							</div>

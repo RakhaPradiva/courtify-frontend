@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { FiAlertCircle, FiUploadCloud, FiX } from "react-icons/fi";
+import { FiUploadCloud, FiX } from "react-icons/fi";
 import { ownerApi } from "../../api";
-import { Alert } from "../common";
+import { Alert, LoadingButton } from "../common";
 import { mapServerErrorsToForm, useMutation } from "../../hooks";
 import { updateVenueSchema } from "../../lib/schemas";
 import { parseFacilities, toTimeValue } from "../../lib/venue";
@@ -145,9 +145,9 @@ const EditVenueDialog = ({ venue, onClose, onSaved }) => {
 				<div className="flex items-start justify-between gap-4 border-b border-base-300 px-5 py-4 sm:px-6">
 					<div>
 						<h2 id="edit-venue-title" className="text-lg font-bold text-base-content">
-							Ubah Info Venue
+							Ubah info venue
 						</h2>
-						<p className="mt-1 text-xs text-base-content/60">Perbarui informasi venue. Perubahan tampil di katalog pelanggan.</p>
+						<p className="mt-1 text-xs text-base-content/60">Perbarui info venue. Perubahan tampil di katalog pelanggan.</p>
 					</div>
 					<button type="button" className="btn btn-ghost btn-sm btn-square" aria-label="Tutup dialog" disabled={submitting} onClick={handleClose}>
 						<FiX aria-hidden="true" />
@@ -157,9 +157,8 @@ const EditVenueDialog = ({ venue, onClose, onSaved }) => {
 				<form onSubmit={handleSubmit(onSubmit)} noValidate aria-busy={submitting} className="flex min-h-0 flex-1 flex-col">
 					<div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-5 sm:px-6">
 						{submitError && (submitError.status !== 422 || !submitError.errors) && (
-							<Alert className="alert-error text-sm">
-								<FiAlertCircle className="shrink-0" aria-hidden="true" />
-								<span>{submitError.message}</span>
+							<Alert variant="error" size="sm">
+								{submitError.message}
 							</Alert>
 						)}
 
@@ -171,7 +170,7 @@ const EditVenueDialog = ({ venue, onClose, onSaved }) => {
 								{photoPreview ? (
 									<img src={photoPreview} alt="Pratinjau foto venue" className="h-20 w-32 shrink-0 rounded-field border border-base-300 object-cover" />
 								) : (
-									<span className="grid h-20 w-32 shrink-0 place-items-center rounded-field border border-base-300 bg-base-100 text-base-content/40">
+									<span className="grid h-20 w-32 shrink-0 place-items-center rounded-field border border-base-300 bg-base-100 text-base-content/60">
 										<FiUploadCloud size={22} aria-hidden="true" />
 									</span>
 								)}
@@ -313,7 +312,7 @@ const EditVenueDialog = ({ venue, onClose, onSaved }) => {
 							<textarea
 								id="edit-venue-description"
 								className="textarea min-h-20 w-full"
-								placeholder="Ceritakan keunggulan venue Anda"
+								placeholder="Ceritakan keunggulan venue"
 								maxLength={1000}
 								{...register("description")}
 							/>
@@ -371,16 +370,9 @@ const EditVenueDialog = ({ venue, onClose, onSaved }) => {
 						<button type="button" className="btn btn-ghost" disabled={submitting} onClick={handleClose}>
 							Batal
 						</button>
-						<button type="submit" className="btn btn-primary font-semibold" disabled={submitting}>
-							{submitting ? (
-								<>
-									<span className="loading loading-spinner loading-xs" aria-hidden="true" />
-									Menyimpan...
-								</>
-							) : (
-								"Simpan Perubahan"
-							)}
-						</button>
+						<LoadingButton type="submit" className="btn btn-primary font-semibold" loading={submitting} loadingText="Menyimpan…">
+							Simpan
+						</LoadingButton>
 					</div>
 				</form>
 			</div>

@@ -77,7 +77,7 @@ apiClient.interceptors.response.use(
 		return Promise.reject({
 			isCanceled: false,
 			status,
-			message: payload.message || (status === 0 ? "Tidak dapat terhubung ke server. Periksa koneksi Anda." : "Terjadi kesalahan pada server."),
+			message: payload.message || (status === 0 ? "Tidak bisa terhubung ke server. Periksa koneksi." : "Terjadi kesalahan pada server."),
 			errors: payload.errors ?? null,
 			raw: payload,
 		});

@@ -1,6 +1,6 @@
 import { IoStarOutline, IoStarSharp } from "react-icons/io5";
 import { formatDateIndo } from "../../lib/format";
-import { Alert, Pagination } from "../common";
+import { EmptyState, ErrorState, Pagination, Skeleton } from "../common";
 
 const ratingFormatter = new Intl.NumberFormat("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const starValues = [1, 2, 3, 4, 5];
@@ -24,12 +24,12 @@ const VenueReviewSummary = ({ summary }) => {
 
 	return (
 		<div className="space-y-6 md:border-r md:border-base-300 md:pr-8">
-			<h2 className="text-base font-bold">Ulasan Pelanggan</h2>
+			<h2 className="text-base font-bold">Ulasan pelanggan</h2>
 
 			<div>
 				<p className="flex items-baseline gap-1 text-4xl font-bold tracking-tight tabular-nums">
-					{average === null || average === undefined ? "—" : ratingFormatter.format(average)}
-					<span className="text-base font-medium text-base-content/50">/ 5</span>
+					{average === null || average === undefined ? "-" : ratingFormatter.format(average)}
+					<span className="text-base font-medium text-base-content/60">/ 5</span>
 				</p>
 				<div className="mt-1 flex items-center gap-2">
 					<RatingStars rating={average ?? 0} className="size-5" />
@@ -77,18 +77,18 @@ const ReviewsSkeleton = () => (
 	<div className="card card-border border-base-300 bg-base-100" role="status" aria-busy="true" aria-label="Memuat ulasan venue">
 		<div className="card-body grid gap-6 p-5 sm:p-6 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] md:gap-8 lg:p-8">
 			<div className="space-y-4 md:border-r md:border-base-300 md:pr-8">
-				<span className="skeleton block h-5 w-40" />
-				<span className="skeleton block h-12 w-24" />
+				<Skeleton className="block h-5 w-40 rounded-field" />
+				<Skeleton className="block h-12 w-24 rounded-field" />
 				<div className="space-y-2">
 					{distributionStars.map((star) => (
-						<span key={star} className="skeleton block h-4 w-full max-w-52" />
+						<Skeleton key={star} className="block h-4 w-full max-w-52 rounded-field" />
 					))}
 				</div>
 			</div>
 			<div className="space-y-4">
-				<span className="skeleton block h-5 w-32" />
-				<span className="skeleton block h-36 rounded-box" />
-				<span className="skeleton block h-36 rounded-box" />
+				<Skeleton className="block h-5 w-32 rounded-field" />
+				<Skeleton className="block h-36 rounded-box" />
+				<Skeleton className="block h-36 rounded-box" />
 			</div>
 		</div>
 	</div>
@@ -96,14 +96,13 @@ const ReviewsSkeleton = () => (
 
 const ReviewsEmptyState = () => (
 	<div className="card card-border border-base-300 bg-base-100">
-		<div className="card-body grid min-h-56 place-items-center p-6 text-center">
-			<div>
-				<span className="mx-auto grid size-12 place-items-center rounded-full bg-base-200 text-base-content/50">
-					<IoStarOutline className="size-6" aria-hidden="true" />
-				</span>
-				<h2 className="mt-3 text-base font-bold">Belum ada ulasan</h2>
-				<p className="mt-1 text-sm text-base-content/60">Ulasan pelanggan akan muncul di sini setelah booking selesai dan diulas.</p>
-			</div>
+		<div className="card-body p-6">
+			<EmptyState
+				icon={IoStarOutline}
+				tone="neutral"
+				title="Belum ada ulasan"
+				description="Ulasan pelanggan muncul di sini setelah booking selesai dan diulas."
+			/>
 		</div>
 	</div>
 );
@@ -115,12 +114,7 @@ const VenueReviewsPanel = ({ summary, reviews = [], loading, error, page, lastPa
 		return (
 			<div className="card card-border border-base-300 bg-base-100">
 				<div className="card-body">
-					<Alert className="alert-error text-sm">
-						<span>{error.message}</span>
-						<button type="button" className="btn btn-sm" onClick={onRetry}>
-							Coba lagi
-						</button>
-					</Alert>
+					<ErrorState error={error} onRetry={onRetry} size="sm" title="Ulasan venue gagal dimuat" />
 				</div>
 			</div>
 		);
@@ -142,7 +136,7 @@ const VenueReviewsPanel = ({ summary, reviews = [], loading, error, page, lastPa
 						))}
 					</ul>
 
-					{reviews.length === 0 && <p className="text-sm text-base-content/60">Tidak ada ulasan pada halaman ini.</p>}
+					{reviews.length === 0 && <p className="text-sm text-base-content/60">Tidak ada ulasan di halaman ini.</p>}
 
 					{lastPage > 1 && (
 						<div className="flex justify-end">

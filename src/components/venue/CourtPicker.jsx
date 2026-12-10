@@ -1,15 +1,26 @@
+import { FiGrid } from "react-icons/fi";
 import { formatRupiah } from "../../lib/format";
-import { Alert } from "../common";
+import { EmptyState, ErrorState } from "../common";
 
 const CourtPicker = ({ courts, selectedCourtId, onSelect }) => (
 	<section className="mt-5" aria-labelledby="court-picker-heading">
 		<h2 id="court-picker-heading" className="text-lg font-bold">
-			Pilih Lapangan
+			Pilih lapangan
 		</h2>
 		{!Array.isArray(courts) ? (
-			<Alert className="alert-error">Daftar lapangan tidak dapat dimuat.</Alert>
+			<ErrorState
+				error={{ status: 500, message: "Daftar lapangan gagal dimuat." }}
+				size="sm"
+				title="Lapangan gagal dimuat"
+				description="Daftar lapangan venue ini belum bisa ditampilkan."
+			/>
 		) : courts.length === 0 ? (
-			<p className="mt-1 text-sm text-secondary">Belum ada lapangan aktif di venue ini.</p>
+			<EmptyState
+				icon={FiGrid}
+				title="Belum ada lapangan aktif"
+				description="Pemilik venue belum menambahkan lapangan yang bisa dipesan."
+				compact
+			/>
 		) : (
 			<>
 				<fieldset className="mt-3 grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">

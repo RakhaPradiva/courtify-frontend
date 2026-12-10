@@ -22,7 +22,7 @@ const VenueSchedule = ({ court, venue }) => {
 		<section className="min-w-0 rounded-box border border-base-300 bg-base-100" aria-labelledby="venue-schedule-heading">
 			<header className="border-b border-base-300 p-4">
 				<h2 id="venue-schedule-heading" className="text-lg font-bold">
-					Pilih Jadwal
+					Pilih jadwal
 				</h2>
 				<p className="mt-1 wrap-break-word text-sm text-secondary">{court.name}</p>
 			</header>
@@ -35,15 +35,17 @@ const VenueSchedule = ({ court, venue }) => {
 								key={option}
 								type="button"
 								aria-pressed={date === option}
-								aria-label={formatDateIndo(option, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
 								className={`btn h-auto min-w-12 flex-col gap-0.5 px-2 py-1.5 focus-visible:-outline-offset-2 ${date === option ? "btn-accent" : "bg-base-200"}`}
 								onClick={() => {
 									if (option !== date) booking.resetDraft();
 									setDate(option);
 								}}
 							>
-								<span className="text-xs">{formatDateIndo(option, { weekday: "short" })}</span>
-								<span>{option.slice(-2)}</span>
+								<span className="sr-only">{formatDateIndo(option, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</span>
+								<span className="text-xs" aria-hidden="true">
+									{formatDateIndo(option, { weekday: "short" })}
+								</span>
+								<span aria-hidden="true">{option.slice(-2)}</span>
 							</button>
 						))}
 					</div>

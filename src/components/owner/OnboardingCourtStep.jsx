@@ -1,7 +1,7 @@
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { FiAlertCircle, FiInfo } from "react-icons/fi";
-import { Alert } from "../common";
+import { FiInfo } from "react-icons/fi";
+import { Alert, LoadingButton } from "../common";
 import { mapServerErrorsToForm } from "../../hooks";
 import { onboardingCourtSchema } from "../../lib/schemas";
 import { formatRupiah, formatSlotRange, formatThousands } from "../../lib/format";
@@ -51,9 +51,8 @@ const OnboardingCourtStep = ({ venue, submitting, error, onSubmit }) => {
 			</div>
 
 			{error && (
-				<Alert className="alert-error text-sm">
-					<FiAlertCircle className="shrink-0" aria-hidden="true" />
-					<span>{error}</span>
+				<Alert variant="error" size="sm">
+					{error}
 				</Alert>
 			)}
 
@@ -61,7 +60,7 @@ const OnboardingCourtStep = ({ venue, submitting, error, onSubmit }) => {
 				<div className="card-body gap-5 p-5 sm:p-6">
 					<header className="space-y-1">
 						<h2 id="onboarding-court-heading" className="text-lg font-bold text-base-content">Detail lapangan</h2>
-						<p className="text-sm text-base-content/60">Tambahkan lapangan pertama Anda. Lapangan lain dapat ditambahkan setelah venue tersimpan.</p>
+						<p className="text-sm text-base-content/60">Tambah lapangan pertama. Lapangan lain bisa ditambahkan setelah venue tersimpan.</p>
 					</header>
 
 					<div className="grid gap-4 sm:grid-cols-2">
@@ -118,8 +117,8 @@ const OnboardingCourtStep = ({ venue, submitting, error, onSubmit }) => {
 						<h2 id="onboarding-price-heading" className="text-lg font-bold text-base-content">Tarif per jam</h2>
 						<p className="text-sm text-base-content/60">
 							{hours.length > 0
-								? `Tarif ini diterapkan pada ${hours.length} slot per hari sesuai jam operasional venue.`
-								: "Jam operasional venue belum valid, tarif tidak dapat dihitung."}
+								? `Tarif ini berlaku untuk ${hours.length} slot per hari sesuai jam operasional venue.`
+								: "Jam operasional venue belum valid, tarif belum bisa dihitung."}
 						</p>
 					</header>
 
@@ -128,7 +127,7 @@ const OnboardingCourtStep = ({ venue, submitting, error, onSubmit }) => {
 							Harga per jam <span className="text-error" aria-hidden="true">*</span>
 						</legend>
 						<div className={`input flex w-full items-center gap-2 border-base-300 bg-base-100 ${errors.price ? "input-error" : ""}`}>
-							<span aria-hidden="true" className="text-sm text-base-content/50">Rp</span>
+							<span aria-hidden="true" className="text-sm text-base-content/60">Rp</span>
 							<input
 								id="onboarding-court-price"
 								type="text"
@@ -136,7 +135,7 @@ const OnboardingCourtStep = ({ venue, submitting, error, onSubmit }) => {
 								placeholder="100.000"
 								value={formatThousands(priceValue)}
 								aria-invalid={Boolean(errors.price)}
-								className="grow text-sm font-semibold tabular-nums placeholder:font-normal placeholder:text-base-content/40"
+								className="grow text-sm font-semibold tabular-nums placeholder:font-normal placeholder:text-base-content/60"
 								onChange={(event) => {
 									const digits = event.target.value.replace(/\D/g, "");
 									setValue("price", digits === "" ? "" : digits.replace(/^0+(?=\d)/, ""), { shouldDirty: true });
@@ -153,22 +152,21 @@ const OnboardingCourtStep = ({ venue, submitting, error, onSubmit }) => {
 
 					<div className="flex items-start gap-2 rounded-box border border-base-300 bg-base-200/60 px-4 py-3 text-xs text-base-content/70">
 						<FiInfo className="mt-0.5 shrink-0" aria-hidden="true" />
-						<p>Tarif dapat disesuaikan per jam nanti di halaman kelola venue setelah venue aktif.</p>
+						<p>Tarif bisa disesuaikan per jam nanti di halaman kelola venue setelah venue aktif.</p>
 					</div>
 				</div>
 			</section>
 
 			<div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end">
-				<button type="submit" className="btn btn-primary font-semibold" disabled={submitting || hours.length === 0}>
-					{submitting ? (
-						<>
-							<span className="loading loading-spinner loading-xs" aria-hidden="true" />
-							Menyimpan...
-						</>
-					) : (
-						"Simpan & Buka Dashboard"
-					)}
-				</button>
+				<LoadingButton
+					type="submit"
+					className="btn btn-primary font-semibold"
+					loading={submitting}
+					loadingText="Menyimpan…"
+					disabled={hours.length === 0}
+				>
+					Simpan &amp; buka dashboard
+				</LoadingButton>
 			</div>
 		</form>
 	);

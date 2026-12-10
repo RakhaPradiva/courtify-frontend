@@ -1,13 +1,14 @@
+import { Link } from "react-router-dom";
 import { FOOTER_LINKS } from "../../lib/constants";
 import logoClear from "../../assets/courtify-logo-clear.png";
 
 const FooterLinkGroup = ({ title, links }) => (
 	<nav>
-		<h3 className="footer-title text-neutral-content">{title}</h3>
+		<h2 className="footer-title text-neutral-content">{title}</h2>
 		{links.map(({ label, href }) => (
-			<a key={label} href={href} className="link link-hover">
+			<Link key={label} to={href} className="link link-hover">
 				{label}
-			</a>
+			</Link>
 		))}
 	</nav>
 );

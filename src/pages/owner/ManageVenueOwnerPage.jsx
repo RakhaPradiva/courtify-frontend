@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { FiCheckCircle, FiPlus, FiSearch, FiX } from "react-icons/fi";
+import { FiPlus, FiSearch } from "react-icons/fi";
 import { ownerApi } from "../../api";
-import { Alert } from "../../components/common";
+import { ErrorState } from "../../components/common";
 import { CreateVenueDialog, VenueList } from "../../components/owner";
+import { useToast } from "../../contexts";
 import { useApi } from "../../hooks";
 
 const SEARCH_DEBOUNCE_MS = 300;
@@ -13,11 +14,11 @@ const VENUE_STATUS_FILTERS = [
 ];
 
 const ManageVenueOwnerPage = () => {
+	const toast = useToast();
 	const [searchInput, setSearchInput] = useState("");
 	const [search, setSearch] = useState("");
 	const [status, setStatus] = useState("");
 	const [page, setPage] = useState(1);
-	const [notice, setNotice] = useState("");
 	const [isCreateOpen, setIsCreateOpen] = useState(false);
 
 	useEffect(() => {
@@ -29,7 +30,13 @@ const ManageVenueOwnerPage = () => {
 		return () => window.clearTimeout(timeoutId);
 	}, [searchInput]);
 
-	const { data: venues, meta, loading, error, refetch } = useApi(
+	const {
+		data: venues,
+		meta,
+		loading,
+		error,
+		refetch,
+	} = useApi(
 		(signal) =>
 			ownerApi.getVenues({
 				signal,
@@ -60,7 +67,7 @@ const ManageVenueOwnerPage = () => {
 	};
 
 	const handleVenueCreated = (message) => {
-		setNotice(message);
+		toast.success(message || "Venue berhasil dibuat.");
 		setSearchInput("");
 		setSearch("");
 		setStatus("");
@@ -68,11 +75,7 @@ const ManageVenueOwnerPage = () => {
 		refetch();
 	};
 
-	const summary = loading
-		? "Memuat data venue…"
-		: hasFilters
-			? `${meta?.total ?? 0} venue ditemukan`
-			: `${meta?.total ?? 0} venue terdaftar`;
+	const summary = loading ? "Memuat data venue…" : hasFilters ? `${meta?.total ?? 0} venue ditemukan` : `${meta?.total ?? 0} venue terdaftar`;
 
 	return (
 		<section className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-8 sm:py-8" aria-labelledby="manage-venue-heading">
@@ -86,28 +89,11 @@ const ManageVenueOwnerPage = () => {
 
 				<button type="button" className="btn btn-primary w-full gap-2 font-semibold sm:w-auto" onClick={openCreateDialog}>
 					<FiPlus aria-hidden="true" />
-					Tambah Venue Baru
+					Tambah venue
 				</button>
 			</header>
 
-			{notice && (
-				<Alert className="alert-success text-sm">
-					<FiCheckCircle className="shrink-0" aria-hidden="true" />
-					<span>{notice}</span>
-					<button type="button" className="btn btn-ghost btn-xs" aria-label="Tutup notifikasi" onClick={() => setNotice("")}>
-						<FiX aria-hidden="true" />
-					</button>
-				</Alert>
-			)}
-
-			{error && (
-				<Alert className="alert-error">
-					<span>{error.message}</span>
-					<button type="button" className="btn btn-sm" onClick={refetch}>
-						Coba lagi
-					</button>
-				</Alert>
-			)}
+			{error && <ErrorState error={error} onRetry={refetch} title="Daftar venue gagal dimuat" />}
 
 			<section aria-label="Pencarian dan filter venue" className="flex flex-col gap-4 md:flex-row md:items-end">
 				<div className="flex flex-1 flex-col gap-1.5">
@@ -115,14 +101,14 @@ const ManageVenueOwnerPage = () => {
 						Cari venue
 					</label>
 					<div className="input flex w-full items-center gap-2.5 border-base-300 bg-base-100">
-						<FiSearch className="size-4 shrink-0 text-base-content/40" aria-hidden="true" />
+						<FiSearch className="size-4 shrink-0 text-base-content/60" aria-hidden="true" />
 						<input
 							id="venue-search"
 							type="search"
 							value={searchInput}
 							onChange={(event) => setSearchInput(event.target.value)}
-							placeholder="Cari berdasarkan nama atau kota"
-							className="grow text-sm placeholder:text-base-content/40"
+							placeholder="Cari nama atau kota"
+							className="grow text-sm placeholder:text-base-content/60"
 						/>
 					</div>
 				</div>

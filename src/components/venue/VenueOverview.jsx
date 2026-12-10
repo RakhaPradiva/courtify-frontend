@@ -3,7 +3,7 @@ import { IoStarSharp } from "react-icons/io5";
 import { Link } from "react-router-dom";
 import { useBooking } from "../../contexts";
 import { catalogApi } from "../../api";
-import { Alert } from "../common";
+import { ErrorState, Skeleton } from "../common";
 import CourtPicker from "./CourtPicker";
 import VenueInformation from "./VenueInformation";
 import VenueReviews from "./VenueReviews";
@@ -34,11 +34,11 @@ const VenueOverview = ({ id }) => {
 						<Link to="/">Beranda</Link>
 					</li>
 					<li>
-						<Link to="/venues">Cari Venue</Link>
+						<Link to="/venues">Cari venue</Link>
 					</li>
 					<li className="min-w-0">
 						<span className="truncate font-semibold text-base-content" aria-current="page">
-							{!loading && !error && venue ? venue.name : "Detail Venue"}
+							{!loading && !error && venue ? venue.name : "Detail venue"}
 						</span>
 					</li>
 				</ul>
@@ -46,18 +46,20 @@ const VenueOverview = ({ id }) => {
 
 			{loading ? (
 				<div role="status" aria-label="Memuat detail venue" className="space-y-4">
-					<div className="skeleton h-9 w-2/3 max-w-sm" aria-hidden="true" />
-					<div className="skeleton aspect-video w-full lg:aspect-2/1 lg:w-2/3" aria-hidden="true" />
+					<Skeleton className="h-9 w-2/3 max-w-sm rounded-field" />
+					<Skeleton className="aspect-video w-full rounded-box lg:aspect-2/1 lg:w-2/3" />
 				</div>
 			) : error || !venue ? (
-				<Alert className="error">
-					<p className="font-semibold">{error?.status === 404 ? "Venue tidak ditemukan atau sudah tidak aktif." : (error?.message ?? "Respons detail venue tidak valid.")}</p>
-					{error?.status !== 404 && (
-						<button type="button" className="btn btn-primary btn-sm mt-2" onClick={refetch}>
-							Coba lagi
-						</button>
-					)}
-				</Alert>
+				<ErrorState
+					error={error ?? { status: 0, message: "Respons detail venue tidak valid." }}
+					title={error?.status === 404 ? "Venue tidak ditemukan" : undefined}
+					description={
+						error?.status === 404
+							? "Venue mungkin sudah tidak aktif atau tautannya berubah."
+							: (error?.message ?? "Respons detail venue tidak valid.")
+					}
+					onRetry={refetch}
+				/>
 			) : (
 				<>
 					<header className="mb-6 flex flex-col items-start gap-3 sm:flex-row sm:justify-between">
@@ -80,7 +82,7 @@ const VenueOverview = ({ id }) => {
 						{hasHours && (
 							<span className={`badge h-auto shrink-0 gap-1.5 py-1 ${isOpen ? "badge-soft badge-success text-accent" : "badge-soft badge-neutral"}`}>
 								<span className="size-2 rounded-full bg-current" aria-hidden="true" />
-								{isOpen ? "Buka sekarang" : "Tutup"}
+								{isOpen ? "Buka" : "Tutup"}
 							</span>
 						)}
 					</header>

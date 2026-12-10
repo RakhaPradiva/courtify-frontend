@@ -55,7 +55,7 @@ export const describeChatError = (error) => {
 			.find((message) => typeof message === "string" && message.trim());
 		return firstFieldMessage || error.message;
 	}
-	return error.message || "Asisten sedang tidak dapat dihubungi. Coba lagi.";
+	return error.message || "Asisten tidak bisa dihubungi. Coba lagi.";
 };
 
 export const useChatSession = () => {

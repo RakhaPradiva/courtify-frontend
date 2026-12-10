@@ -1,11 +1,12 @@
 import { useState } from "react";
+import { FiCalendar } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import { catalogApi } from "../../api";
 import { useBooking } from "../../contexts";
 import { useApi } from "../../hooks";
 import { BOOKING_RULES } from "../../lib/constants";
 import { formatRupiah, formatSlotRange, formatTimeShort, getWibDate, timeFormat } from "../../lib/format";
-import { Alert } from "../common";
+import { Alert, EmptyState, ErrorState, Skeleton } from "../common";
 
 const { MIN_SLOTS, MAX_SLOTS } = BOOKING_RULES;
 
@@ -50,38 +51,49 @@ const SlotPicker = ({ court, date, venue }) => {
 			date,
 		});
 		if (reason === "max_slots_exceeded") {
-			setSelectionMessage(`Maksimal ${MAX_SLOTS} slot dapat dipilih.`);
+			setSelectionMessage(`Maksimal ${MAX_SLOTS} slot per booking.`);
 			return;
 		}
 		if (reason === "non_contiguous") {
-			setSelectionMessage("Slot harus berurutan tanpa jeda. Untuk mengurangi pilihan, hapus slot dari awal atau akhir.");
+			setSelectionMessage("Slot harus berurutan tanpa jeda. Kurangi pilihan dengan menghapus slot dari awal atau akhir.");
 			return;
 		}
 		setSelectionMessage(reason === "unavailable" ? "Slot tidak tersedia." : "");
 	};
 	const hasUnavailableSelection = selectedSlots.some((selected) => !slots?.some((slot) => slot.id === selected.id && slot.is_available && !isPast(slot)));
 
-	if (loading) return <div className="skeleton h-32" role="status" aria-label="Memuat jadwal" />;
+	if (loading)
+		return (
+			<div className="mt-2 grid grid-cols-2 gap-2 min-[400px]:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3" role="status" aria-busy="true" aria-label="Memuat jadwal">
+				{Array.from({ length: 6 }, (_, index) => (
+					<Skeleton key={index} className="h-12 rounded-field" />
+				))}
+			</div>
+		);
 	if (error)
 		return (
-			<Alert className="alert-error">
-				<p>{error.message}</p>
-				<button type="button" className="btn btn-sm mt-2" onClick={refetch}>
-					Coba lagi
-				</button>
-			</Alert>
+			<ErrorState
+				error={error}
+				onRetry={refetch}
+				size="sm"
+				title="Jadwal gagal dimuat"
+				description="Jadwal lapangan belum bisa ditampilkan."
+			/>
 		);
 	if (!slots?.length)
 		return (
-			<p className="text-sm text-secondary" role="status">
-				Belum ada jadwal untuk tanggal ini.
-			</p>
+			<EmptyState
+				icon={FiCalendar}
+				title="Jadwal belum tersedia"
+				description="Belum ada slot untuk tanggal ini. Pilih tanggal lain."
+				compact
+			/>
 		);
 
 	return (
 		<>
 			<p id="venue-slot-hint" className="text-sm font-semibold">
-				Pilih {MIN_SLOTS}– {MAX_SLOTS} slot berurutan
+				Pilih {MIN_SLOTS}–{MAX_SLOTS} slot berurutan
 			</p>
 			<div className="mt-2 grid grid-cols-2 gap-2 min-[400px]:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3" role="group" aria-labelledby="venue-slot-hint">
 				{slots.map((slot) => {
@@ -106,24 +118,32 @@ const SlotPicker = ({ court, date, venue }) => {
 					);
 				})}
 			</div>
-			<p role="status" className="text-sm text-error">
-				{selectionMessage}
-			</p>
+			{selectionMessage && (
+				<Alert variant="warning" size="xs">
+					{selectionMessage}
+				</Alert>
+			)}
 			<div className="border-t border-base-300 pt-3">
 				<div aria-live="polite">
 					<p className="text-xs text-secondary">{count ? `${count} slot dipilih · ${range}` : "Belum ada slot dipilih"}</p>
 					{count > 0 && <p className="text-lg font-bold">{formatRupiah(total)}</p>}
 				</div>
 				{hasUnavailableSelection && (
-					<div role="status" className="mt-2 text-sm text-error">
-						<p>Salah satu slot tidak lagi tersedia. Pilih ulang jadwal.</p>
-						<button type="button" className="btn btn-sm mt-2" onClick={booking.resetDraft}>
-							Pilih ulang
-						</button>
-					</div>
+					<Alert
+						variant="warning"
+						size="sm"
+						className="mt-2"
+						action={
+							<button type="button" className="btn btn-sm" onClick={booking.resetDraft}>
+								Pilih ulang
+							</button>
+						}
+					>
+						Salah satu slot tidak lagi tersedia. Pilih ulang jadwal.
+					</Alert>
 				)}
 				<button type="button" className="btn btn-accent mt-3 w-full" disabled={count < MIN_SLOTS || hasUnavailableSelection} onClick={() => navigate(`/book/${court.id}`)}>
-					Lanjut Booking
+					Lanjut booking
 				</button>
 			</div>
 		</>

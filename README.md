@@ -1,6 +1,6 @@
 # Courtify
 
-Frontend Courtify — aplikasi React untuk mencari venue futsal, memilih slot, booking, membayar melalui Midtrans Snap, dan mengelola venue sebagai owner atau admin.
+Frontend Courtify - aplikasi React untuk mencari venue futsal, memilih slot, booking, membayar melalui Midtrans Snap, dan mengelola venue sebagai owner atau admin.
 
 ## 1. Prasyarat
 
@@ -83,42 +83,40 @@ Semua akun memakai password `password`. Data dibuat oleh `php artisan migrate:fr
 
 ### Publik
 
-- `/` — beranda, venue unggulan, dan chatbot
-- `/venues` — katalog venue aktif dengan pencarian dan filter kota
-- `/venues/:id` — detail venue, lapangan, rating, ulasan, dan grid slot
+- `/` - beranda, venue unggulan, dan chatbot
+- `/venues` - katalog venue aktif dengan pencarian dan filter kota
+- `/venues/:id` - detail venue, lapangan, rating, ulasan, dan grid slot
 - `/login`, `/register`
 
 ### Customer
 
-- `/venues/:venueId/courts/:courtId/book` — pilih slot
-- `/checkout/:courtId` — konfirmasi booking
-- `/bookings/:code` — detail booking, pembayaran, dan pembatalan
-- `/transaction-history` — riwayat transaksi dan ulasan
-- `/profile` — profil
-- `/owner-application` — pengajuan menjadi owner
+- `/book/:courtId` - pilih slot dan konfirmasi booking
+- `/bookings/:code` - detail booking, pembayaran, dan pembatalan
+- `/transaction-history` - riwayat transaksi dan ulasan
+- `/profile` - profil
+- `/apply-owner` - pengajuan menjadi owner
 
 ### Owner
 
-- `/owner` — dashboard, pendapatan dari booking `completed`, dan okupansi
-- `/owner/venues` — kelola venue dan lapangan
-- `/owner/bookings` — booking yang masuk
-- `/owner/reviews` — ulasan lapangan
-- `/owner/revenue` — laporan pendapatan
-- `/owner/profile` — profil owner
-- `/owner/venues/create` — wizard venue pertama
+- `/owner` - dashboard, pendapatan dari booking yang sudah dibayar (`payment_status = paid`), dan okupansi
+- `/owner/venues` - kelola venue dan lapangan
+- `/owner/venues/:id` - detail venue, termasuk panel ulasan
+- `/owner/bookings` - booking yang masuk
+- `/owner/profile` - profil owner
+- `/owner/venues/new` - wizard venue pertama
 
 ### Admin
 
-- `/admin` — dashboard
-- `/admin/owner-applications` — verifikasi pengajuan owner
-- `/admin/users` — kelola status user
-- `/admin/venues` — aktif/nonaktifkan venue
+- `/admin` - dashboard
+- `/admin/verify` - verifikasi pengajuan owner
+- `/admin/users` - kelola status user
+- `/admin/venues` - aktif/nonaktifkan venue
 
 ### Aturan penting
 
 - Katalog hanya menampilkan venue aktif yang memiliki lapangan aktif.
 - Ulasan hanya tersedia untuk booking berstatus `completed` dan hanya sekali per booking.
-- Booking pending dikunci 15 menit. Setelah kedaluwarsa, slot kembali tersedia.
+- Booking pending dikunci 15 menit secara default (`BOOKING_LOCK_MINUTES`). Setelah kedaluwarsa, slot kembali tersedia.
 - Chatbot hanya tampil di Home, halaman Venues, dan detail venue.
 - Status pembayaran disinkronkan dari Midtrans; tidak ada mode pembayaran manual.
 

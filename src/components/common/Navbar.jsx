@@ -41,7 +41,11 @@ const Navbar = () => {
 					<NavLink
 						key={href}
 						to={href}
-						className={({ isActive }) => `text-sm font-semibold transition-colors duration-300 hover:text-primary ${isActive ? "text-primary font-extrabold" : ""}`}
+						className={({ isActive }) =>
+							`text-sm font-semibold transition-colors duration-300 ${
+								isHeroOverlay ? "hover:text-emerald-300" : "hover:text-primary"
+							} ${isActive ? (isHeroOverlay ? "text-emerald-300 font-extrabold" : "text-primary font-extrabold") : ""}`
+						}
 					>
 						{label}
 					</NavLink>

@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { FiAlertCircle, FiX } from "react-icons/fi";
+import { FiX } from "react-icons/fi";
 import { ownerApi } from "../../api";
-import { Alert } from "../common";
+import { Alert, LoadingButton } from "../common";
 import { useMutation } from "../../hooks";
 import { formatSlotRange, formatThousands } from "../../lib/format";
 import { updateCourtPricesSchema } from "../../lib/schemas";
@@ -93,7 +93,15 @@ const CourtPriceDrawer = ({ isOpen, onClose, court, venue, hours, prices, onSave
 
 	return (
 		<div className="drawer-end w-fit">
-			<input id={drawerId} type="checkbox" className="drawer-toggle" checked={isOpen} onChange={handleToggleChange} aria-hidden="true" />
+			<input
+				id={drawerId}
+				type="checkbox"
+				className="drawer-toggle"
+				checked={isOpen}
+				onChange={handleToggleChange}
+				aria-hidden="true"
+				tabIndex={-1}
+			/>
 
 			<div className="drawer-side z-50">
 				<label htmlFor={drawerId} aria-label="Tutup drawer harga" className="drawer-overlay" />
@@ -102,7 +110,7 @@ const CourtPriceDrawer = ({ isOpen, onClose, court, venue, hours, prices, onSave
 					<header className="flex items-start justify-between gap-4 px-6 pt-6 pb-5 sm:px-7">
 						<div className="min-w-0">
 							<h2 id={titleId} className="text-xl font-bold sm:text-[22px]">
-								Matriks Harga Per Jam
+								Matriks harga per jam
 							</h2>
 							<p className="mt-1 text-[13px] text-base-content/60">
 								{court.name} · {hours.length} slot tarif, berlaku setiap hari
@@ -126,22 +134,22 @@ const CourtPriceDrawer = ({ isOpen, onClose, court, venue, hours, prices, onSave
 						<div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-6 py-5 sm:px-7">
 							<div className="space-y-1">
 								<p className="text-[13px] font-bold text-base-content/80">Jam operasional {formatSlotRange(venue.open_time, venue.close_time)}</p>
-								<p className="text-xs text-base-content/60">Pilih tarif untuk setiap interval satu jam. Jam yang dikosongkan tidak memiliki harga.</p>
+								<p className="text-xs text-base-content/60">Pilih tarif untuk tiap interval satu jam. Jam yang dikosongkan tidak punya harga.</p>
 							</div>
 
-							<Alert className="alert-warning text-xs">Menyimpan akan mengganti seluruh konfigurasi harga. Harga pada slot yang sudah terbentuk tidak otomatis berubah.</Alert>
+							<Alert variant="warning" size="xs">
+								Menyimpan akan mengganti seluruh konfigurasi harga. Harga pada slot yang sudah terbentuk tidak otomatis berubah.
+							</Alert>
 
 							{formError && (
-								<Alert className="alert-error text-sm">
-									<FiAlertCircle className="shrink-0" aria-hidden="true" />
-									<span>{formError}</span>
+								<Alert variant="error" size="sm">
+									{formError}
 								</Alert>
 							)}
 
 							{submitError && (
-								<Alert className="alert-error text-sm">
-									<FiAlertCircle className="shrink-0" aria-hidden="true" />
-									<span>{submitError.message}</span>
+								<Alert variant="error" size="sm">
+									{submitError.message}
 								</Alert>
 							)}
 
@@ -160,7 +168,7 @@ const CourtPriceDrawer = ({ isOpen, onClose, court, venue, hours, prices, onSave
 												{formatHour(hour)} – {formatHour(hour + 1)}
 											</label>
 											<div className="mt-1 flex items-center gap-1.5">
-												<span aria-hidden="true" className="text-xs text-base-content/50">
+												<span aria-hidden="true" className="text-xs text-base-content/60">
 													Rp
 												</span>
 												<input
@@ -171,7 +179,7 @@ const CourtPriceDrawer = ({ isOpen, onClose, court, venue, hours, prices, onSave
 													placeholder="Belum diatur"
 													aria-invalid={Boolean(fieldError)}
 													aria-describedby={fieldError ? errorId : undefined}
-													className="w-full min-w-0 bg-transparent p-0 text-sm font-semibold text-base-content tabular-nums outline-none placeholder:font-normal placeholder:text-base-content/40"
+													className="w-full min-w-0 bg-transparent p-0 text-sm font-semibold text-base-content tabular-nums outline-none placeholder:font-normal placeholder:text-base-content/60"
 													disabled={submitting}
 													onChange={(event) => {
 														const digits = event.target.value.replace(/\D/g, "");
@@ -204,16 +212,9 @@ const CourtPriceDrawer = ({ isOpen, onClose, court, venue, hours, prices, onSave
 							<button type="button" className="btn border-base-300 bg-base-100 font-semibold text-base-content" disabled={submitting} onClick={closeDrawer}>
 								Batal
 							</button>
-							<button type="submit" className="btn btn-primary font-semibold" disabled={submitting}>
-								{submitting ? (
-									<>
-										<span className="loading loading-spinner loading-xs" aria-hidden="true" />
-										Menyimpan...
-									</>
-								) : (
-									"Simpan Harga"
-								)}
-							</button>
+							<LoadingButton type="submit" className="btn btn-primary font-semibold" loading={submitting} loadingText="Menyimpan…">
+								Simpan harga
+							</LoadingButton>
 						</footer>
 					</form>
 				</div>

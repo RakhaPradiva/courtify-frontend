@@ -1,10 +1,11 @@
 import { formatThousands } from "../../lib/format";
+import { Skeleton } from "../common";
 
 const AdminKPIStrip = ({ accountSummary, pendingApplications, venuesTotal, loadingAccounts, loadingApplications, loadingVenues }) => {
 	const stats = [
 		{ key: "accounts", label: "Total akun", value: accountSummary?.total, loading: loadingAccounts },
 		{ key: "owners", label: "Owner aktif", value: accountSummary?.owner_active, loading: loadingAccounts, valueClassName: "text-success" },
-		{ key: "applications", label: "Pengajuan pending", value: pendingApplications, loading: loadingApplications, valueClassName: "text-warning" },
+		{ key: "applications", label: "Pengajuan menunggu", value: pendingApplications, loading: loadingApplications, valueClassName: "text-warning" },
 		{ key: "venues", label: "Total venue", value: venuesTotal, loading: loadingVenues },
 		{ key: "suspended", label: "Akun ditangguhkan", value: accountSummary?.suspended, loading: loadingAccounts, valueClassName: "text-warning" },
 	];
@@ -20,7 +21,7 @@ const AdminKPIStrip = ({ accountSummary, pendingApplications, venuesTotal, loadi
 					<div className="card-body gap-1.5 p-5">
 						<h2 className="text-xs font-medium text-base-content/60">{label}</h2>
 						{loading ? (
-							<div className="skeleton h-7 w-16" aria-hidden="true" />
+							<Skeleton className="h-7 w-16 rounded-field" />
 						) : (
 							<p className={`text-2xl font-bold tabular-nums tracking-tight text-base-content ${valueClassName}`}>
 								{value === null || value === undefined ? "-" : formatThousands(value)}

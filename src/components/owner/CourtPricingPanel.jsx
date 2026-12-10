@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
-import { FiAlertCircle, FiEdit2 } from "react-icons/fi";
+import { FiEdit2 } from "react-icons/fi";
 import { ownerApi } from "../../api";
-import { Alert } from "../common";
+import { Alert, ErrorState, SkeletonList } from "../common";
 import { useApi } from "../../hooks";
 import { formatRupiah, formatSlotRange } from "../../lib/format";
 import CourtPriceDrawer from "./CourtPriceDrawer";
@@ -53,7 +53,7 @@ const CourtPricingPanelContent = ({ venue, court, onPricesSaved }) => {
 				<div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 					<div>
 						<h2 id="court-prices-heading" className="text-base font-bold">
-							Matriks Harga · {court.name}
+							Matriks harga · {court.name}
 						</h2>
 						<p className="mt-1 text-xs text-base-content/60">
 							Jam operasional: {formatSlotRange(venue.open_time, venue.close_time)}
@@ -66,33 +66,19 @@ const CourtPricingPanelContent = ({ venue, court, onPricesSaved }) => {
 						onClick={() => setIsDrawerOpen(true)}
 					>
 						<FiEdit2 aria-hidden="true" />
-						Edit Semua Harga
+						Edit semua harga
 					</button>
 				</div>
 
 				{hours === null && (
-					<Alert className="alert-warning text-sm">
-						Jam operasional venue tidak valid. Periksa informasi jam buka dan tutup sebelum mengatur harga.
+					<Alert variant="warning" size="sm">
+						Jam operasional venue belum valid. Periksa jam buka dan tutup sebelum mengatur harga.
 					</Alert>
 				)}
 
-				{loading && (
-					<div className="space-y-2" role="status" aria-busy="true" aria-label="Memuat harga lapangan">
-						{[0, 1, 2].map((item) => (
-							<div key={item} className="skeleton h-10" />
-						))}
-					</div>
-				)}
+				{loading && <SkeletonList rows={3} label="Memuat harga lapangan" itemClassName="h-10" className="space-y-2" />}
 
-				{error && (
-					<Alert className="alert-error text-sm">
-						<FiAlertCircle className="shrink-0" aria-hidden="true" />
-						<span>{error.message}</span>
-						<button type="button" className="btn btn-sm" onClick={refetch}>
-							Coba lagi
-						</button>
-					</Alert>
-				)}
+				{error && <ErrorState error={error} onRetry={refetch} size="sm" title="Harga lapangan gagal dimuat" />}
 
 				{!loading && !error && hours?.length > 0 && (
 					<div className="max-h-96 overflow-auto rounded-box border border-base-200">
@@ -114,7 +100,7 @@ const CourtPricingPanelContent = ({ venue, court, onPricesSaved }) => {
 											{formatHour(hour)} – {formatHour(hour + 1)}
 										</th>
 										<td className="px-4 py-3 text-right font-medium tabular-nums">
-											{priceByHour.has(hour) ? formatRupiah(priceByHour.get(hour)) : <span className="text-base-content/50">Belum diatur</span>}
+											{priceByHour.has(hour) ? formatRupiah(priceByHour.get(hour)) : <span className="text-base-content/60">Belum diatur</span>}
 										</td>
 									</tr>
 								))}
@@ -124,7 +110,7 @@ const CourtPricingPanelContent = ({ venue, court, onPricesSaved }) => {
 				)}
 
 				{!loading && !error && hours?.length === 0 && (
-					<p className="text-sm text-base-content/60">Tidak ada jam operasional yang dapat diatur.</p>
+					<p className="text-sm text-base-content/60">Tidak ada jam operasional yang bisa diatur.</p>
 				)}
 
 				<CourtPriceDrawer
@@ -150,7 +136,7 @@ const CourtPricingPanel = ({ venue, court, onPricesSaved }) => {
 						<h2 id="court-prices-heading" className="text-base font-bold">
 							Harga lapangan
 						</h2>
-						<p className="mt-2 text-sm text-base-content/60">Pilih atau tambahkan lapangan untuk melihat dan mengatur harga.</p>
+						<p className="mt-2 text-sm text-base-content/60">Pilih atau tambah lapangan untuk melihat dan mengatur harga.</p>
 					</div>
 				</div>
 			</section>

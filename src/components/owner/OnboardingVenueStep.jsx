@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { FiAlertCircle, FiUploadCloud } from "react-icons/fi";
+import { FiUploadCloud } from "react-icons/fi";
 import { ownerApi } from "../../api";
-import { Alert } from "../common";
+import { Alert, LoadingButton } from "../common";
 import { mapServerErrorsToForm, useMutation } from "../../hooks";
 import { createVenueSchema } from "../../lib/schemas";
 import { parseFacilities, toTimeValue } from "../../lib/venue";
@@ -91,13 +91,12 @@ const OnboardingVenueStep = ({ onCompleted }) => {
 			<div className="card-body gap-5 p-5 sm:p-6">
 				<header className="space-y-1">
 					<h2 className="text-lg font-bold text-base-content">Informasi utama</h2>
-					<p className="text-sm text-base-content/60">Data ini akan tampil pada katalog publik Courtify.</p>
+					<p className="text-sm text-base-content/60">Info ini tampil di katalog publik Courtify.</p>
 				</header>
 
 				{submitError && (submitError.status !== 422 || !submitError.errors) && (
-					<Alert className="alert-error text-sm">
-						<FiAlertCircle className="shrink-0" aria-hidden="true" />
-						<span>{submitError.message}</span>
+					<Alert variant="error" size="sm">
+						{submitError.message}
 					</Alert>
 				)}
 
@@ -109,7 +108,7 @@ const OnboardingVenueStep = ({ onCompleted }) => {
 						{photoPreview ? (
 							<img src={photoPreview} alt="Pratinjau foto venue" className="h-20 w-32 shrink-0 rounded-field border border-base-300 object-cover" />
 						) : (
-							<span className="grid h-20 w-32 shrink-0 place-items-center rounded-field border border-base-300 bg-base-100 text-base-content/40">
+							<span className="grid h-20 w-32 shrink-0 place-items-center rounded-field border border-base-300 bg-base-100 text-base-content/60">
 								<FiUploadCloud size={22} aria-hidden="true" />
 							</span>
 						)}
@@ -260,11 +259,11 @@ const OnboardingVenueStep = ({ onCompleted }) => {
 				</div>
 
 				<fieldset className="fieldset" disabled={submitting}>
-					<legend className="fieldset-legend">Deskripsi venue · Opsional</legend>
+					<legend className="fieldset-legend">Deskripsi venue · opsional</legend>
 					<textarea
 						id="onboarding-venue-description"
 						className="textarea min-h-20 w-full"
-						placeholder="Ceritakan keunggulan dan kondisi venue Anda"
+						placeholder="Ceritakan keunggulan dan kondisi venue"
 						maxLength={1000}
 						{...register("description")}
 					/>
@@ -273,19 +272,12 @@ const OnboardingVenueStep = ({ onCompleted }) => {
 			</div>
 
 			<div className="flex flex-col-reverse gap-2 border-t border-base-300 bg-base-200/60 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-				<p className="text-xs text-base-content/55">
+				<p className="text-xs text-base-content/60">
 					<span className="text-error" aria-hidden="true">*</span> Wajib diisi
 				</p>
-				<button type="submit" className="btn btn-primary font-semibold" disabled={submitting}>
-					{submitting ? (
-						<>
-							<span className="loading loading-spinner loading-xs" aria-hidden="true" />
-							Menyimpan...
-						</>
-					) : (
-						"Simpan & Lanjutkan"
-					)}
-				</button>
+				<LoadingButton type="submit" className="btn btn-primary font-semibold" loading={submitting} loadingText="Menyimpan…">
+					Simpan &amp; lanjut
+				</LoadingButton>
 			</div>
 		</form>
 	);

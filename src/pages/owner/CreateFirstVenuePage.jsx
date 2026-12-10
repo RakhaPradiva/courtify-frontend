@@ -49,7 +49,7 @@ const CreateFirstVenuePage = () => {
 		if (hours.length === 0) {
 			await redirectToVenueDetail(
 				venue.id,
-				"Venue berhasil dibuat, tetapi jam operasional belum valid sehingga tarif belum tersimpan. Lengkapi tarif di halaman ini.",
+				"Venue berhasil dibuat, tapi jam operasional belum valid sehingga tarif belum tersimpan. Lengkapi tarif di halaman ini.",
 			);
 			return { ok: true };
 		}
@@ -58,7 +58,7 @@ const CreateFirstVenuePage = () => {
 		if (!priceResult.ok) {
 			await redirectToVenueDetail(
 				venue.id,
-				"Venue dan lapangan berhasil dibuat, tetapi tarif belum tersimpan. Lengkapi tarif di halaman ini.",
+				"Venue dan lapangan berhasil dibuat, tapi tarif belum tersimpan. Lengkapi tarif di halaman ini.",
 			);
 			return { ok: true };
 		}
@@ -76,10 +76,10 @@ const CreateFirstVenuePage = () => {
 		<section className="mx-auto w-full max-w-5xl space-y-6 px-4 py-6 sm:px-8 sm:py-8" aria-labelledby="create-first-venue-heading">
 			<header className="space-y-1">
 				<h1 id="create-first-venue-heading" className="text-2xl font-bold tracking-tight text-base-content lg:text-3xl">
-					Buat Venue Pertama Anda
+					Buat venue pertama
 				</h1>
 				<p className="text-sm text-base-content/60">
-					Lengkapi informasi dasar venue untuk mulai menambahkan lapangan dan mengatur harga.
+					Isi info dasar venue untuk mulai menambah lapangan dan mengatur harga.
 				</p>
 			</header>
 

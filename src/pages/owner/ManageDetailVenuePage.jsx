@@ -1,12 +1,14 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { FiMapPin } from "react-icons/fi";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { ownerApi } from "../../api";
-import { Alert } from "../../components/common";
+import { EmptyState, ErrorState, Skeleton } from "../../components/common";
 import { CourtFormDialog, CourtManagementPanel, CourtPricingPanel, EditVenueDialog, VenueDetailHeader, VenueReviewsPanel } from "../../components/owner";
+import { useToast } from "../../contexts";
 import { useApi, useMutation } from "../../hooks";
 
 const venueDetailTabs = [
-	{ id: "management", label: "Lapangan & Harga" },
+	{ id: "management", label: "Lapangan & harga" },
 	{ id: "reviews", label: "Ulasan" },
 ];
 
@@ -20,13 +22,10 @@ const getNextTabIndex = (currentIndex, key, tabCount) => {
 	return currentIndex;
 };
 
-const upsertCourt = (courts, court) =>
-	courts.some((item) => item.id === court.id)
-		? courts.map((item) => (item.id === court.id ? court : item))
-		: [...courts, court];
+const upsertCourt = (courts, court) => (courts.some((item) => item.id === court.id) ? courts.map((item) => (item.id === court.id ? court : item)) : [...courts, court]);
 
 const VenueBreadcrumb = ({ venue }) => (
-	<nav aria-label="Breadcrumb" className="text-xs font-medium text-base-content/50">
+	<nav aria-label="Breadcrumb" className="text-xs font-medium text-base-content/60">
 		<ol className="flex flex-wrap items-center gap-1.5">
 			<li>
 				<Link to="/owner/venues" className="transition-colors hover:text-base-content">
@@ -58,7 +57,7 @@ const VenueDetailTabs = ({ tabs, activeTabId, onChange }) => {
 	};
 
 	return (
-		<div role="tablist" aria-label="Menu Kelola Venue" className="tabs tabs-border border-b border-base-300">
+		<div role="tablist" aria-label="Menu kelola venue" className="tabs tabs-border border-b border-base-300">
 			{tabs.map((tab, index) => {
 				const isActive = activeTabId === tab.id;
 
@@ -88,21 +87,25 @@ const VenueDetailTabs = ({ tabs, activeTabId, onChange }) => {
 
 const ManageDetailVenueContent = ({ venueId }) => {
 	const location = useLocation();
+	const toast = useToast();
 	const [selectedCourtId, setSelectedCourtId] = useState(null);
 	const [activeTabId, setActiveTabId] = useState(venueDetailTabs[0].id);
 	const [isCourtDialogOpen, setIsCourtDialogOpen] = useState(false);
 	const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
 	const [editingCourt, setEditingCourt] = useState(null);
-	const [notice, setNotice] = useState(() => location.state?.notice ?? "");
+	const initialNoticeRef = useRef(location.state?.notice ?? "");
+	const initialNoticeShownRef = useRef(false);
 	const [deleteError, setDeleteError] = useState("");
 	const [deletingCourtId, setDeletingCourtId] = useState(null);
 	const [reviewsPage, setReviewsPage] = useState(1);
 
-	const { data: venue, loading, error, refetch, setData: setVenueData } = useApi(
-		(signal) => ownerApi.getVenue(venueId, { signal }),
-		[venueId],
-		{ enabled: Boolean(venueId) },
-	);
+	useEffect(() => {
+		if (!initialNoticeRef.current || initialNoticeShownRef.current) return;
+		initialNoticeShownRef.current = true;
+		toast.warning(initialNoticeRef.current);
+	}, [toast]);
+
+	const { data: venue, loading, error, refetch, setData: setVenueData } = useApi((signal) => ownerApi.getVenue(venueId, { signal }), [venueId], { enabled: Boolean(venueId) });
 
 	const {
 		data: courtData,
@@ -142,9 +145,7 @@ const ManageDetailVenueContent = ({ venueId }) => {
 
 	const reviews = Array.isArray(reviewData) ? reviewData : [];
 	const reviewSummary = reviewMeta?.summary ?? null;
-	const tabs = venueDetailTabs.map((tab) =>
-		tab.id === "reviews" && reviewSummary ? { ...tab, label: `Ulasan (${reviewSummary.total_reviews})` } : tab,
-	);
+	const tabs = venueDetailTabs.map((tab) => (tab.id === "reviews" && reviewSummary ? { ...tab, label: `Ulasan (${reviewSummary.total_reviews})` } : tab));
 
 	const openCourtDialog = (court = null) => {
 		setEditingCourt(court);
@@ -154,7 +155,7 @@ const ManageDetailVenueContent = ({ venueId }) => {
 	const closeCourtDialog = () => setIsCourtDialogOpen(false);
 
 	const handleCourtSaved = async (court, message) => {
-		setNotice(message);
+		toast.success(message || "Data lapangan berhasil disimpan.");
 		setDeleteError("");
 
 		if (court?.id) {
@@ -167,7 +168,6 @@ const ManageDetailVenueContent = ({ venueId }) => {
 
 	const handleDeleteCourt = async (court) => {
 		setDeleteError("");
-		setNotice("");
 		setDeletingCourtId(court.id);
 
 		try {
@@ -185,7 +185,7 @@ const ManageDetailVenueContent = ({ venueId }) => {
 			}
 
 			await refetchCourts();
-			setNotice(result.response?.message || "Lapangan berhasil dihapus.");
+			toast.success(result.response?.message || "Lapangan berhasil dihapus.");
 		} finally {
 			setDeletingCourtId(null);
 		}
@@ -196,7 +196,7 @@ const ManageDetailVenueContent = ({ venueId }) => {
 			setVenueData((current) => (current ? { ...current, ...updatedVenue } : updatedVenue));
 		}
 
-		setNotice(message);
+		toast.success(message || "Info venue berhasil diperbarui.");
 		setIsEditDialogOpen(false);
 		refetch();
 	};
@@ -208,52 +208,37 @@ const ManageDetailVenueContent = ({ venueId }) => {
 			{loading && (
 				<div className="card card-border border-base-300 bg-base-100" role="status" aria-busy="true" aria-label="Memuat detail venue">
 					<div className="card-body gap-4 p-6 lg:p-8">
-						<span className="skeleton h-7 w-56" />
-						<span className="skeleton h-4 w-72 max-w-full" />
-						<span className="skeleton h-6 w-48" />
+						<Skeleton className="h-7 w-56" />
+						<Skeleton className="h-4 w-72 max-w-full" />
+						<Skeleton className="h-6 w-48" />
 					</div>
 				</div>
 			)}
 
-			{error && (
-				<Alert className="alert-error text-sm">
-					<span>{error.message}</span>
-					<button type="button" className="btn btn-sm" onClick={refetch}>
-						Coba lagi
-					</button>
-				</Alert>
-			)}
+			{error && <ErrorState error={error} onRetry={refetch} title="Detail venue gagal dimuat" />}
 
 			{!loading && !error && !venue && (
-				<Alert className="alert-warning text-sm">
-					<span>{venueId ? "Venue tidak ditemukan atau tidak dapat diakses." : "ID venue tidak valid."}</span>
-					<Link to="/owner/venues" className="btn btn-sm">
-						Kembali ke daftar venue
-					</Link>
-				</Alert>
+				<EmptyState
+					icon={FiMapPin}
+					tone="warning"
+					title={venueId ? "Venue tidak ditemukan" : "ID venue tidak valid"}
+					description={venueId ? "Venue ini tidak tersedia atau bukan milik akun ini." : "Periksa kembali tautan yang dibuka."}
+					action={
+						<Link to="/owner/venues" className="btn btn-primary btn-sm">
+							Kembali ke daftar venue
+						</Link>
+					}
+					bordered
+				/>
 			)}
 
 			{venue && (
 				<>
 					<VenueDetailHeader venue={venue} onEdit={() => setIsEditDialogOpen(true)} />
 
-					{notice && (
-						<Alert className="alert-success text-sm">
-							<span>{notice}</span>
-							<button type="button" className="btn btn-ghost btn-xs" aria-label="Tutup notifikasi" onClick={() => setNotice("")}>
-								Tutup
-							</button>
-						</Alert>
-					)}
-
 					<VenueDetailTabs tabs={tabs} activeTabId={activeTabId} onChange={setActiveTabId} />
 
-					<section
-						id="venue-detail-panel-management"
-						role="tabpanel"
-						aria-labelledby="venue-detail-tab-management"
-						hidden={activeTabId !== "management"}
-					>
+					<section id="venue-detail-panel-management" role="tabpanel" aria-labelledby="venue-detail-tab-management" hidden={activeTabId !== "management"}>
 						<div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
 							<div className="min-w-0 lg:col-span-5 xl:col-span-4">
 								<CourtManagementPanel
@@ -276,29 +261,15 @@ const ManageDetailVenueContent = ({ venueId }) => {
 									key={selectedCourt?.id ?? "empty"}
 									venue={venue}
 									court={selectedCourt}
-									onPricesSaved={setNotice}
+									onPricesSaved={(message) => toast.success(message || "Harga lapangan berhasil disimpan.")}
 								/>
 							</div>
 						</div>
 
-						{isCourtDialogOpen && (
-							<CourtFormDialog
-								key={editingCourt?.id ?? "new"}
-								onClose={closeCourtDialog}
-								venueId={venueId}
-								court={editingCourt}
-								onSaved={handleCourtSaved}
-							/>
-						)}
+						{isCourtDialogOpen && <CourtFormDialog key={editingCourt?.id ?? "new"} onClose={closeCourtDialog} venueId={venueId} court={editingCourt} onSaved={handleCourtSaved} />}
 					</section>
 
-					<section
-						id="venue-detail-panel-reviews"
-						role="tabpanel"
-						aria-labelledby="venue-detail-tab-reviews"
-						tabIndex={0}
-						hidden={activeTabId !== "reviews"}
-					>
+					<section id="venue-detail-panel-reviews" role="tabpanel" aria-labelledby="venue-detail-tab-reviews" tabIndex={0} hidden={activeTabId !== "reviews"}>
 						<VenueReviewsPanel
 							summary={reviewSummary}
 							reviews={reviews}
@@ -311,14 +282,7 @@ const ManageDetailVenueContent = ({ venueId }) => {
 						/>
 					</section>
 
-					{isEditDialogOpen && (
-						<EditVenueDialog
-							key={venue.id}
-							venue={venue}
-							onClose={() => setIsEditDialogOpen(false)}
-							onSaved={handleVenueSaved}
-						/>
-					)}
+					{isEditDialogOpen && <EditVenueDialog key={venue.id} venue={venue} onClose={() => setIsEditDialogOpen(false)} onSaved={handleVenueSaved} />}
 				</>
 			)}
 		</section>

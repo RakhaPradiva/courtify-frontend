@@ -7,7 +7,7 @@ const BookingDetails = ({ venueName, venueAddress, courtName, courtSurface, cour
 	return (
 		<section className="card card-border min-w-0 border-base-300 bg-base-100" aria-labelledby="booking-details-heading">
 			<div className="card-body gap-4 p-4 sm:p-5">
-				<h2 id="booking-details-heading" className="text-sm font-semibold text-secondary">Detail Pesanan</h2>
+				<h2 id="booking-details-heading" className="text-sm font-semibold text-secondary">Detail pesanan</h2>
 				<div className="space-y-1">
 					<h3 className="wrap-break-word text-lg font-bold">{venueName}</h3>
 					<p className="wrap-break-word text-sm text-secondary">{courtInfo}</p>

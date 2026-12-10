@@ -36,7 +36,7 @@ const ChatComposer = ({ disabled, onSend, autoFocus = false }) => {
 					value={value}
 					onChange={(event) => setValue(event.target.value)}
 					onKeyDown={handleKeyDown}
-					placeholder="Tulis pertanyaan..."
+					placeholder="Tulis pertanyaan…"
 					disabled={disabled}
 					autoFocus={autoFocus}
 					className="textarea textarea-bordered max-h-24 min-h-11 w-full resize-none py-2 leading-snug"
@@ -45,7 +45,7 @@ const ChatComposer = ({ disabled, onSend, autoFocus = false }) => {
 					<FiSend aria-hidden="true" />
 				</button>
 			</div>
-			<p className="mt-1 text-right text-xs text-base-content/50">
+			<p className="mt-1 text-right text-xs text-base-content/60">
 				{value.length}/{MAX_MESSAGE_LENGTH}
 			</p>
 		</form>

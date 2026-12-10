@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
+import { FiSearch } from "react-icons/fi";
 import { catalogApi } from "../../api";
 import { useApi } from "../../hooks";
 import { STORAGE_URL } from "../../lib/constants";
-import { Pagination, Alert } from "../../components/common";
-import { VenueCard } from "../../components/venue";
+import { EmptyState, ErrorState, Pagination } from "../../components/common";
+import { VenueCard, VenueCardSkeleton } from "../../components/venue";
+
+const SKELETON_COUNT = 6;
 
 const VenuesPage = () => {
 	const [searchInput, setSearchInput] = useState("");
@@ -39,8 +42,8 @@ const VenuesPage = () => {
 	return (
 		<section className="px-8 md:px-12 lg:px-20 w-full">
 			<div className="mt-8 mb-4">
-				<h2 className="text-4xl font-bold mb-5">Temukan venue terbaik untuk permainanmu</h2>
-				<p className="font-medium text-neutral">Pilih lapangan favorit, cek jadwal, dan mulai pertandingan bersama tim kamu.</p>
+				<h2 className="text-4xl font-bold mb-5">Temukan venue terbaik untuk main</h2>
+				<p className="font-medium text-neutral">Pilih lapangan favorit, cek jadwal, lalu mulai pertandingan bersama tim.</p>
 			</div>
 
 			<div className="my-6 max-w-screen">
@@ -64,14 +67,18 @@ const VenuesPage = () => {
 			)}
 
 			{loading ? (
-				<p className="text-center text-gray-500">Memuat venue...</p>
+				<div
+					className="my-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8"
+					role="status"
+					aria-busy="true"
+					aria-label="Memuat daftar venue"
+				>
+					{Array.from({ length: SKELETON_COUNT }, (_, index) => (
+						<VenueCardSkeleton key={index} />
+					))}
+				</div>
 			) : error ? (
-				<Alert className="items-start alert-error">
-					<p className="font-semibold">{error.message}</p>
-					<button type="button" className="btn btn-primary btn-sm mt-2" onClick={refetch}>
-						Coba lagi
-					</button>
-				</Alert>
+				<ErrorState error={error} onRetry={refetch} />
 			) : venues?.length ? (
 				<>
 					<div className="grid grid-cols-1 gap-5 lg:gap-8 sm:grid-cols-2 lg:grid-cols-3 my-5">
@@ -97,7 +104,31 @@ const VenuesPage = () => {
 					)}
 				</>
 			) : (
-				<Alert className="alert-info">Tidak ada venue yang ditemukan.</Alert>
+				<EmptyState
+					icon={FiSearch}
+					title={search ? "Venue tidak ditemukan" : "Belum ada venue"}
+					description={
+						search
+							? `Tidak ada venue yang cocok dengan "${search}". Coba kata kunci lain atau reset pencarian.`
+							: "Venue muncul di sini setelah pemilik menambahkannya ke katalog."
+					}
+					action={
+						search ? (
+							<button
+								type="button"
+								className="btn btn-primary btn-sm"
+								onClick={() => {
+									setSearchInput("");
+									setSearch("");
+									setCurrentPage(1);
+								}}
+							>
+								Reset pencarian
+							</button>
+						) : null
+					}
+					bordered
+				/>
 			)}
 		</section>
 	);

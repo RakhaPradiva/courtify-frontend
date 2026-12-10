@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ownerApi } from "../../api/owner";
 import { useApi } from "../../hooks/useApi";
-import { Alert } from "../common";
+import { ErrorState, Skeleton } from "../common";
 import { getBookingScheduleRange, getBookingStatusDisplay } from "../../lib/booking";
 import { formatDateIndo, formatRupiah } from "../../lib/format";
 
@@ -25,7 +25,7 @@ const BookingsTable = () => {
 		<article className="card card-border border-base-300 bg-base-100">
 			<div className="card-body gap-5 p-6">
 				<div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-					<h2 className="text-base font-bold text-base-content">Daftar booking masuk</h2>
+					<h2 className="text-base font-bold text-base-content">Daftar Booking masuk</h2>
 
 					<div className="flex flex-wrap items-center gap-4">
 						<label className="flex items-center gap-2">
@@ -37,7 +37,7 @@ const BookingsTable = () => {
 								className="select select-sm border-base-300 bg-base-100 text-xs font-medium text-base-content focus:border-primary focus:outline-none"
 							>
 								<option value="">Semua status</option>
-								<option value="pending">Menunggu bayar</option>
+								<option value="pending">Menunggu Pembayaran</option>
 								<option value="confirmed">Dikonfirmasi</option>
 								<option value="completed">Selesai</option>
 								<option value="cancelled">Dibatalkan</option>
@@ -57,18 +57,11 @@ const BookingsTable = () => {
 					</div>
 				</div>
 
-				{error && (
-					<Alert className="alert-error">
-						<span>{error.message}</span>
-						<button type="button" className="btn btn-sm" onClick={refetch}>
-							Coba lagi
-						</button>
-					</Alert>
-				)}
+				{error && <ErrorState error={error} onRetry={refetch} size="sm" title="Booking hari ini gagal dimuat" />}
 
 				<div className="overflow-x-auto">
 					<table className="table w-full">
-						<caption className="sr-only">Daftar booking masuk pada {dateLabel}</caption>
+						<caption className="sr-only">Daftar Booking masuk pada {dateLabel}</caption>
 						<thead>
 							<tr className="border-b border-base-300 text-xs font-semibold text-base-content/60">
 								<th className="pl-0 py-3 font-semibold" scope="col">
@@ -97,7 +90,7 @@ const BookingsTable = () => {
 									<tr key={index} aria-hidden="true">
 										{Array.from({ length: 6 }, (_, cellIndex) => (
 											<td key={cellIndex} className="py-4">
-												<div className="skeleton h-4 w-24" />
+												<Skeleton className="h-4 w-24 rounded-field" />
 											</td>
 										))}
 									</tr>
@@ -121,7 +114,7 @@ const BookingsTable = () => {
 							) : (
 								<tr>
 									<td colSpan="6" className="py-10 text-center text-sm text-base-content/60">
-										Belum ada booking pada tanggal ini.
+										Belum ada booking di tanggal ini.
 									</td>
 								</tr>
 							)}
@@ -129,7 +122,7 @@ const BookingsTable = () => {
 					</table>
 				</div>
 
-				<p className="text-xs text-base-content/55">
+				<p className="text-xs text-base-content/60">
 					{loading ? "Memuat booking terbaru…" : `${visibleBookings.length} booking terbaru dari ${meta?.total ?? bookings?.length ?? 0} pada ${dateLabel}`}
 				</p>
 			</div>

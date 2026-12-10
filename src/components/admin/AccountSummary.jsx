@@ -1,3 +1,5 @@
+import { Skeleton } from "../common";
+
 const SUMMARY_CARDS = [
 	{ key: "total", label: "Total akun terdaftar", valueClass: "text-base-content", borderClass: "border-base-300" },
 	{ key: "owner_active", label: "Owner aktif", valueClass: "text-success", borderClass: "border-success/40" },
@@ -11,7 +13,7 @@ const AccountSummary = ({ summary, loading }) => (
 				<div className="card-body gap-2 p-5">
 					<p className="text-sm text-secondary">{label}</p>
 					{loading ? (
-						<div className="skeleton h-9 w-10" aria-hidden="true" />
+						<Skeleton className="h-9 w-10 rounded-field" />
 					) : (
 						<p className={`text-3xl font-bold tabular-nums ${valueClass}`}>{summary?.[key] ?? 0}</p>
 					)}

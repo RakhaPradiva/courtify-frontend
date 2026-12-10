@@ -19,7 +19,7 @@ export const loadMidtransSnap = () => {
 			settled = true;
 			window.clearTimeout(timeoutId);
 			script.remove();
-			reject(new Error("Midtrans tidak dapat dimuat. Silakan coba lagi."));
+			reject(new Error("Midtrans gagal dimuat. Coba lagi."));
 		};
 		timeoutId = window.setTimeout(fail, 15000);
 		script.onerror = fail;

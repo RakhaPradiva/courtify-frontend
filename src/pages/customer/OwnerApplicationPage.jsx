@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { FiAlertCircle, FiArrowRight, FiCheckCircle, FiChevronLeft, FiClock } from "react-icons/fi";
+import { FiArrowRight, FiChevronLeft } from "react-icons/fi";
 import { ownerApplicationsApi } from "../../api";
-import { Alert } from "../../components/common";
+import { Alert, LoadingButton } from "../../components/common";
 import { ApplicationStatusSidebar, DocumentUploadZone } from "../../components/owner-application";
 import { mapServerErrorsToForm, useApi, useMutation } from "../../hooks";
 import { ownerApplicationSchema } from "../../lib/schemas";
@@ -30,7 +30,6 @@ const OwnerApplicationPage = () => {
 	const filesRef = useRef([]);
 	const [uploadedFiles, setUploadedFiles] = useState([]);
 	const [uploadError, setUploadError] = useState("");
-	const [submitSuccess, setSubmitSuccess] = useState("");
 
 	const {
 		data: latestApplication,
@@ -82,7 +81,6 @@ const OwnerApplicationPage = () => {
 
 	const handleFilesChange = (nextFiles) => {
 		setUploadedFiles(nextFiles);
-		setSubmitSuccess("");
 		resetError();
 		clearErrors("identity");
 		setValue("identity", nextFiles[0]?.file ?? null, {
@@ -92,7 +90,6 @@ const OwnerApplicationPage = () => {
 	};
 
 	const onSubmit = async (values) => {
-		setSubmitSuccess("");
 		resetError();
 
 		const result = await submitApplication(values);
@@ -112,7 +109,7 @@ const OwnerApplicationPage = () => {
 		navigate("/profile", {
 			replace: true,
 			state: {
-				ownerApplicationNotice: result.response?.message || "Pengajuan mitra Owner berhasil dikirim dan sedang menunggu verifikasi admin.",
+				ownerApplicationNotice: result.response?.message || "Pengajuan mitra owner berhasil dikirim dan menunggu verifikasi admin.",
 			},
 		});
 	};
@@ -130,11 +127,11 @@ const OwnerApplicationPage = () => {
 					<li>
 						<Link to="/profile" className="inline-flex items-center gap-1">
 							<FiChevronLeft aria-hidden="true" />
-							Kembali ke Profil Saya
+							Kembali ke profil
 						</Link>
 					</li>
 					<li>
-						<span aria-current="page">Pengajuan Mitra Owner</span>
+						<span aria-current="page">Pengajuan mitra owner</span>
 					</li>
 				</ul>
 			</nav>
@@ -142,9 +139,9 @@ const OwnerApplicationPage = () => {
 			<header className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-base-300 pb-5">
 				<div className="max-w-2xl space-y-1.5">
 					<h1 id="owner-application-heading" className="text-2xl font-bold sm:text-3xl">
-						Pengajuan Mitra Owner Courtify
+						Pengajuan mitra owner
 					</h1>
-					<p className="text-sm text-secondary">Lengkapi informasi usaha dan berkas identitas untuk diverifikasi admin sebelum mendaftarkan venue Anda di Courtify.</p>
+					<p className="text-sm text-secondary">Isi info usaha dan unggah berkas identitas untuk diverifikasi admin sebelum mendaftarkan venue.</p>
 				</div>
 				<span className="badge badge-primary badge-soft">Verifikasi 1–2 hari kerja</span>
 			</header>
@@ -157,37 +154,26 @@ const OwnerApplicationPage = () => {
 					className="min-w-0 rounded-box border border-base-300 bg-base-100 p-5 sm:p-7 lg:col-span-8"
 				>
 					{hasPendingApplication && (
-						<Alert className="alert-warning mb-6 text-sm">
-							<FiClock className="shrink-0" aria-hidden="true" />
-							<span>Anda sudah memiliki pengajuan yang sedang ditinjau. Anda dapat mengajukan kembali jika pengajuan sebelumnya ditolak.</span>
+						<Alert variant="warning" title="Pengajuan sedang ditinjau" className="mb-6">
+							Sudah ada pengajuan yang sedang ditinjau. Pengajuan baru bisa dikirim jika pengajuan sebelumnya ditolak.
 						</Alert>
 					)}
 
 					{hasApprovedApplication && (
-						<Alert className="alert-success mb-6 text-sm">
-							<FiCheckCircle className="shrink-0" aria-hidden="true" />
-							<span>Pengajuan mitra Owner Anda telah disetujui. Silakan akses dashboard Owner untuk mengelola venue.</span>
-						</Alert>
-					)}
-
-					{submitSuccess && (
-						<Alert className="alert-success mb-6 text-sm">
-							<FiCheckCircle className="shrink-0" aria-hidden="true" />
-							<span>{submitSuccess}</span>
+						<Alert variant="success" title="Pengajuan disetujui" className="mb-6">
+							Pengajuan mitra owner sudah disetujui. Buka dashboard owner untuk mengelola venue.
 						</Alert>
 					)}
 
 					{submitError && submitError.status !== 422 && (
-						<Alert className="alert-error mb-6 text-sm">
-							<FiAlertCircle className="shrink-0" aria-hidden="true" />
-							<span>{submitError.message || "Gagal mengirim pengajuan. Silakan coba lagi."}</span>
+						<Alert variant="error" className="mb-6">
+							{submitError.message || "Pengajuan gagal dikirim. Coba lagi."}
 						</Alert>
 					)}
 
 					{submitError?.status === 422 && !submitError?.errors && (
-						<Alert className="alert-error mb-6 text-sm">
-							<FiAlertCircle className="shrink-0" aria-hidden="true" />
-							<span>{submitError.message}</span>
+						<Alert variant="error" className="mb-6">
+							{submitError.message}
 						</Alert>
 					)}
 
@@ -196,8 +182,8 @@ const OwnerApplicationPage = () => {
 							<SectionHeading
 								id="section-business-heading"
 								number={1}
-								title="Informasi Usaha & Kontak"
-								description="Data usaha dan nomor aktif untuk keperluan verifikasi mitra."
+								title="Informasi usaha & kontak"
+								description="Data usaha dan nomor aktif untuk verifikasi mitra."
 							/>
 
 							<div className="grid gap-4 sm:grid-cols-2">
@@ -222,7 +208,7 @@ const OwnerApplicationPage = () => {
 											{errors.business_name.message}
 										</p>
 									) : (
-										<p className="label">Gunakan nama resmi usaha atau venue utama.</p>
+										<p className="label">Pakai nama resmi usaha atau venue utama.</p>
 									)}
 								</fieldset>
 
@@ -263,7 +249,7 @@ const OwnerApplicationPage = () => {
 								<textarea
 									id="owner-venue-address"
 									className={`textarea min-h-22 w-full ${errors.venue_address ? "textarea-error" : ""}`}
-									placeholder="Masukkan alamat lengkap: nama jalan, kecamatan, kota, dan kode pos"
+									placeholder="Alamat lengkap: nama jalan, kecamatan, kota, kode pos"
 									autoComplete="street-address"
 									aria-invalid={Boolean(errors.venue_address)}
 									{...register("venue_address")}
@@ -282,8 +268,8 @@ const OwnerApplicationPage = () => {
 							<SectionHeading
 								id="section-document-heading"
 								number={2}
-								title="Berkas Identitas Pemilik"
-								description="Unggah 1 berkas KTP, NPWP, atau NIB yang jelas untuk proses verifikasi."
+								title="Berkas identitas pemilik"
+								description="Unggah 1 berkas KTP, NPWP, atau NIB yang jelas untuk verifikasi."
 							/>
 							<DocumentUploadZone
 								files={uploadedFiles}
@@ -300,12 +286,12 @@ const OwnerApplicationPage = () => {
 							<SectionHeading
 								id="section-reason-heading"
 								number={3}
-								title="Profil & Alasan Pengajuan"
-								description="Ceritakan fasilitas venue dan kebutuhan operasional Anda."
+								title="Profil & alasan pengajuan"
+								description="Ceritakan fasilitas venue dan kebutuhan operasional."
 							/>
 							<fieldset className="fieldset" disabled={isFormLocked || submitting}>
 								<legend className="fieldset-legend">
-									Alasan bergabung sebagai mitra Owner{" "}
+									Alasan bergabung sebagai mitra owner{" "}
 									<span className="text-error" aria-hidden="true">
 										*
 									</span>
@@ -313,7 +299,7 @@ const OwnerApplicationPage = () => {
 								<textarea
 									id="owner-application-reason"
 									className={`textarea min-h-28 w-full ${errors.reason ? "textarea-error" : ""}`}
-									placeholder="Ceritakan tentang venue Anda dan alasan bergabung dengan Courtify"
+									placeholder="Ceritakan venue dan alasan bergabung dengan Courtify"
 									maxLength={MAX_REASON_LENGTH}
 									aria-invalid={Boolean(errors.reason)}
 									aria-describedby="owner-reason-help owner-reason-count"
@@ -337,19 +323,16 @@ const OwnerApplicationPage = () => {
 					</div>
 
 					<div className="mt-8 flex flex-col gap-3 border-t border-base-300 pt-5 sm:flex-row sm:items-center sm:justify-between">
-						<p className="text-xs text-secondary">Pastikan data usaha dan berkas identitas sudah benar sebelum mengirim.</p>
-						<button type="submit" className="btn btn-accent w-full sm:w-auto" disabled={isFormLocked || submitting}>
-							{submitting ? (
-								<>
-									<span className="loading loading-spinner loading-xs" aria-hidden="true" />
-									Mengirim...
-								</>
-							) : (
-								<>
-									Kirim Pengajuan <FiArrowRight aria-hidden="true" />
-								</>
-							)}
-						</button>
+						<p className="text-xs text-secondary">Pastikan data usaha dan berkas identitas sudah benar sebelum dikirim.</p>
+						<LoadingButton
+							type="submit"
+							className="btn btn-accent w-full sm:w-auto"
+							loading={submitting}
+							loadingText="Mengirim…"
+							disabled={isFormLocked}
+						>
+							Kirim pengajuan <FiArrowRight aria-hidden="true" />
+						</LoadingButton>
 					</div>
 				</form>
 

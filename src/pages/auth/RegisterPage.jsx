@@ -6,7 +6,7 @@ import { useAuth } from "../../contexts";
 import { mapServerErrorsToForm, useMutation } from "../../hooks";
 import { getDefaultHomeByRole } from "../../routes/guards";
 import logoBrand from "../../assets/courtify-logo-brand.png";
-import { Alert } from "../../components/common";
+import { Alert, LoadingButton } from "../../components/common";
 
 const RegisterPage = () => {
 	const navigate = useNavigate();
@@ -62,7 +62,11 @@ const RegisterPage = () => {
 					</div>
 				</header>
 
-				{error && error.status !== 422 && <Alert className="alert-error">{error.message}</Alert>}
+				{error && error.status !== 422 && (
+					<Alert variant="error" size="sm">
+						{error.message}
+					</Alert>
+				)}
 
 				<form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
 					<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -125,7 +129,7 @@ const RegisterPage = () => {
 					</fieldset>
 
 					<fieldset className="fieldset">
-						<legend className="fieldset-legend">Konfirmasi Password</legend>
+						<legend className="fieldset-legend">Konfirmasi password</legend>
 						<input
 							id="password_confirmation"
 							type="password"
@@ -158,10 +162,9 @@ const RegisterPage = () => {
 						{errors.agree && <p className="text-xs font-medium text-error">{errors.agree.message}</p>}
 					</div>
 
-					<button type="submit" className="btn btn-primary w-full" disabled={loading}>
-						{loading && <span className="loading loading-spinner loading-xs"></span>}
-						{loading ? "Memproses..." : "Daftar"}
-					</button>
+					<LoadingButton type="submit" className="btn btn-primary w-full" loading={loading} loadingText="Memproses…">
+						Daftar
+					</LoadingButton>
 				</form>
 
 				<p className="text-center text-sm text-secondary">

@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Bar } from "react-chartjs-2";
 import { BarElement, CategoryScale, Chart as ChartJS, LinearScale, Tooltip } from "chart.js";
 import { ownerApi } from "../../api/owner";
-import { Alert } from "../common";
+import { Alert, ErrorState, Skeleton } from "../common";
 import { useApi } from "../../hooks/useApi";
 import { formatDateIndo, formatRupiah } from "../../lib/format";
 
@@ -77,7 +77,7 @@ const RevenueStats = () => {
 				<div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
 					<div>
 						<h2 className="text-base font-bold text-base-content">Pendapatan harian</h2>
-						<p className="mt-0.5 text-xs text-base-content/55">
+						<p className="mt-0.5 text-xs text-base-content/60">
 							{formatDateIndo(appliedRange.from)} – {formatDateIndo(appliedRange.to)} · Pembayaran terverifikasi
 						</p>
 					</div>
@@ -109,28 +109,25 @@ const RevenueStats = () => {
 					</form>
 				</div>
 
-				{rangeError && <Alert className="alert-error">{rangeError}</Alert>}
-				{error && (
-					<Alert className="alert-error">
-						<span>{error.message}</span>
-						<button className="btn btn-sm" type="button" onClick={refetch} disabled={loading}>
-							Coba lagi
-						</button>
+				{rangeError && (
+					<Alert variant="error" size="sm">
+						{rangeError}
 					</Alert>
 				)}
+				{error && <ErrorState error={error} onRetry={refetch} size="sm" title="Statistik pendapatan gagal dimuat" />}
 
 				<div className="grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-start">
 					<div className="min-w-0 space-y-4">
 						<div>
-							<p className="text-xs font-medium text-base-content/55">Total periode</p>
+							<p className="text-xs font-medium text-base-content/60">Total periode</p>
 							<p className="mt-0.5 text-2xl font-bold tracking-tight text-base-content" aria-live="polite">
-								{loading ? <span className="skeleton inline-block h-7 w-36 align-middle" aria-label="Memuat total pendapatan" /> : formatRupiah(data?.total)}
+								{loading ? <Skeleton className="inline-block h-7 w-36 align-middle rounded-field" /> : formatRupiah(data?.total)}
 							</p>
 						</div>
 
-						<div className="h-52 w-full sm:h-60" role="img" aria-label="Grafik batang pendapatan harian dalam rentang yang dipilih">
+						<div className="h-52 w-full sm:h-60" role="img" aria-label="Grafik batang pendapatan harian pada rentang terpilih">
 							{loading ? (
-								<div className="skeleton h-full w-full" aria-label="Memuat grafik pendapatan" />
+								<Skeleton className="h-full w-full rounded-box" />
 							) : dailyRevenue.length ? (
 								<Bar
 									data={chartData}
@@ -155,7 +152,7 @@ const RevenueStats = () => {
 								/>
 							) : (
 								<p className="flex h-full items-center justify-center text-sm text-base-content/60" role="status">
-									Belum ada pendapatan pada rentang tanggal ini.
+									Belum ada pendapatan di rentang tanggal ini.
 								</p>
 							)}
 						</div>
@@ -164,7 +161,7 @@ const RevenueStats = () => {
 					<div className="min-w-0">
 						<div className="overflow-x-auto">
 							<table className="table table-sm w-full">
-								<caption className="sr-only">Rincian pendapatan harian untuk rentang tanggal yang dipilih</caption>
+								<caption className="sr-only">Rincian pendapatan harian untuk rentang tanggal terpilih</caption>
 								<thead>
 									<tr className="border-b border-base-300 text-xs font-semibold text-base-content/60">
 										<th className="px-0 py-2.5 font-semibold" scope="col">
@@ -197,10 +194,10 @@ const RevenueStats = () => {
 						</div>
 
 						{!loading && highestDay && (
-							<p className="mt-4 text-xs text-base-content/55">
+							<p className="mt-4 text-xs text-base-content/60">
 								{highestDay.total > 0
 									? `Tertinggi: ${formatDateIndo(highestDay.date, { day: "numeric", month: "short" })} · ${formatRupiah(highestDay.total)}`
-									: "Belum ada pendapatan pada rentang tanggal ini."}
+									: "Belum ada pendapatan di rentang tanggal ini."}
 							</p>
 						)}
 					</div>

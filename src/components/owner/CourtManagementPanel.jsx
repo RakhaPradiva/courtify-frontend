@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
-import { FiPlus } from "react-icons/fi";
-import { Alert } from "../common";
+import { FiGrid, FiPlus } from "react-icons/fi";
+import { Alert, EmptyState, ErrorState, SkeletonList } from "../common";
 
 const CourtListItem = ({ court, selected, deleting, deletingCourtId, onSelect, onEdit, onDelete }) => {
 	const isDeleting = deletingCourtId === court.id;
@@ -67,42 +67,32 @@ const CourtManagementPanel = ({ courts, selectedCourtId, loading, error, mutatio
 			<div className="card-body gap-5 p-5 sm:p-6">
 				<div className="flex flex-wrap items-center justify-between gap-3">
 					<h2 id="court-list-heading" className="text-base font-bold">
-						Daftar Lapangan ({courts.length})
+						Daftar lapangan ({courts.length})
 					</h2>
 					<button type="button" className="btn btn-primary btn-sm gap-1.5 font-semibold" onClick={onAdd}>
 						<FiPlus aria-hidden="true" />
-						Tambah Lapangan
+						Tambah lapangan
 					</button>
 				</div>
 
-				{error && (
-					<Alert className="alert-error text-sm">
-						<span>{error.message}</span>
-						<button type="button" className="btn btn-sm" onClick={onRetry}>
-							Coba lagi
-						</button>
-					</Alert>
-				)}
+				{error && <ErrorState error={error} onRetry={onRetry} size="sm" title="Daftar lapangan gagal dimuat" />}
 
 				{mutationError && (
-					<Alert className="alert-error text-sm">
-						<span>{mutationError}</span>
+					<Alert variant="error" size="sm">
+						{mutationError}
 					</Alert>
 				)}
 
-				{loading && (
-					<div className="space-y-3" role="status" aria-busy="true" aria-label="Memuat daftar lapangan">
-						{[0, 1].map((item) => (
-							<div key={item} className="skeleton h-28 rounded-box" />
-						))}
-					</div>
-				)}
+				{loading && <SkeletonList rows={2} label="Memuat daftar lapangan" itemClassName="h-28" />}
 
 				{!loading && !error && courts.length === 0 && (
-					<div className="rounded-box border border-dashed border-base-300 px-4 py-8 text-center">
-						<h3 className="text-sm font-semibold">Belum ada lapangan</h3>
-						<p className="mt-1 text-xs text-base-content/60">Tambahkan lapangan agar bisa mengatur harga dan jadwal booking.</p>
-					</div>
+					<EmptyState
+						icon={FiGrid}
+						title="Belum ada lapangan"
+						description="Tambah lapangan agar bisa mengatur harga dan jadwal booking."
+						compact
+						bordered
+					/>
 				)}
 
 				{courts.length > 0 && (
@@ -122,7 +112,7 @@ const CourtManagementPanel = ({ courts, selectedCourtId, loading, error, mutatio
 					</ul>
 				)}
 
-				<p className="text-xs text-base-content/55">Perubahan lapangan akan terlihat di halaman booking pelanggan.</p>
+				<p className="text-xs text-base-content/60">Perubahan lapangan langsung terlihat di halaman booking pelanggan.</p>
 			</div>
 
 			<dialog
@@ -135,11 +125,11 @@ const CourtManagementPanel = ({ courts, selectedCourtId, loading, error, mutatio
 			>
 				<div className="modal-box">
 					<h3 id="delete-court-modal-title" className="text-lg font-bold">
-						Hapus Lapangan?
+						Hapus lapangan?
 					</h3>
 					<p id="delete-court-modal-description" className="py-4 text-sm text-base-content/75">
-						Hapus <span className="font-semibold text-base-content">{courtToDelete?.name}</span>? Harga, jadwal, dan ulasan terkait dapat ikut terhapus. Lapangan yang sudah
-						memiliki booking tidak dapat dihapus.
+						Hapus <span className="font-semibold text-base-content">{courtToDelete?.name}</span>? Harga, jadwal, dan ulasan terkait bisa ikut terhapus. Lapangan yang sudah
+						punya booking tidak bisa dihapus.
 					</p>
 					<form method="dialog" className="modal-action">
 						<button className="btn" autoFocus>

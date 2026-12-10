@@ -26,7 +26,7 @@ export const registerSchema = z
 			.refine((value) => !value || /^08[0-9]{8,11}$/.test(value), "Nomor HP harus diawali 08 dan terdiri dari 10–13 digit."),
 		password: z.string().min(8, "Password minimal 8 karakter."),
 		password_confirmation: z.string().min(1, "Konfirmasi password wajib diisi."),
-		agree: z.boolean().refine((value) => value === true, "Kamu harus menyetujui Syarat & Ketentuan."),
+		agree: z.boolean().refine((value) => value === true, "Persetujuan Syarat & Ketentuan wajib dicentang."),
 	})
 	.refine((values) => values.password === values.password_confirmation, {
 		message: "Konfirmasi password tidak cocok.",

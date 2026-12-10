@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { FiFileText } from "react-icons/fi";
 import { Link } from "react-router-dom";
-import { Alert } from "../../components/common";
+import { Alert, EmptyState, ErrorState, LoadingButton, Skeleton } from "../../components/common";
 import { bookingsApi } from "../../api/bookings";
 import { useApi, useMutation } from "../../hooks";
 import { BOOKING_STATUS_META } from "../../lib/constants";
@@ -70,7 +71,7 @@ const TransactionHistoryPage = () => {
 			comment: reviewComment,
 		});
 		if (!payload.success) {
-			setReviewValidationError(payload.error.issues[0]?.message || "Periksa kembali ulasan Anda.");
+			setReviewValidationError(payload.error.issues[0]?.message || "Periksa kembali isi ulasan.");
 			return;
 		}
 
@@ -91,7 +92,7 @@ const TransactionHistoryPage = () => {
 					</li>
 					<li>
 						<span aria-current="page" className="font-semibold text-base-content">
-							Riwayat Transaksi
+							Riwayat transaksi
 						</span>
 					</li>
 				</ul>
@@ -105,18 +106,16 @@ const TransactionHistoryPage = () => {
 			{loading ? (
 				<div className="space-y-3" role="status" aria-busy="true" aria-label="Memuat riwayat transaksi">
 					{Array.from({ length: 3 }, (_, index) => (
-						<div key={index} className="skeleton h-32" />
+						<Skeleton key={index} className="h-32 rounded-box" />
 					))}
 				</div>
 			) : error ? (
-				<Alert className="items-start alert-error">
-					<div>
-						<p>{error.message || "Riwayat transaksi tidak dapat dimuat."}</p>
-						<button type="button" className="btn btn-sm mt-2" onClick={refetch}>
-							Coba lagi
-						</button>
-					</div>
-				</Alert>
+				<ErrorState
+					error={error}
+					onRetry={refetch}
+					title="Riwayat transaksi gagal dimuat"
+					description={error.message || "Riwayat transaksi gagal dimuat."}
+				/>
 			) : bookings?.length ? (
 				<>
 					<ul className="space-y-3">
@@ -153,7 +152,7 @@ const TransactionHistoryPage = () => {
 											</dl>
 											{booking.status === "completed" && !booking.has_review && (
 												<button type="button" className="btn btn-accent btn-sm" onClick={() => openReviewDialog(booking)}>
-													Beri Ulasan
+													Beri ulasan
 												</button>
 											)}
 										</div>
@@ -177,13 +176,17 @@ const TransactionHistoryPage = () => {
 					)}
 				</>
 			) : (
-				<div className="rounded-box border border-base-300 bg-base-100 p-6 text-center">
-					<h2 className="font-semibold">Belum ada riwayat transaksi</h2>
-					<p className="mt-1 text-sm text-secondary">Booking yang Anda buat akan muncul di halaman ini.</p>
-					<Link to="/venues" className="btn btn-accent mt-4">
-						Cari Venue
-					</Link>
-				</div>
+				<EmptyState
+					icon={FiFileText}
+					title="Belum ada riwayat transaksi"
+					description="Booking yang dibuat muncul di halaman ini."
+					action={
+						<Link to="/venues" className="btn btn-accent btn-sm">
+							Cari venue
+						</Link>
+					}
+					bordered
+				/>
 			)}
 
 			<dialog
@@ -204,7 +207,9 @@ const TransactionHistoryPage = () => {
 					</p>
 					{reviewSucceeded ? (
 						<div className="mt-4 space-y-4">
-							<Alert className="alert-success">Ulasan berhasil dikirim.</Alert>
+							<Alert variant="success" title="Ulasan berhasil dikirim">
+								Terima kasih, ulasan membantu pelanggan lain memilih venue.
+							</Alert>
 							<div className="modal-action">
 								<button type="button" className="btn btn-accent" onClick={closeReviewDialog}>
 									Tutup
@@ -238,7 +243,7 @@ const TransactionHistoryPage = () => {
 									maxLength={500}
 									value={reviewComment}
 									onChange={(event) => setReviewComment(event.target.value)}
-									placeholder="Ceritakan pengalaman Anda"
+									placeholder="Ceritakan pengalaman main"
 								/>
 								<p className="text-xs text-secondary">{reviewComment.length}/500 karakter</p>
 							</fieldset>
@@ -247,14 +252,23 @@ const TransactionHistoryPage = () => {
 									{reviewValidationError}
 								</p>
 							)}
-							{submitReviewError && <Alert className="alert-error">{submitReviewError.message || "Ulasan tidak dapat dikirim."}</Alert>}
+							{submitReviewError && (
+								<Alert variant="error" size="sm">
+									{submitReviewError.message || "Ulasan gagal dikirim."}
+								</Alert>
+							)}
 							<div className="modal-action">
 								<button type="button" className="btn" disabled={submittingReview} onClick={closeReviewDialog}>
 									Batal
 								</button>
-								<button type="submit" className="btn btn-accent" disabled={submittingReview}>
-									{submittingReview ? "Mengirim..." : "Kirim Ulasan"}
-								</button>
+								<LoadingButton
+									type="submit"
+									className="btn btn-accent"
+									loading={submittingReview}
+									loadingText="Mengirim…"
+								>
+									Kirim ulasan
+								</LoadingButton>
 							</div>
 						</form>
 					)}

@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { FiCheckCircle, FiSearch, FiX } from "react-icons/fi";
+import { FiSearch, FiX } from "react-icons/fi";
 import { adminApi } from "../../api";
-import { Alert } from "../../components/common";
+import { ErrorState } from "../../components/common";
 import { VenueDirectoryTable, VenueVisibilityDialog } from "../../components/admin";
+import { useToast } from "../../contexts";
 import { useApi, useMutation } from "../../hooks";
 import { VENUE_STATUSES } from "../../lib/constants";
 
@@ -13,11 +14,11 @@ const STATUS_TABS = [
 ];
 
 const ManageVenueAdminPage = () => {
+	const toast = useToast();
 	const [searchInput, setSearchInput] = useState("");
 	const [search, setSearch] = useState("");
 	const [status, setStatus] = useState("");
 	const [page, setPage] = useState(1);
-	const [notice, setNotice] = useState("");
 	const [confirmTarget, setConfirmTarget] = useState(null);
 
 	const {
@@ -66,7 +67,7 @@ const ManageVenueAdminPage = () => {
 		if (!result.ok) return;
 
 		setConfirmTarget(null);
-		setNotice(result.response?.message || `Visibilitas ${confirmTarget.venue.name} diperbarui.`);
+		toast.success(result.response?.message || `Visibilitas ${confirmTarget.venue.name} diperbarui.`);
 		refetch();
 	};
 
@@ -79,23 +80,7 @@ const ManageVenueAdminPage = () => {
 				<p className="text-sm text-base-content/60">{summaryText}</p>
 			</header>
 
-			{notice && (
-				<Alert className="alert-success text-sm">
-					<FiCheckCircle className="shrink-0" aria-hidden="true" />
-					<span>{notice}</span>
-					<button type="button" className="btn btn-ghost btn-xs" aria-label="Tutup notifikasi" onClick={() => setNotice("")}>
-						<FiX aria-hidden="true" />
-					</button>
-				</Alert>
-			)}
-			{error && (
-				<Alert className="alert-error">
-					<span>{error.message}</span>
-					<button type="button" className="btn btn-sm" onClick={refetch}>
-						Coba lagi
-					</button>
-				</Alert>
-			)}
+			{error && <ErrorState error={error} onRetry={refetch} title="Daftar venue gagal dimuat" />}
 
 			<section aria-label="Filter dan pencarian venue" className="card card-border border-base-300 bg-base-100">
 				<div className="card-body gap-4 p-4 sm:p-5">
@@ -122,14 +107,14 @@ const ManageVenueAdminPage = () => {
 									Cari venue
 								</label>
 								<div className="input flex w-full items-center gap-2.5 border-base-300 bg-base-100">
-									<FiSearch className="size-4 shrink-0 text-base-content/40" aria-hidden="true" />
+									<FiSearch className="size-4 shrink-0 text-base-content/60" aria-hidden="true" />
 									<input
 										id="venue-search"
 										type="search"
 										value={searchInput}
 										onChange={(event) => setSearchInput(event.target.value)}
 										placeholder="Nama, kota, atau pemilik"
-										className="grow text-sm placeholder:text-base-content/40"
+										className="grow text-sm placeholder:text-base-content/60"
 									/>
 								</div>
 							</div>

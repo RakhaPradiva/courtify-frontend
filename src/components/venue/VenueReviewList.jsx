@@ -2,7 +2,7 @@ import { IoStarSharp } from "react-icons/io5";
 import { catalogApi } from "../../api";
 import { useApi } from "../../hooks";
 import { formatDateIndo } from "../../lib/format";
-import { Alert } from "../common";
+import { ErrorState, SkeletonList } from "../common";
 
 const VenueReviewList = ({ venueId, page, expanded }) => {
 	const {
@@ -19,17 +19,18 @@ const VenueReviewList = ({ venueId, page, expanded }) => {
 		[venueId, page, expanded],
 	);
 
-	if (loading) return <div className="skeleton h-20" role="status" aria-label="Memuat ulasan" />;
+	if (loading) return <SkeletonList rows={expanded ? 4 : 2} label="Memuat ulasan" itemClassName="h-16" className="border-t border-base-300 pt-3" />;
 	if (error)
 		return (
-			<Alert className="alert-error">
-				<p>{error.message}</p>
-				<button type="button" className="btn btn-sm mt-2" onClick={refetch}>
-					Coba lagi
-				</button>
-			</Alert>
+			<ErrorState
+				error={error}
+				onRetry={refetch}
+				size="sm"
+				title="Ulasan gagal dimuat"
+				description="Ulasan pelanggan belum bisa ditampilkan."
+			/>
 		);
-	if (reviews.length === 0) return <p className="text-sm text-secondary">Tidak ada ulasan di halaman ini.</p>;
+	if (reviews.length === 0) return <p className="py-3 text-sm text-secondary">Tidak ada ulasan di halaman ini.</p>;
 
 	return (
 		<ul role="list" className="divide-y divide-base-300 border-t border-base-300">

@@ -85,7 +85,7 @@ export const getUpcomingDates = (days = 14) => {
 
 		result.push({
 			date: isoDate,
-			dayName: i === 0 ? "Hari Ini" : new Intl.DateTimeFormat("id-ID", { weekday: "short" }).format(current),
+			dayName: i === 0 ? "Hari ini" : new Intl.DateTimeFormat("id-ID", { weekday: "short" }).format(current),
 			dayNumber: day,
 			monthShort: new Intl.DateTimeFormat("id-ID", { month: "short" }).format(current),
 		});

@@ -6,7 +6,7 @@ import { useAuth } from "../../contexts";
 import { mapServerErrorsToForm, useMutation } from "../../hooks";
 import { getDefaultHomeByRole } from "../../routes/guards";
 import logoBrand from "../../assets/courtify-logo-brand.png";
-import { Alert } from "../../components/common";
+import { Alert, LoadingButton } from "../../components/common";
 
 const LoginPage = () => {
 	const navigate = useNavigate();
@@ -48,11 +48,15 @@ const LoginPage = () => {
 					<img src={logoBrand} alt="Courtify" className="self-center" width={250} height={300} />
 					<div className="space-y-1">
 						<h1 className="text-2xl font-bold tracking-tight">Masuk ke Courtify</h1>
-						<p className="text-sm text-secondary">Kelola jadwal dan booking lapangan timmu.</p>
+						<p className="text-sm text-secondary">Atur jadwal dan booking lapangan tim.</p>
 					</div>
 				</header>
 
-				{error && error.status !== 422 && <Alert className="text-sm alert-error">{error.message}</Alert>}
+				{error && error.status !== 422 && (
+					<Alert variant="error" size="sm">
+						{error.message}
+					</Alert>
+				)}
 
 				<form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
 					<fieldset className="fieldset">
@@ -81,10 +85,9 @@ const LoginPage = () => {
 						{errors.password && <p className="text-xs font-medium text-error">{errors.password.message}</p>}
 					</fieldset>
 
-					<button type="submit" className="btn btn-primary w-full" disabled={loading}>
-						{loading && <span className="loading loading-spinner loading-xs"></span>}
-						{loading ? "Memproses..." : "Masuk"}
-					</button>
+					<LoadingButton type="submit" className="btn btn-primary w-full" loading={loading} loadingText="Memproses…">
+						Masuk
+					</LoadingButton>
 				</form>
 
 				<p className="text-center text-sm text-secondary">

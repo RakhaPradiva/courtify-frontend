@@ -24,6 +24,7 @@ export const BOOKING_RULES = {
 	MIN_SLOTS: 1,
 	MAX_SLOTS: 4,
 	MAX_NOTES_LENGTH: 255,
+	// Dua nilai berikut hanya cadangan; sumber utama `/health` dan `/me`.
 	MAX_PENDING_BOOKINGS: 3,
 	LOCK_MINUTES: 15,
 	CATALOG_DAYS_AHEAD: 14,
@@ -37,19 +38,19 @@ export const UPLOAD_LIMITS = {
 
 export const BOOKING_STATUS_META = {
 	pending: {
-		label: "Pending",
+		label: "Menunggu Pembayaran",
 		badgeClass: "badge-soft badge-warning",
 	},
 	confirmed: {
-		label: "Confirmed · Paid",
+		label: "Dikonfirmasi",
 		badgeClass: "badge-soft badge-success",
 	},
 	completed: {
-		label: "Completed",
+		label: "Selesai",
 		badgeClass: "badge-soft badge-info",
 	},
 	cancelled: {
-		label: "Cancelled / Expired",
+		label: "Dibatalkan",
 		badgeClass: "badge-soft badge-error",
 	},
 };
@@ -85,7 +86,7 @@ export const APPLICATION_STATUSES = {
 
 export const APPLICATION_STATUS_META = {
 	[APPLICATION_STATUSES.PENDING]: {
-		label: "Menunggu Verifikasi",
+		label: "Menunggu verifikasi",
 		badgeClass: "badge-soft badge-warning",
 	},
 	[APPLICATION_STATUSES.APPROVED]: {
@@ -220,8 +221,8 @@ export const KEY_FEATURES = [
 		icon: IoShieldCheckmarkOutline,
 	},
 	{
-		title: "Jadwal real-timen",
-		description: "Tentukan tanggal dan waktu bermain.",
+		title: "Jadwal real-time",
+		description: "Atur tanggal dan waktu main.",
 		icon: MdOutlineAccessTime,
 	},
 	{
@@ -234,22 +235,22 @@ export const KEY_FEATURES = [
 export const BOOKING_STEPS = [
 	{
 		no: 1,
-		title: "Cari Venue",
+		title: "Cari venue",
 		description: "Bandingkan lokasi dan fasilitas venue.",
 	},
 	{
 		no: 2,
-		title: "Pilih Jadwal",
-		description: "Pilih tanggal dan waktu bermain.",
+		title: "Pilih jadwal",
+		description: "Pilih tanggal dan jam main.",
 	},
 	{
 		no: 3,
 		title: "Periksa rincian",
-		description: "Tinjau total sebelum melanjutkan pembayaran.",
+		description: "Cek total sebelum lanjut ke pembayaran.",
 	},
 	{
 		no: 4,
 		title: "Konfirmasi",
-		description: "Simpan rincian booking. Siapkan tim untuk bermain.",
+		description: "Simpan rincian booking, lalu siapkan tim.",
 	},
 ];

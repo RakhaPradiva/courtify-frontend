@@ -19,8 +19,4 @@ export const catalogApi = {
 			params: { date },
 		});
 	},
-
-	getCourtReviews(courtId, config = {}) {
-		return apiClient.get(`/courts/${courtId}/reviews`, config);
-	},
 };

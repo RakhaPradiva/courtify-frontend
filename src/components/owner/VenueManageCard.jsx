@@ -21,11 +21,11 @@ const VenueManageCard = ({ venue }) => (
 
 				<ul className="space-y-2 text-xs text-base-content/70">
 					<li className="flex items-center gap-2">
-						<FiGrid className="size-4 shrink-0 text-base-content/40" aria-hidden="true" />
+						<FiGrid className="size-4 shrink-0 text-base-content/60" aria-hidden="true" />
 						<span>{getCourtCountLabel(venue.courts_count)}</span>
 					</li>
 					<li className="flex items-center gap-2">
-						<FiClock className="size-4 shrink-0 text-base-content/40" aria-hidden="true" />
+						<FiClock className="size-4 shrink-0 text-base-content/60" aria-hidden="true" />
 						<span>
 							Jam operasional: {formatTimeShort(venue.open_time)}–{formatTimeShort(venue.close_time)} WIB
 						</span>

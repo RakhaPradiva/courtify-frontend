@@ -145,7 +145,7 @@ const DocumentUploadZone = ({ files, onFilesChange, error, onErrorChange, disabl
 				<span className="mx-auto grid size-11 place-items-center rounded-full bg-primary/10 text-accent">
 					<FiUploadCloud size={20} aria-hidden="true" />
 				</span>
-				<p className="mt-2.5 text-sm font-semibold">Tarik file dari perangkat atau klik untuk memilih</p>
+				<p className="mt-2.5 text-sm font-semibold">Tarik file ke sini atau klik untuk memilih</p>
 				<p id={helpId} className="mt-1 text-xs text-secondary">
 					JPG, PNG, atau PDF · Maksimal 2 MB · Pastikan identitas terbaca jelas dan tidak terpotong.
 				</p>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FiX } from "react-icons/fi";
 import { ownerApi } from "../../api";
-import { Alert } from "../../components/common";
+import { ErrorState } from "../../components/common";
 import { BookingDetailDialog, BookingListTable } from "../../components/owner";
 import { useApi } from "../../hooks";
 import { BOOKING_STATUS_OPTIONS } from "../../lib/booking";
@@ -11,7 +11,13 @@ const BookingOwnerPage = () => {
 	const [page, setPage] = useState(1);
 	const [selectedBooking, setSelectedBooking] = useState(null);
 
-	const { data: bookings, meta, loading, error, refetch } = useApi(
+	const {
+		data: bookings,
+		meta,
+		loading,
+		error,
+		refetch,
+	} = useApi(
 		(signal) =>
 			ownerApi.getBookings(
 				{
@@ -25,11 +31,7 @@ const BookingOwnerPage = () => {
 	);
 
 	const hasFilters = Boolean(filters.status || filters.date);
-	const summary = loading
-		? "Memuat booking…"
-		: hasFilters
-			? `${meta?.total ?? 0} booking ditemukan`
-			: `${meta?.total ?? 0} booking masuk`;
+	const summary = loading ? "Memuat booking…" : hasFilters ? `${meta?.total ?? 0} booking ditemukan` : `${meta?.total ?? 0} booking masuk`;
 
 	const updateFilter = (key, value) => {
 		setFilters((current) => ({ ...current, [key]: value }));
@@ -55,14 +57,7 @@ const BookingOwnerPage = () => {
 				<p className="text-sm text-base-content/60">{summary}</p>
 			</header>
 
-			{error && (
-				<Alert className="alert-error">
-					<span>{error.message}</span>
-					<button type="button" className="btn btn-sm" onClick={refetch}>
-						Coba lagi
-					</button>
-				</Alert>
-			)}
+			{error && <ErrorState error={error} onRetry={refetch} title="Daftar Booking gagal dimuat" />}
 
 			<section aria-label="Filter booking" className="card card-border border-base-300 bg-base-100">
 				<div className="card-body gap-4 p-4 sm:p-5">
@@ -106,7 +101,7 @@ const BookingOwnerPage = () => {
 						)}
 					</div>
 
-					<p className="text-xs text-base-content/55">Kosongkan tanggal untuk menampilkan booking dari semua tanggal.</p>
+					<p className="text-xs text-base-content/60">Kosongkan tanggal untuk melihat booking semua tanggal.</p>
 				</div>
 			</section>
 
