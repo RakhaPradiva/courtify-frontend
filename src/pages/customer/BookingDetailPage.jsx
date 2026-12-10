@@ -6,6 +6,7 @@ import BookingDetails from "../../components/booking/BookingDetails";
 import SelectedSlots from "../../components/booking/SelectedSlots";
 import BookingPaymentStatus from "../../components/booking/BookingPaymentStatus";
 import { BOOKING_STATUS_META } from "../../lib/constants";
+import { toWibDate } from "../../lib/format";
 
 const BookingDetailContent = ({ code }) => {
 	const {
@@ -91,7 +92,7 @@ const BookingDetailContent = ({ code }) => {
 					courtName={court.name}
 					courtSurface={court.surface}
 					courtIsIndoor={court.is_indoor}
-					date={booking.booking_date.slice(0, 10)}
+					date={toWibDate(booking.booking_date)}
 				/>
 				<SelectedSlots slots={sortedSlots} />
 			</div>

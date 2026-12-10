@@ -5,8 +5,28 @@ import { Alert, EmptyState, ErrorState, LoadingButton, Skeleton } from "../../co
 import { bookingsApi } from "../../api/bookings";
 import { useApi, useMutation } from "../../hooks";
 import { BOOKING_STATUS_META } from "../../lib/constants";
-import { formatDateIndo, formatRupiah } from "../../lib/format";
+import { formatDateIndo, formatRupiah, formatTimeShort, toWibDate } from "../../lib/format";
 import { storeReviewSchema } from "../../lib/schemas/booking.schema";
+
+const getPlayTimeLabel = (slots) => {
+	const validSlots = Array.isArray(slots) ? slots.filter((slot) => typeof slot?.start_time === "string" && typeof slot?.end_time === "string") : [];
+	if (!validSlots.length) return "Jadwal tidak tersedia";
+
+	const ranges = [...validSlots]
+		.sort((a, b) => a.start_time.localeCompare(b.start_time))
+		.reduce((acc, slot) => {
+			const start = formatTimeShort(slot.start_time);
+			const end = formatTimeShort(slot.end_time);
+			const last = acc.at(-1);
+
+			if (last && last.end === start) last.end = end;
+			else acc.push({ start, end });
+
+			return acc;
+		}, []);
+
+	return `${ranges.map((range) => `${range.start} – ${range.end}`).join(", ")} WIB · ${validSlots.length} slot`;
+};
 
 const TransactionHistoryPage = () => {
 	const [page, setPage] = useState(1);
@@ -121,7 +141,7 @@ const TransactionHistoryPage = () => {
 					<ul className="space-y-3">
 						{bookings.map((booking) => {
 							const bookingStatus = BOOKING_STATUS_META[booking.status];
-							const bookingDate = typeof booking.booking_date === "string" ? booking.booking_date.slice(0, 10) : "";
+							const bookingDate = toWibDate(booking.booking_date);
 							const venueName = booking.court?.venue?.name || "Venue";
 
 							return (
@@ -144,6 +164,10 @@ const TransactionHistoryPage = () => {
 												<div>
 													<dt className="text-secondary">Tanggal bermain</dt>
 													<dd className="font-medium">{formatDateIndo(bookingDate, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</dd>
+												</div>
+												<div>
+													<dt className="text-secondary">Jam bermain</dt>
+													<dd className="font-medium tabular-nums">{getPlayTimeLabel(booking.slots)}</dd>
 												</div>
 												<div>
 													<dt className="text-secondary">Total</dt>

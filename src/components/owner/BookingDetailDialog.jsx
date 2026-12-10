@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { FiX } from "react-icons/fi";
 import { getBookingSlots, getBookingStatusDisplay, getPaymentStatusDisplay } from "../../lib/booking";
-import { formatDateIndo, formatDateTimeIndo, formatRupiah, formatTimeShort } from "../../lib/format";
+import { formatDateIndo, formatDateTimeIndo, formatRupiah, formatTimeShort, toWibDate } from "../../lib/format";
 
 const DetailItem = ({ label, children }) => (
 	<div className="space-y-1">
@@ -61,7 +61,7 @@ const BookingDetailDialog = ({ booking, onClose }) => {
 						<DetailItem label="Kontak pelanggan">{contact || "Belum tersedia"}</DetailItem>
 						<DetailItem label="Venue">{booking.court?.venue?.name ?? "Venue"}</DetailItem>
 						<DetailItem label="Lapangan">{booking.court?.name ?? "Lapangan"}</DetailItem>
-						<DetailItem label="Tanggal main">{formatDateIndo(booking.booking_date)}</DetailItem>
+						<DetailItem label="Tanggal main">{formatDateIndo(toWibDate(booking.booking_date))}</DetailItem>
 						<DetailItem label="Total bayar">{formatRupiah(booking.total_price)}</DetailItem>
 						<DetailItem label="Dibuat">{formatDateTimeIndo(booking.created_at)}</DetailItem>
 					</dl>

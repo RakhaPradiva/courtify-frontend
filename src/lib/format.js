@@ -145,3 +145,16 @@ export const timeFormat = new Intl.DateTimeFormat("en-GB", {
  * Mengambil tanggal saat ini di zona WIB (UTC+7) dalam format YYYY-MM-DD
  * */
 export const getWibDate = (now) => new Date(now.getTime() + 7 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
+/**
+ * Menormalkan tanggal dari API ke YYYY-MM-DD menurut WIB.
+ * Menerima "YYYY-MM-DD" apa adanya, atau ISO timestamp yang dikonversi ke WIB
+ * agar tanggal main tidak bergeser satu hari.
+ */
+export const toWibDate = (dateInput) => {
+	if (!dateInput) return "";
+	if (typeof dateInput === "string" && dateInput.length === 10) return dateInput;
+	const date = new Date(dateInput);
+	if (Number.isNaN(date.getTime())) return "";
+	return getWibDate(date);
+};

@@ -1,7 +1,7 @@
 import { FiCalendar, FiEye } from "react-icons/fi";
 import { EmptyState, Pagination, SkeletonTable } from "../common";
 import { getBookingScheduleRange, getBookingStatusDisplay, getPaymentStatusDisplay } from "../../lib/booking";
-import { formatDateIndo, formatRupiah } from "../../lib/format";
+import { formatDateIndo, formatRupiah, toWibDate } from "../../lib/format";
 
 const COLUMN_COUNT = 9;
 
@@ -20,7 +20,7 @@ const BookingRow = ({ booking, onOpenDetail }) => {
 				<p className="text-xs text-base-content/60">{booking.court?.name ?? "Lapangan"}</p>
 			</td>
 			<td className="whitespace-nowrap px-3 py-3.5">
-				<p className="text-base-content/80">{formatDateIndo(booking.booking_date)}</p>
+				<p className="text-base-content/80">{formatDateIndo(toWibDate(booking.booking_date))}</p>
 				<p className="text-xs text-base-content/60">{schedule ?? "Jadwal tidak tersedia"}</p>
 			</td>
 			<td className="px-3 py-3.5 text-right font-medium tabular-nums text-base-content">{formatRupiah(booking.total_price)}</td>
