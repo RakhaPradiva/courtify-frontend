@@ -103,19 +103,23 @@ export const AuthProvider = ({ children }) => {
 	);
 
 	const logout = useCallback(
-		async (onLogout) => {
+		async (redirectTo = "/") => {
 			try {
 				if (getStoredAuth().token) {
 					await authApi.logout();
 				}
 			} catch {
 				// Tetap bersihkan sesi lokal meskipun token di server sudah kedaluwarsa
-			} finally {
-				clearSession(false);
-				if (typeof onLogout === "function") {
-					onLogout();
-				}
 			}
+
+			if (redirectTo) {
+				
+				clearStoredAuth();
+				window.location.replace(redirectTo);
+				return;
+			}
+
+			clearSession(false);
 		},
 		[clearSession],
 	);
