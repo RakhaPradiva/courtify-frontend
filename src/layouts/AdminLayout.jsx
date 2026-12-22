@@ -8,7 +8,7 @@ export const AdminLayout = () => {
 
 	return (
 		<>
-			<div className="min-h-dvh bg-base-200 text-base-content lg:flex">
+			<div className="min-h-dvh bg-base-200 text-base-content md:flex">
 				<SidebarNavbar items={ADMIN_NAV_LINKS} onLogout={() => logout("/")} ariaLabel="Navigasi admin" />
 				<main className="min-w-0 flex-1">
 					<Outlet />
