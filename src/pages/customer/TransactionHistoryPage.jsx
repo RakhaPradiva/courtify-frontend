@@ -174,11 +174,22 @@ const TransactionHistoryPage = () => {
 													<dd className="font-semibold tabular-nums">{formatRupiah(booking.total_price)}</dd>
 												</div>
 											</dl>
-											{booking.status === "completed" && !booking.has_review && (
-												<button type="button" className="btn btn-accent btn-sm" onClick={() => openReviewDialog(booking)}>
-													Beri ulasan
-												</button>
-											)}
+											<div className="flex flex-wrap items-center gap-2">
+												{booking.status === "pending" && (
+													<Link
+														to={`/bookings/${encodeURIComponent(booking.code)}`}
+														className="btn btn-accent btn-sm whitespace-nowrap"
+														aria-label={`Bayar booking ${booking.code}`}
+													>
+														Bayar Sekarang
+													</Link>
+												)}
+												{booking.status === "completed" && !booking.has_review && (
+													<button type="button" className="btn btn-accent btn-sm whitespace-nowrap" onClick={() => openReviewDialog(booking)}>
+														Beri ulasan
+													</button>
+												)}
+											</div>
 										</div>
 									</div>
 								</li>
